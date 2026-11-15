@@ -27,7 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Render (also runs site/_quarto.yml post-render: sitemap_extra.py, move_header.py)
+      # Render also runs the post-render steps in site/_quarto.yml (sitemap_extra.py, move_header.py)
+      - name: Render
         run: quarto render site
       - uses: actions/upload-pages-artifact@v3
         with:
