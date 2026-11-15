@@ -20,16 +20,19 @@ website:
   open-graph: true
   navbar:
     right:
-      - text: Lessons
+      - text: Library
         href: index.qmd
-      - text: Radyssey
-        href: https://www.radyssey.com/
-      - about.qmd
+      - text: Simulator
+        href: dsa-simulator/index.html
+      - text: About
+        href: about.qmd
   page-footer:
-    left: "For education only, not clinical advice."
+    left: "For education only, not clinical advice. No ads, no cookies."
     right:
-      - text: "Suggest a topic or report an error"
+      - text: "Report an error or suggest a topic"
         href: about.qmd#feedback
+      - text: "radyssey.com"
+        href: https://www.radyssey.com/
 
 format:
   html:
@@ -37,7 +40,7 @@ format:
       light: [cosmo, theme-light.scss]
       dark: [darkly, theme-dark.scss]
     respect-user-color-scheme: true
-    css: styles.css
+    css: [assets/radyssey.css, styles.css]
     include-in-header: _preload.html
-    include-after-body: _m3.html
+    include-after-body: _after-body.html
     lang: en

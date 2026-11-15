@@ -1,6 +1,6 @@
 /* Router, navigation, modules, sources page, search. The private study build adds a book viewer. */
 (function(){
-const SECS = window.IR_SECTIONS, main = document.getElementById("main"), nav = document.getElementById("nav");
+const SECS = window.IR_SECTIONS, main = document.getElementById("main"), nav = document.getElementById("nav"), burger = document.getElementById("burger");
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const strip = h => h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").normalize("NFD").replace(/[̀-ͯ]/g,"");
 /* The public build (radyssey.com) cites sources (js/sources.js) and has no book material. The private study build
@@ -41,21 +41,6 @@ const PRACTICE = {
   pae:[["Simulator: internal iliac run","#/dsa?m=sim&c=riia"]]
 };
 function practiceRow(key, t){ const p = (PRACTICE[t.id]||[]).filter(([,h])=>REAL || !/[?&]f=/.test(h)); if (!p.length) return ""; return `<div class="practice"><b>Practise this</b>${p.map(([l,h])=>`<a class="chip" href="${h}">${esc(l)}</a>`).join("")}</div>`; }
-/* recall mode: hide numbers and key terms in the lesson text until clicked (retrieval practice) */
-function recallOn(){ try { return localStorage.getItem("ir-recall")==="1"; } catch(e){ return false; } }
-function cloze(root){
-  const skip = el=>el.closest(".widget, svg, button, a, h2, h3, figcaption, .figs, .cloze, .practice, label, .learned");
-  root.querySelectorAll(".tb b, .tb strong").forEach(b=>{ const t = b.textContent.trim(); if (!skip(b.parentElement) && t.length && t.length < 48 && !/:$/.test(t)) b.classList.add("cloze"); });
-  const re = /\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+(?:[.,]\d+)?)?(?:\s?(?:%|cm|mm|cc\/s|cc|mL\/min|mL|ml|Fr\b|F\b|mg|g\b|Gy|mmHg|kg|hours?|h\b|days?|weeks?|months?|min\b|s\b|years?|units?|French|°))?/g;
-  root.querySelectorAll(".tb").forEach(tb=>{ const w = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT, {acceptNode: n=>(!/\d/.test(n.nodeValue) || skip(n.parentElement)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
-    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
-    nodes.forEach(n=>{ const txt = n.nodeValue; let last = 0, m, frag = document.createDocumentFragment(), any = false; re.lastIndex = 0;
-      while ((m = re.exec(txt))){ if (/(p\.|pp\.|page|Figure|Fig\.)\s*$/i.test(txt.slice(Math.max(0, m.index-8), m.index))) continue;
-        frag.appendChild(document.createTextNode(txt.slice(last, m.index))); const sp = document.createElement("span"); sp.className = "cloze"; sp.textContent = m[0]; frag.appendChild(sp); last = m.index + m[0].length; any = true; }
-      if (!any) return; frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n); }); });
-  root.querySelectorAll(".cloze").forEach(c=>c.addEventListener("click", e=>{ e.preventDefault(); c.classList.toggle("shown"); }));
-}
-
 /* ---------- nav ---------- */
 const IC = {
   home:'<svg viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>',
@@ -68,7 +53,7 @@ const IC = {
   logo:'<svg viewBox="0 0 24 24"><path d="M12 3v18M12 9 6.5 13.5M12 9l5.5 4.5M12 15l-4 4.5M12 15l4 4.5"/></svg>'
 };
 function buildNav(){
-  nav.innerHTML = `<div class="navtop">${PRIV?"":`<a class="backlink" href="../">‹ Radyssey lessons</a>`}<a href="#/" class="brand"><span class="logo">${IC.logo}</span><span>IR Atlas<small>${PRIV?"Study copy":"Interventional radiology"}</small></span></a>
+  nav.innerHTML = `<div class="navtop"><div class="ctitle">Interventional radiology${PRIV?"<small>Study copy</small>":""}</div>
    <input id="q" type="search" placeholder="Search the atlas" autocomplete="off" aria-label="Search the atlas (press /)"></div>
    <div class="navlinks"><a href="#/" data-r="home">${IC.home}Overview</a><a href="#/explorer" data-r="explorer">${IC.cube}3D anatomy</a><a href="#/dsa" data-r="dsa">${IC.dsa}DSA runs</a><a href="#/tools" data-r="tools">${IC.tools}Tools<span class="badge">${Object.keys(WTITLE).length}</span></a><a href="#/quiz" data-r="quiz">${IC.quiz}Questions<span class="badge">${IR_MCQ.length}</span></a><a href="#/cards" data-r="cards">${IC.cards}Flashcards<span class="badge" id="due"></span></a><a href="#/numbers" data-r="numbers">${IC.quiz}Numbers to know</a><a href="#/sources" data-r="sources">${IC.book}Sources</a>${PRIV?`<a href="#/book/588" data-r="book">${IC.book}Book pages</a>`:""}</div>
    <div class="navsecs">${SECS.map((s,i)=>{ const tr = TRACKS.find(x=>x.key===s.track); const head = tr && (i===0 || SECS[i-1].track!==s.track) ? `<div class="navhead">${tr.title}</div>` : ""; const [l,t] = IRStudy.sectionProgress(s); return head + `<details class="ns" data-k="${s.key}"><summary><span class="num">${s.num}</span><span class="nt">${s.title}</span><span class="np">${l}/${t}</span></summary>${s.topics.map(t=>`<a href="#/learn/${s.key}/${t.id}" data-t="${s.key}/${t.id}"><span class="tick">${IRStudy.isLearned(s.key+"/"+t.id)?"✓":""}</span>${t.title}</a>`).join("")}</details>`; }).join("")}</div>
@@ -107,7 +92,7 @@ function home(){
     <a class="fcard hot" href="#/dsa?m=sim"><b>DSA run simulator</b><p>Place the catheter, set rate, volume and C-arm angle, and acquire a run. Contrast follows real flow physics through arterial, parenchymal and venous phases, with reflux, stenosis, extravasation, AV shunt and motion artefact. Workstation tools: remask, pixel shift, roadmap, colour time-to-peak and time–density curves.</p>
       <span class="muted small">Guided cases: ${nDone} of ${cases.length} solved${cases.length?` · next: ${esc((cases.find(c=>!cdone[c.k])||cases[0]).n)}`:""}</span></a>
     <a class="fcard" href="#/tools"><b>${Object.keys(WTITLE).length} hands-on tools</b><p>Femoral puncture, balloon and stent sizing, embolic chooser, TASC, portal pressure, ablation zones, IVC filter placement and more.</p></a>
-    <a class="fcard" href="#/quiz"><b>Test yourself</b><p>${IR_MCQ.length} board-style questions with explanations and sources, ${IR_CARDS.length} spaced-repetition flashcards, a printable numbers sheet, and recall mode in every lesson.</p></a>
+    <a class="fcard" href="#/quiz"><b>Test yourself</b><p>${IR_MCQ.length} board-style questions with explanations and sources, ${IR_CARDS.length} spaced-repetition flashcards, and a printable numbers sheet.</p></a>
    </div>
    <h2>Modules</h2>
    ${TRACKS.map(tr=>{ const ms = SECS.filter(s=>s.track===tr.key); if (!ms.length) return ""; return `<h3 class="trackh">${tr.title}</h3><p class="muted trackp">${tr.sub}</p>
@@ -117,7 +102,7 @@ function home(){
     <div><b>Anatomy first.</b> Take the 3D tours in order: aortic landmarks, celiac axis, mesenteric, pelvis, legs, veins, portal system. Then run the name-that-vessel quiz until you get 4 out of 5.</div>
     <div><b>Then read runs.</b> ${REAL?"Explore each real angiogram with labels on, then take its quiz with labels off. Acquire the same territory on the simulator":"Acquire each territory on the simulator"}, play it phase by phase, and pass its find-the-vessel quiz.</div>
     <div><b>One module per sitting.</b> Start with its scenario, read it, use every tool in it, ${PRIV?"open the book page beside it when a figure matters":"open the cited guideline when you want more depth"}, then do the quick check at the end.</div>
-    <div><b>Recall before you mark.</b> Switch on recall mode in the lesson: numbers and key terms are hidden until you click them. Mark a topic learned only when you can fill them in and the quick check goes well.</div>
+    <div><b>Mark it when you can do it.</b> Tick a topic as learned only when the quick check at the end of the module goes well.</div>
     <div><b>Solve the simulator cases</b> as you reach their modules: injection rates, the arch, GI bleeding, renal artery stenosis, portal venous return and motion artefact.</div>
     <div><b>Ten minutes of flashcards a day</b> keeps injection rates, thresholds, levels and doses fresh.</div>
     <div><b>Timed blocks last.</b> When every module is marked, do 40-question exams across the atlas, then review your mistakes.</div>
@@ -187,8 +172,7 @@ function learn(key, topicId){
   const sut = sutFor(key);
   const idx = SECS.indexOf(s), prev = SECS[idx-1], next = SECS[idx+1];
   main.innerHTML = `<div class="page lesson" style="--c:${s.color}">
-   <header class="lhead"><span class="num">${s.num}</span><div><h1>${s.title}</h1><p class="lmeta">${s.sub}.${s.reviewed?` Last reviewed ${fmtRev(s.reviewed)}.`:""}</p></div>
-     <div class="recallbar"><label class="sw inline"><span>Recall mode</span><input type="checkbox" data-recall ${recallOn()?"checked":""}><i></i></label><button class="linkbtn small" data-showall ${recallOn()?"":"hidden"}>Show all</button></div></header>
+   <header class="lhead"><span class="num">${s.num}</span><div><h1>${s.title}</h1><p class="lmeta">${s.sub}.${s.reviewed?` Last reviewed ${fmtRev(s.reviewed)}.`:""}</p></div></header>
    <nav class="toc">${s.topics.map(t=>`<a href="#/learn/${key}/${t.id}">${IRStudy.isLearned(key+"/"+t.id)?"✓ ":""}${t.title}</a>`).join("")}${sut.length?`<a href="#/learn/${key}/sutton">From Sutton</a>`:""}<a href="#/learn/${key}/check">Quick check</a></nav>
    ${s.intro?`<aside class="scenario"><b>Scenario</b>${s.intro}</aside>`:""}
    ${s.topics.map(t=>`<article class="topic" id="t-${t.id}"><div class="th"><h2>${t.title}</h2></div><div class="tb">${t.html}</div>${practiceRow(key, t)}${figStrip(key, t)}
@@ -198,9 +182,6 @@ function learn(key, topicId){
    <article class="topic" id="t-check"><div data-mq></div></article>
    <div class="pn">${prev?`<a class="btn ghost" href="#/learn/${prev.key}">Previous: ${prev.title}</a>`:"<span></span>"}${next?`<a class="btn" href="#/learn/${next.key}">Next: ${next.title}</a>`:`<a class="btn" href="#/quiz">Mixed quiz, all modules</a>`}</div></div>`;
   mountWidgets(main);
-  if (recallOn()) cloze(main);
-  main.querySelector("[data-recall]").onchange = e=>{ try { localStorage.setItem("ir-recall", e.target.checked ? "1" : "0"); } catch(err){} const y = main.scrollTop; learn(key, null); main.scrollTop = y; };
-  main.querySelector("[data-showall]").onclick = ()=>main.querySelectorAll(".cloze").forEach(c=>c.classList.add("shown"));
   try { const tt = topicId && s.topics.find(x=>x.id===topicId); localStorage.setItem("ir-last", JSON.stringify({key, t: tt ? tt.id : null, title: `${s.num}. ${s.title}${tt ? " › " + tt.title : ""}`})); } catch(e){}
   main.querySelectorAll("[data-fig]").forEach(f=>f.onclick=()=>lightbox(f.dataset.fig));
   IRStudy.miniQuiz(main.querySelector("[data-mq]"), key, 3);
@@ -273,7 +254,8 @@ function route(){
   const h = location.hash.slice(1) || "/"; const [path, qs] = h.split("?"); const params = new URLSearchParams(qs||""); const parts = path.split("/").filter(Boolean);
   nav.querySelectorAll(".navlinks a").forEach(a=>a.classList.toggle("on", a.dataset.r === (parts[0]||"home")));
   nav.querySelectorAll("[data-t]").forEach(a=>a.classList.toggle("on", a.dataset.t === parts.slice(1,3).join("/")));
-  document.body.classList.remove("nav-open");
+  document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false");
+  const hs = document.getElementById("hsim"); if (hs) { if (parts[0]==="dsa") hs.setAttribute("aria-current","page"); else hs.removeAttribute("aria-current"); }
   const isExp = parts[0]==="explorer";
   if (!isExp && window.IR3D) IR3D.destroy();
   if (parts[0]!=="dsa" && window.IRDSA) IRDSA.destroy();
@@ -296,6 +278,6 @@ function route(){
     default: return notFound();
   }
 }
-document.getElementById("burger").onclick = ()=>document.body.classList.toggle("nav-open");
+burger.onclick = ()=>burger.setAttribute("aria-expanded", String(document.body.classList.toggle("nav-open")));
 buildNav(); window.addEventListener("hashchange", route); route();
 })();
