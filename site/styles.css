@@ -9,22 +9,12 @@ a:hover { color: var(--rdy-ink); }
 ::selection { background: var(--rdy-beam-wash); color: var(--rdy-ink); }
 :focus-visible { outline: 3px solid var(--rdy-beam); outline-offset: 2px; border-radius: 2px; }
 
-/* ---------- header: same look as .rdy-hdr on the atlas and lessons ---------- */
-.navbar { min-height: 56px; padding-top: 0; padding-bottom: 0; background: var(--rdy-film) !important; border-bottom: 1px solid var(--rdy-hair); box-shadow: none; }
-.navbar-brand { display: flex; align-items: center; }
-/* the company logo: _after-body.html swaps in an inline copy so the mark can tilt; logo.svg is the no-script fallback */
-.navbar-brand .navbar-title { display: block; width: 118px; height: 25px; font-size: 0; color: transparent; background: url(logo.svg) left center / contain no-repeat; }
-body.quarto-dark .navbar-brand .navbar-title { background-image: url(logo-dark.svg); }
-.navbar-brand .navbar-title.rv-inline { background: none; }
-.rv-logo { height: 25px; width: auto; display: block; overflow: visible; }
-.rv-logo .mk { transform-box: fill-box; transform-origin: center; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-.navbar-brand:hover .rv-logo .mk { transform: rotate(-5deg); }
-.navbar .nav-link { font: 600 16px/1.2 var(--rdy-font); color: var(--rdy-ink) !important; padding: 6px 0 !important; margin: 0 10px; border-bottom: 2px solid transparent; border-radius: 0; }
-.navbar .nav-link:hover { border-color: var(--rdy-hair); }
-.navbar .nav-link.active { border-color: var(--rdy-beam); background: none; }
-.navbar .aa-DetachedSearchButton, .navbar .quarto-color-scheme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--rdy-r-ctl); color: var(--rdy-slate) !important; }
-.navbar .quarto-color-scheme-toggle:hover, .navbar .aa-DetachedSearchButton:hover { background: color-mix(in srgb, var(--rdy-ink) 7%, transparent); }
-.navbar-toggler { border-radius: var(--rdy-r-ctl); }
+/* ---------- header: the shared .rdy-hdr from assets/radyssey.css (included via _header.html) ---------- */
+/* move_header.py (post-render) puts it first in <body>, above the Quarto page grid */
+body > .rdy-hdr { width: 100%; }
+/* Quarto adds a floating light/dark switch when its navbar is absent; the header button replaces it */
+.quarto-color-scheme-toggle.top-right { display: none !important; }
+
 
 /* ---------- footer ---------- */
 .nav-footer { background: var(--rdy-film); border-top: 1px solid var(--rdy-hair); color: var(--rdy-slate); font-size: 14px; }
@@ -135,18 +125,6 @@ main.content li { margin-bottom: .4em; }
   .row img, .row .thumb { width: 72px; height: 54px; }
   .row .kind { display: none; }
 }
-/* never squeeze the logo: the brand keeps its full width, the tools give way */
-.navbar .navbar-brand-container { flex: 0 0 auto; max-width: none; }
-.navbar .navbar-brand { overflow: visible; }
-@media (max-width: 560px) {
-  .navbar-brand .navbar-title, .rv-logo { width: 108px; height: 23px; }
-  .navbar .container-fluid { padding-left: 12px; padding-right: 12px; gap: 4px; }
-}
-@media (max-width: 340px) {
-  .navbar-brand .navbar-title, .rv-logo { width: 92px; height: 20px; }
-  .navbar .aa-DetachedSearchButton, .navbar .quarto-color-scheme-toggle { min-width: 36px; }
-}
-@media (prefers-reduced-motion: reduce) { .rv-logo .mk { transition: none; } }
 
 /* the home page uses its hero headline as the h1; hide the generated title block there */
 main.content:has(.rdy-home) > .quarto-title-block, main.content:has(.rdy-home) #title-block-header { display: none; }

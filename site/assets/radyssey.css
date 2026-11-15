@@ -52,9 +52,17 @@ body.quarto-light {
   --rdy-good: #1E7F4F; --rdy-bad: #B4232F; --logo-brand: #415bea; --logo-ink: #191d20; color-scheme: light;
 }
 
-/* ---------- the shared header, for pages outside Quarto (the atlas and single-image lessons) ---------- */
-.rdy-hdr { position: sticky; top: 0; z-index: 50; background: var(--rdy-film); border-bottom: 1px solid var(--rdy-hair); font-family: var(--rdy-font); }
-.rdy-hdr .in { max-width: none; margin: 0; padding: 0 16px 0 24px; height: 56px; display: flex; align-items: center; gap: 24px; }
+/* ---------- the one header, on every page (Quarto pages include _header.html; the atlas and lessons carry the same markup) ----------
+   It must sit in exactly the same place everywhere: 56 px tall plus a 1 px rule, logo at the left, links then the theme button at the right.
+   Pages that scroll the window keep a scrollbar gutter so the right edge does not jump between short and long pages. */
+html { scrollbar-gutter: stable; }
+.rdy-hdr { position: sticky; top: 0; z-index: 50; background: var(--rdy-film); border-bottom: 1px solid var(--rdy-hair); font-family: var(--rdy-font); line-height: 1.2; }
+.rdy-hdr .in { max-width: none; margin: 0; padding: 0 12px 0 24px; height: 56px; display: flex; align-items: center; gap: 24px; box-sizing: content-box; }
+.rdy-hdr .rdy-theme { flex: none; width: 40px; height: 40px; margin-left: -8px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--rdy-r-ctl); background: transparent; color: var(--rdy-slate); cursor: pointer; }
+.rdy-hdr .rdy-theme:hover { background: color-mix(in srgb, var(--rdy-ink) 8%, transparent); color: var(--rdy-ink); }
+.rdy-hdr .rdy-theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rdy-hdr .rdy-theme .sun, [data-theme="dark"] .rdy-hdr .rdy-theme .moon { display: none; }
+[data-theme="dark"] .rdy-hdr .rdy-theme .sun { display: block; }
 .rdy-hdr .brand { display: flex; align-items: center; flex: none; }
 .rdy-hdr .brand svg { height: 25px; width: auto; display: block; overflow: visible; }
 .rdy-hdr .brand .mk { transform-box: fill-box; transform-origin: center; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
@@ -64,6 +72,8 @@ body.quarto-light {
 .rdy-hdr nav a:hover { border-color: var(--rdy-hair); }
 .rdy-hdr nav a[aria-current="page"] { border-color: var(--rdy-beam); }
 .rdy-hdr :focus-visible { outline: 3px solid var(--rdy-beam); outline-offset: 2px; border-radius: 2px; }
-@media (max-width: 560px) { .rdy-hdr .in { gap: 14px; padding: 0 14px; } .rdy-hdr nav { gap: 14px; } .rdy-hdr nav a { font-size: 15px; } .rdy-hdr .brand svg { height: 22px; } }
-@media (max-width: 420px) { .rdy-hdr .in { gap: 10px; padding: 0 10px; } .rdy-hdr nav { gap: 10px; } .rdy-hdr nav a { font-size: 14px; } .rdy-hdr .brand svg { height: 19px; } }
+@media (max-width: 560px) { .rdy-hdr .in { gap: 14px; padding: 0 8px 0 14px; } .rdy-hdr nav { gap: 14px; } .rdy-hdr nav a { font-size: 15px; } .rdy-hdr .brand svg { height: 22px; } .rdy-hdr .rdy-theme { margin-left: -6px; } }
+@media (max-width: 420px) { .rdy-hdr .in { gap: 10px; padding: 0 6px 0 10px; } .rdy-hdr nav { gap: 10px; } .rdy-hdr nav a { font-size: 14px; } .rdy-hdr .brand svg { height: 19px; } .rdy-hdr .rdy-theme { width: 36px; margin-left: -4px; } }
+/* on a small phone the logo already goes to the library, so the Library link gives way and nothing overflows */
+@media (max-width: 420px) { .rdy-hdr nav a:first-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rdy-hdr .brand .mk { transition: none; } }

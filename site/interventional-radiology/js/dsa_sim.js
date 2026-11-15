@@ -554,6 +554,9 @@ function mount2(body, opts){
       busy.textContent = `Analysing run ${Math.round(f/F*100)}%`;
       if (f < F) setTimeout(step, 0); else { busy.hidden = true; st.an = {mip, ttp, curves, rois, thr: Math.max(0.12, 4.5/Math.sqrt(st.n0))}; done && done(); } })();
   }
+  // the time-density chart takes its colours from the theme: redraw it when the header switch flips light/dark
+  window.__rdyTdc = ()=>{ if (st.an && document.body.contains($("[data-tdc]"))) tdc(); };
+  if (!window.__rdyTdcHooked){ window.__rdyTdcHooked = true; window.addEventListener("rdy-theme", ()=>window.__rdyTdc && window.__rdyTdc()); }
   function tdc(){
     const c = $("[data-tdc]"), g = c.getContext("2d"), W = c.width, H = c.height; g.clearRect(0,0,W,H);
     const css = getComputedStyle(body); const ink = css.getPropertyValue("--ink2").trim() || "#555", line = css.getPropertyValue("--line").trim() || "#ccc";
@@ -639,7 +642,7 @@ function mount2(body, opts){
   const nRuns = n=>`${n} run${n === 1 ? "" : "s"}`;
   const setHash = k=>{ try { if (/^#\/dsa/.test(location.hash)) history.replaceState(null, "", "#/dsa?m=sim" + (k ? "&case=" + encodeURIComponent(k) : "")); } catch(e){} };
   const sheet = $(".sx-sheet"), wrap = $("[data-stagewrap]"), tabs = Array.from(body.querySelectorAll("[role=tab]")), panels = Array.from(body.querySelectorAll("[role=tabpanel]"));
-  const mq = window.matchMedia ? window.matchMedia("(min-width: 861px)") : {matches:true};
+  const mq = window.matchMedia ? window.matchMedia("(min-width: 1100px)") : {matches:true};
   function selTab(id, focus){
     if (id === "case" && mq.matches) return;
     tabs.forEach(t=>{ const on = t.dataset.tab === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });

@@ -63,6 +63,7 @@ function page(p) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}favicon.svg">
 <link rel="stylesheet" href="${up}assets/radyssey.css">
+<script src="${up}assets/theme.js"></script>
 <style>
 body{margin:0;background:var(--rdy-film);color:var(--rdy-ink);font:400 17px/1.55 var(--rdy-font)}
 main{max-width:640px;margin:0 auto;padding:40px 16px 64px}

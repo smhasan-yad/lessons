@@ -2,6 +2,7 @@ project:
   type: website
   post-render:
     - ../lessons-src/site-tools/sitemap_extra.py
+    - ../lessons-src/site-tools/move_header.py
   resources:
     - graf-hip-ultrasound/**
     - interventional-radiology/**
@@ -18,16 +19,8 @@ website:
   # RSS and share links use this. The company site on Vercel rewrites /lessons/* to GitHub Pages.
   site-url: https://www.radyssey.com/lessons
   favicon: favicon.svg
-  search: true
-  open-graph: true
-  navbar:
-    right:
-      - text: Library
-        href: index.qmd
-      - text: Simulator
-        href: dsa-simulator/index.html
-      - text: About
-        href: about.qmd
+  # No Quarto navbar: every page uses the same header (_header.html here, the same markup on the atlas and lessons).
+  search: false
   page-footer:
     left: "For education only, not clinical advice. No ads, no cookies."
     right:
@@ -44,5 +37,6 @@ format:
     respect-user-color-scheme: true
     css: [assets/radyssey.css, styles.css]
     include-in-header: _preload.html
+    include-before-body: _header.html
     include-after-body: _after-body.html
     lang: en

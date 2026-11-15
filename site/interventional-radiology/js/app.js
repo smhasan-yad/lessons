@@ -57,12 +57,10 @@ function buildNav(){
    <input id="q" type="search" placeholder="Search the atlas" autocomplete="off" aria-label="Search the atlas (press /)"></div>
    <div class="navlinks"><a href="#/" data-r="home">${IC.home}Overview</a><a href="#/explorer" data-r="explorer">${IC.cube}3D anatomy</a><a href="#/dsa" data-r="dsa">${IC.dsa}DSA runs</a><a href="#/tools" data-r="tools">${IC.tools}Tools<span class="badge">${Object.keys(WTITLE).length}</span></a><a href="#/quiz" data-r="quiz">${IC.quiz}Questions<span class="badge">${IR_MCQ.length}</span></a><a href="#/cards" data-r="cards">${IC.cards}Flashcards<span class="badge" id="due"></span></a><a href="#/numbers" data-r="numbers">${IC.quiz}Numbers to know</a><a href="#/sources" data-r="sources">${IC.book}Sources</a>${PRIV?`<a href="#/book/588" data-r="book">${IC.book}Book pages</a>`:""}</div>
    <div class="navsecs">${SECS.map((s,i)=>{ const tr = TRACKS.find(x=>x.key===s.track); const head = tr && (i===0 || SECS[i-1].track!==s.track) ? `<div class="navhead">${tr.title}</div>` : ""; const [l,t] = IRStudy.sectionProgress(s); return head + `<details class="ns" data-k="${s.key}"><summary><span class="num">${s.num}</span><span class="nt">${s.title}</span><span class="np">${l}/${t}</span></summary>${s.topics.map(t=>`<a href="#/learn/${s.key}/${t.id}" data-t="${s.key}/${t.id}"><span class="tick">${IRStudy.isLearned(s.key+"/"+t.id)?"✓":""}</span>${t.title}</a>`).join("")}</details>`; }).join("")}</div>
-   <div class="navfoot"><button id="theme" class="btn sm ghost" style="white-space:nowrap">Appearance</button><span>Progress saves in this browser</span></div>`;
+   <div class="navfoot"><span>Progress saves in this browser</span></div>`;
   const due = IRStudy.dueCards().length; document.getElementById("due").textContent = due;
   document.getElementById("q").addEventListener("keydown", e=>{ if (e.key==="Enter") location.hash = "#/search?q="+encodeURIComponent(e.target.value); });
-  document.getElementById("theme").onclick = ()=>{ const r = document.documentElement; const cur = r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); r.dataset.theme = cur==="dark"?"light":"dark"; try{localStorage.setItem("ir-theme", r.dataset.theme);}catch(e){} };
 }
-try { const t = localStorage.getItem("ir-theme"); if (t) document.documentElement.dataset.theme = t; } catch(e){}
 document.addEventListener("keydown", e=>{ if (e.key==="/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); document.getElementById("q").focus(); } });
 
 function mountWidgets(root){

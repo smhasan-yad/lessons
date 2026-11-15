@@ -89,7 +89,8 @@
   .sx-scrub{padding:0 12px}
 }
 /* ---------- desktop: image left, case card above the tabbed controls on the right ---------- */
-@media (min-width:861px){
+/* two columns only when the content area (window minus the 272 px sidebar) fits a 320 px image beside the 410 px panel */
+@media (min-width:1100px){
   .dsa-sim.sx{grid-template-columns:minmax(0,1fr) 410px;gap:0 28px}
   .sx-stagewrap{top:8px;background:none;border-bottom:0}
   .sx .sim-stage{width:min(100%,calc(100dvh - 210px));min-width:320px;margin:0}
