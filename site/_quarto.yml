@@ -1,0 +1,43 @@
+project:
+  type: website
+  resources:
+    - graf-hip-ultrasound/**
+    - interventional-radiology/**
+    - dsa-simulator/**
+    - 3d-vascular-anatomy/**
+    - logo.svg
+    - logo-dark.svg
+    - fonts/**
+    - assets/**
+
+website:
+  title: "Radyssey"
+  description: "Free hands-on radiology for residents: interactive lessons, simulators, 3D anatomy and board-style questions, cited to guidelines and key papers."
+  # RSS and share links use this. The company site on Vercel rewrites /lessons/* to GitHub Pages.
+  site-url: https://www.radyssey.com/lessons
+  favicon: favicon.svg
+  search: true
+  open-graph: true
+  navbar:
+    right:
+      - text: Lessons
+        href: index.qmd
+      - text: Radyssey
+        href: https://www.radyssey.com/
+      - about.qmd
+  page-footer:
+    left: "For education only, not clinical advice."
+    right:
+      - text: "Suggest a topic or report an error"
+        href: about.qmd#feedback
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme-light.scss]
+      dark: [darkly, theme-dark.scss]
+    respect-user-color-scheme: true
+    css: styles.css
+    include-in-header: _preload.html
+    include-after-body: _m3.html
+    lang: en

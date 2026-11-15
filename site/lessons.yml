@@ -1,0 +1,31 @@
+# The library on the home page. Each entry is one thing a resident can open and use.
+# categories: subspecialty first, then the kind of resource. The IR atlas's simulator and 3D explorer have their own
+# entries (static pages in dsa-simulator/ and 3d-vascular-anatomy/ that forward into the atlas).
+- title: "Interventional radiology: an interactive atlas"
+  description: "Twelve problem-based modules, from safe procedures and access to bleeding, ischemia, portal hypertension and oncology. Each opens with a scenario and ends with board-style questions; every fact cites its source."
+  date: 2026-11-15
+  path: interventional-radiology/index.html
+  image: interventional-radiology/card.png
+  image-alt: "Interventional radiology atlas: a 3D vascular tree beside a simulated digital subtraction angiogram"
+  categories: [Interventional radiology, Course]
+- title: "DSA run simulator"
+  description: "Place the catheter, choose rate, volume and C-arm angle, and acquire a run. Contrast follows flow physics into arterial, parenchymal and venous phases. Six guided cases, including a hidden GI bleed."
+  date: 2026-11-15
+  path: dsa-simulator/index.html
+  image: interventional-radiology/card.png
+  image-alt: "A simulated digital subtraction angiogram"
+  categories: [Interventional radiology, Simulator]
+- title: "3D vascular anatomy for IR"
+  description: "Rotate the arteries, veins and portal system on real segmented anatomy. Guided tours, common variants, cut planes, a name-that-vessel quiz and a catheter route planner."
+  date: 2026-11-15
+  path: 3d-vascular-anatomy/index.html
+  image: interventional-radiology/card.png
+  image-alt: "A 3D model of the aorta and its branches"
+  categories: [Interventional radiology, Anatomy, 3D]
+- title: "Graf hip ultrasound: learn it on one image"
+  description: "The Graf method for infant hip ultrasound on one real image: orientation, anatomy, the usability check, the three lines, α and β, and the types, with a self-test."
+  date: 2026-10-26
+  path: graf-hip-ultrasound/index.html
+  image: graf-hip-ultrasound/card.png
+  image-alt: "Schematic infant hip: the Graf baseline, bony roof line and cartilage roof line, with angle alpha at the bony rim"
+  categories: [Paediatric radiology, Ultrasound, Lesson]
