@@ -115,6 +115,44 @@ IRModule({
   {"id":"fc-kit-01","front":"Coil sizing to prevent migration","back":"20–30% larger than the vessel measured on angiography","refs":["vaidya-2008-embolic"]},
   {"id":"fc-kit-02","front":"Disadvantages of NBCA glue","back":"Needs expertise; catheter can be entrapped; polymerisation can reflux proximally or spread distally","refs":["vaidya-2008-embolic"]}
  ],
+ oncall:{
+  title:"A splenic laceration on the table",
+  patient:"<p>A young driver arrives after a crash with a splenic laceration and active bleeding on CT. The attending is gowned and asks you to call out the kit for splenic artery embolization, one item at a time.</p>",
+  vitals:[["BP","92/58"],["HR","118"]],
+  steps:[
+   {q:"You plan a standard 0.035-inch wire for the first access. Which needle do you open?",
+    options:[
+     {t:"18 G", ok:true, fb:"A 0.035-inch wire needs an 18 G needle or bigger. Remember that a bigger gauge number means a smaller needle."},
+     {t:"22 G", ok:false, fb:"A 22 G needle passes an 0.018-inch microwire, not a standard 0.035-inch wire."},
+     {t:"21 G", ok:false, fb:"21 to 22 G needles suit a first access in small vessels, with a microwire, not a 0.035-inch wire."}],
+    read:["sizing"], refs:["core-radiology-2e"]},
+   {q:"You need to select the splenic artery from the aorta. Which catheter shape is a basic visceral selector?",
+    options:[
+     {t:"C2 or SOS reverse-curve catheter", ok:true, fb:"C2 and SOS are the reverse-curve catheters for basic visceral selection, with a single end hole."},
+     {t:"Pigtail flush catheter", ok:false, fb:"A flush catheter has multiple sideholes and is for large vessels such as the aorta, not for selecting a branch."},
+     {t:"Mickelson catheter", ok:false, fb:"Mickelson is for hard selections such as bronchial, intercostal and lumbar arteries, and must be reformed in a large artery."}],
+    read:["catheters"], refs:["core-radiology-2e"]},
+   {q:"The bleeding is from a large, high-flow splenic artery branch and you want a permanent occlusion. Which agent fits best?",
+    options:[
+     {t:"A vascular plug", ok:true, fb:"Plugs are cylinder baskets for larger, high-flow vessels, and splenic trauma is a listed use."},
+     {t:"Autologous clot", ok:false, fb:"Clot is temporary, can recanalise within hours to days and is rarely used now."},
+     {t:"Particles", ok:false, fb:"Particles lodge in small vessels, and their size sets how deep they go. That risks nontarget ischemia, which is the wrong trade here."},
+     {t:"A sclerosant", ok:false, fb:"Sclerosants are for lymphovascular malformations, varices and varicose veins, with the vessel shrinking over weeks."}],
+    read:["embolics"], refs:["vaidya-2008-embolic","core-radiology-2e"]},
+   {q:"A second small feeder needs coils. How do you size and place them?",
+    options:[
+     {t:"Coils 20 to 30% larger than the vessel, distal first and then proximal", ok:true, fb:"Oversizing prevents migration, and coiling distal first closes the back door against retrograde collaterals."},
+     {t:"Coils smaller than the vessel, proximal first", ok:false, fb:"An undersized coil can migrate, and a proximal-first order leaves the back door open to retrograde filling."},
+     {t:"Coils the same size as the vessel, in any order", ok:false, fb:"Size should be 20 to 30% larger, and the order matters: distal first."}],
+    read:["embolics"], refs:["core-radiology-2e"]}
+  ],
+  debrief:[
+   "Wire diameter sets the needle: 0.035-inch needs 18 G or bigger, 0.018-inch passes a 22 G.",
+   "A flush catheter is for big vessels; a single-end-hole reverse curve such as C2 or SOS selects a visceral branch.",
+   "Match the embolic to the vessel and the permanence you want: plugs for large high-flow vessels, particles for small ones with a nontarget risk.",
+   "Size coils 20 to 30% over the vessel and go distal first, then proximal.",
+   "Expect post-embolization syndrome in the first day: pain, fever and nausea."]
+ },
  numbers:[
   {"label":"Needle for 0.035 inch wire / 0.018 inch wire","value":"18 G / 22 G","refs":["core-radiology-2e"]},
   {"label":"1 French","value":"0.33 mm outer diameter","refs":["core-radiology-2e"]},

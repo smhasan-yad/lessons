@@ -73,67 +73,112 @@ function mountWidgets(root){
 /* ---------- pages ---------- */
 function home(){
   const total = SECS.reduce((a,s)=>a+s.topics.length,0), done = SECS.reduce((a,s)=>a+IRStudy.sectionProgress(s)[0],0);
-  const st = IRStudy.mcqStats(); const pct = Math.round(done/total*100);
-  const due = IRStudy.dueCards().length;
+  const st = IRStudy.mcqStats(), due = IRStudy.dueCards().length;
   let lastL = null; try { lastL = JSON.parse(localStorage.getItem("ir-last")||"null"); } catch(e){}
   const cases = window.IRDSASIM ? IRDSASIM.CASES : [], cdone = window.IRDSASIM ? IRDSASIM.casesDone() : {};
-  const nDone = cases.filter(c=>cdone[c.k]).length;
-  main.innerHTML = `<div class="page home">
-   <section class="hero"><div><h1>Interventional radiology, one vessel at a time</h1>
-    <p class="lead">IR you can handle: rotate the vascular tree, ${REAL?"read real angiograms, ":""}acquire your own DSA runs on a physics simulator, puncture a virtual groin, place a filter, then test yourself until the numbers stick.</p>
-    <div class="row">${lastL ? `<a class="btn" href="#/learn/${lastL.key}${lastL.t?"/"+lastL.t:""}">Continue: ${esc(lastL.title)}</a><a class="btn ghost" href="#/learn/${SECS[0].key}">Module 1</a>` : `<a class="btn" href="#/learn/${SECS[0].key}">Start with module 1</a>`}<a class="btn ghost" href="#/explorer">3D anatomy</a><a class="btn ghost" href="#/dsa?m=sim">DSA simulator</a></div>
-    <div class="progressline"><i style="width:${pct}%"></i></div><p class="muted small">${done} of ${total} topics learned, ${st.seen} of ${st.n} questions answered${due?`, ${due} flashcards due`:""}.</p></div>
-    <figure class="herorun" style="margin:0"><canvas width="640" height="480" id="herocv" aria-label="Animated selective renal angiogram"></canvas><figcaption id="herocap">Selective renal DSA: arterial phase</figcaption></figure></section>
-   <div class="stats"><div><b>${SECS.length}</b>modules</div><div><b>${Object.keys(WTITLE).length}</b>hands-on tools</div><div><b>${IR_MCQ.length}</b>board-style questions</div><div><b>${IR_CARDS.length}</b>spaced-repetition cards</div><div><b>${(window.IR_ANAT?IR_ANAT.meshes.length:0)+IR3D.vessels.length}</b>3D structures</div>${REAL?`<div><b>${IR_DSA.length}</b>real DSA runs</div>`:""}<div><b>${cases.length}</b>simulator cases</div></div>
-   <h2>What you can do here</h2>
-   <div class="feat">
-    <a class="fcard" href="#/explorer"><b>3D anatomy</b><p>Real segmented organs, bones and vessels with the IR branch tree on top. Guided tours, cut planes, variants, a name-that-vessel quiz and a catheter route planner.</p></a>
-    ${REAL?`<a class="fcard" href="#/dsa"><b>Real angiograms</b><p>${IR_DSA.length} real DSA runs with clickable anatomy: explore the labels, then quiz yourself on the unlabelled film. The four renal phases play as a cine loop.</p></a>`:""}
-    <a class="fcard hot" href="#/dsa?m=sim"><b>DSA run simulator</b><p>Place the catheter, set rate, volume and C-arm angle, and acquire a run. Contrast follows real flow physics through arterial, parenchymal and venous phases, with reflux, stenosis, extravasation, AV shunt and motion artefact. Workstation tools: remask, pixel shift, roadmap, colour time-to-peak and time–density curves.</p>
-      <span class="muted small">Guided cases: ${nDone} of ${cases.length} solved${cases.length?` · next: ${esc((cases.find(c=>!cdone[c.k])||cases[0]).n)}`:""}</span></a>
-    <a class="fcard" href="#/tools"><b>${Object.keys(WTITLE).length} hands-on tools</b><p>Femoral puncture, balloon and stent sizing, embolic chooser, TASC, portal pressure, ablation zones, IVC filter placement and more.</p></a>
-    <a class="fcard" href="#/quiz"><b>Test yourself</b><p>${IR_MCQ.length} board-style questions with explanations and sources, ${IR_CARDS.length} spaced-repetition flashcards, and a printable numbers sheet.</p></a>
+  const nCase = cases.filter(c=>cdone[c.k]).length;
+  const modDone = SECS.filter(s=>{ const [l,t] = IRStudy.sectionProgress(s); return t && l===t; }).length;
+  const acc = st.seen ? Math.round(st.right/st.seen*100) : 0;
+  const bar = (n, of, label) => { const f = of ? Math.min(1, n/of) : 0; return `<div class="ttp-bar" role="img" aria-label="${esc(label)}"><i style="width:${(f*100).toFixed(1)}%;--full:${f?(100/f).toFixed(0):100}%"></i></div>`; };
+  const IDONE = '<svg class="ic" aria-hidden="true"><use href="#i-done"/></svg>', ITODO = '<svg class="ic" aria-hidden="true"><use href="#i-todo"/></svg>', IPART = '<svg class="ic" aria-hidden="true"><use href="#i-part"/></svg>';
+  const sec = k => SECS.find(s=>s.key===k);
+  const modItem = (k, label) => { const s = sec(k); if (!s) return null; const [l,t] = IRStudy.sectionProgress(s); return {label, href:"#/learn/"+k, state:l===t?"done":l?"part":"todo", ty: l===t?"Lesson, done":`Lesson, ${l} of ${t} topics`}; };
+  const caseItem = k => { const c = cases.find(x=>x.k===k); if (!c) return null; const d = !!cdone[k]; return {label:c.n, href:"#/dsa?m=sim&case="+k, state:d?"done":"todo", ty:d?"Simulator case, done":"Simulator case"}; };
+  const qItem = (k, label) => { const s = sec(k); if (!s) return null; const q = IRStudy.mcqStats(k), need = Math.min(10, q.n); return {label, href:"#/quiz?s="+k, state:q.seen>=need?"done":q.seen?"part":"todo", ty:q.seen>=need?"Questions, done":`Questions, ${q.seen} of ${q.n} answered`}; };
+  let explored = false; try { explored = !!localStorage.getItem("ir-explored"); } catch(e){}
+  const DAYS = [
+    ["Safe procedures and the kit", [modItem("safe","Safe procedures"), modItem("kit","The IR kit"), qItem("kit","Questions on the kit")]],
+    ["Access and your first run", [modItem("access","Access and the angiogram"), caseItem("rate"), qItem("access","Questions on access")]],
+    ["The anatomy you catheterise", [modItem("anatomy","Vascular anatomy for IR"), {label:"Open the 3D anatomy explorer", href:"#/explorer", state:explored?"done":"todo", ty:explored?"3D explorer, opened":"3D explorer"}, qItem("anatomy","Questions on anatomy")]],
+    ["On call: a bleeding patient", [modItem("bleeding","Bleeding"), caseItem("bleed"), qItem("bleeding","Questions on bleeding")]],
+    ["Check yourself", [{label:"A 40-question exam across the atlas", href:"#/quiz", state:st.seen>=40?"done":st.seen?"part":"todo", ty:st.seen>=40?`Exam, ${st.seen} answered`:`Questions, ${st.seen} of 40 answered`}]]
+  ].map(([title, items])=>({title, items:items.filter(Boolean)}));
+  DAYS.forEach(d=>{ d.nd = d.items.filter(i=>i.state==="done").length; d.done = d.nd===d.items.length; });
+  const cur = DAYS.findIndex(d=>!d.done);
+  const ICON = {done:IDONE, part:IPART, todo:ITODO};
+  const pathHtml = DAYS.map((d,i)=>`<li class="${d.done?"done":i===cur?"current":""}"${i===cur?' aria-current="step"':""}>
+     <span class="dn" aria-hidden="true">${i+1}</span>
+     <div><div class="dh"><h3><span class="vh">Day ${i+1}. </span>${d.title}</h3><span class="stat">${d.done?"Done":i===cur?`Today, ${d.nd} of ${d.items.length} done`:`${d.nd} of ${d.items.length} done`}</span></div>
+     <ul>${d.items.map(it=>`<li>${ICON[it.state]}<a href="${it.href}">${esc(it.label)}</a><span class="ty">${esc(it.ty)}</span></li>`).join("")}</ul></div></li>`).join("");
+  const first = DAYS[cur] && DAYS[cur].items.find(i=>i.state!=="done");
+  const tracksHtml = TRACKS.map(tr=>{ const ms = SECS.filter(s=>s.track===tr.key); if (!ms.length) return "";
+    const fin = ms.filter(s=>{ const [l,t] = IRStudy.sectionProgress(s); return l===t; }).length;
+    return `<div class="trk"><div class="trk-h"><h3>${tr.title}</h3><span>${fin} of ${ms.length} finished</span></div>${ms.map(s=>{ const [l,t] = IRStudy.sectionProgress(s);
+      return `<a class="mod" href="#/learn/${s.key}"><div><b>${s.num}. ${s.title}</b><span class="meta">${s.topics.length} topics, ${IRStudy.mcqStats(s.key).n} questions.${s.reviewed?` Last reviewed ${fmtRev(s.reviewed)}.`:""}</span></div>
+      <div class="pg"><span class="readout">${l}</span> of ${t} topics${bar(l,t,`${l} of ${t} topics learned`)}</div></a>`; }).join("")}</div>`; }).join("");
+  main.innerHTML = `<div class="page home dash">
+   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-done" viewBox="0 0 24 24"><circle class="ic-f" cx="12" cy="12" r="10"/><path class="ic-k" d="m7.5 12.5 3 3 6-6.5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-todo" viewBox="0 0 24 24"><circle class="ic-s" cx="12" cy="12" r="9.2" stroke-width="1.8"/></symbol><symbol id="i-part" viewBox="0 0 24 24"><circle class="ic-s" cx="12" cy="12" r="9.2" stroke-width="1.8"/><path d="M12 2.8a9.2 9.2 0 0 1 0 18.4z" class="ic-h"/></symbol></svg>
+   <section class="strip" aria-label="Course"><div><h1>Interventional radiology</h1><p class="promise">Rotation-ready in a week</p></div>
+    <div class="go">${lastL ? `<a class="btn" href="#/learn/${lastL.key}${lastL.t?"/"+lastL.t:""}">Continue: ${esc(lastL.title)}</a><span>Picks up where you left off.</span>` : `<a class="btn" href="${first?first.href:"#/learn/"+SECS[0].key}">Start with day 1</a><span>${done} of ${total} topics learned.</span>`}</div></section>
+   <div class="layout">
+    <div class="left">
+     <section id="path" aria-labelledby="pt"><div class="head"><h2 id="pt">The IR week 1 path</h2><p>About 40 minutes a day</p></div><ol class="path">${pathHtml}</ol></section>
+     <section id="mods" aria-labelledby="md"><div class="head"><h2 id="md">All ${SECS.length} modules</h2><p>${total} topics, ${st.n} questions</p></div>${tracksHtml}</section>
+    </div>
+    <div class="aside">
+     <section id="run" aria-labelledby="rd"><div class="head"><h2 id="rd">Run of the day</h2><span class="streak" id="streak"></span></div>
+      <figure class="monitor"><div class="screen"><canvas id="cv" role="img" aria-label="Schematic selective DSA run"></canvas>
+        <div class="ovl"><div><b>Today's case</b><span id="sub">2 minutes, one question</span></div><div class="r"><b id="tt">0.0 s</b><span id="ph"><i class="live" id="lv"></i><span id="pht">Ready</span></span></div></div></div>
+       <div class="rbar"><div class="phases" aria-hidden="true"><div class="st"></div><div class="mk" id="mk"></div><div class="nm"><span>Arterial</span><span>Parenchymal</span><span>Venous</span></div></div><button class="btn" id="inj" type="button">Inject</button></div>
+       <div class="ask" id="ask" aria-live="polite"><p id="q"></p><div class="opts" id="opts"></div><p class="why" id="why"></p></div></figure></section>
+     <section id="rec" class="rec" aria-labelledby="sr"><h2 id="sr">Study record</h2><p class="note">A study record kept in this browser for your own tracking. It is not a certificate.</p>
+      <dl><div class="m"><dt>Modules finished</dt><dd><span class="readout big">${modDone}<small>of ${SECS.length}</small></span>${bar(modDone,SECS.length,`${modDone} of ${SECS.length} modules finished`)}</dd></div>
+       <div class="m"><dt>Simulator cases solved</dt><dd><span class="readout big">${nCase}<small>of ${cases.length}</small></span>${bar(nCase,cases.length,`${nCase} of ${cases.length} cases solved`)}</dd></div>
+       <div class="m"><dt>Questions answered</dt><dd><span class="readout big">${st.seen}<small>of ${st.n}</small></span>${bar(st.seen,st.n,`${st.seen} of ${st.n} questions answered`)}</dd></div>
+       <div class="m"><dt>Accuracy on the last try</dt><dd><span class="readout big">${st.seen?acc+"%":"No answers yet"}</span>${bar(st.seen?acc:0,100,st.seen?`${acc} percent correct`:"No answers yet")}</dd></div></dl>
+      <div class="due"><div><span class="readout big">${due}</span> <span class="muted small">flashcards due today</span></div>${due?`<a class="btn ghost" href="#/cards">Review ${due} cards</a>`:`<a class="btn ghost" href="#/cards">Open flashcards</a>`}</div></section>
+    </div>
    </div>
-   <h2>Modules</h2>
-   ${TRACKS.map(tr=>{ const ms = SECS.filter(s=>s.track===tr.key); if (!ms.length) return ""; return `<h3 class="trackh">${tr.title}</h3><p class="muted trackp">${tr.sub}</p>
-   <div class="secgrid">${ms.map(s=>{ const [l,t] = IRStudy.sectionProgress(s); return `<a class="seccard" href="#/learn/${s.key}"><span class="num">${s.num}</span><h3>${s.title}</h3><span class="meta">${s.topics.length} topics · ${IRStudy.mcqStats(s.key).n} questions</span><p>${s.sub}</p><div class="pbar"><i style="width:${l/t*100}%"></i></div></a>`; }).join("")}</div>`; }).join("")}
-   <h2>A way through it</h2>
-   <div class="plan">
-    <div><b>Anatomy first.</b> Take the 3D tours in order: aortic landmarks, celiac axis, mesenteric, pelvis, legs, veins, portal system. Then run the name-that-vessel quiz until you get 4 out of 5.</div>
-    <div><b>Then read runs.</b> ${REAL?"Explore each real angiogram with labels on, then take its quiz with labels off. Acquire the same territory on the simulator":"Acquire each territory on the simulator"}, play it phase by phase, and pass its find-the-vessel quiz.</div>
-    <div><b>One module per sitting.</b> Start with its scenario, read it, use every tool in it, ${PRIV?"open the book page beside it when a figure matters":"open the cited guideline when you want more depth"}, then do the quick check at the end.</div>
-    <div><b>Mark it when you can do it.</b> Tick a topic as learned only when the quick check at the end of the module goes well.</div>
-    <div><b>Solve the simulator cases</b> as you reach their modules: injection rates, the arch, GI bleeding, renal artery stenosis, portal venous return and motion artefact.</div>
-    <div><b>Ten minutes of flashcards a day</b> keeps injection rates, thresholds, levels and doses fresh.</div>
-    <div><b>Timed blocks last.</b> When every module is marked, do 40-question exams across the atlas, then review your mistakes.</div>
-   </div>
-   <p class="muted small">${PRIV?`Private study copy: book page images, figures and quotes are rendered from your own PDF for personal study. `:""}Facts are checked against society guidelines, consensus statements and key papers, cited on each topic and question (<a href="#/sources">Sources</a>). Items not yet checked against a primary source say so. ${(()=>{ const r = SECS.map(s=>s.reviewed).filter(Boolean).sort(); return r.length ? `Last reviewed ${fmtRev(r[r.length-1])}. ` : ""; })()}For education only, not clinical advice. ${report("atlas-home", "IR atlas")}. Bones, organs and major vessels in 3D: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.${PRIV?"":` <a href="CREDITS.txt">Credits and licences</a>.`} <button class="linkbtn" id="exp">Back up progress</button> · <label class="linkbtn">Restore backup<input type="file" accept=".json" id="imp" hidden></label> · <button class="linkbtn" id="reset">Reset progress</button></p></div>`;
-  document.getElementById("reset").onclick = ()=>{ if (confirm("Clear all progress, quiz history and card schedules in this browser?")) { IRStudy.reset(); buildNav(); home(); } };
+   <p class="quiet muted small">Every claim cites a guideline, consensus statement or key paper: see <a href="#/sources">Sources</a>. ${(()=>{ const r = SECS.map(s=>s.reviewed).filter(Boolean).sort(); return r.length ? `Last reviewed ${fmtRev(r[r.length-1])}. ` : ""; })()}For education only, not clinical advice. ${report("atlas-home", "IR atlas")}. ${PRIV?`Private study copy: book page images, figures and quotes are rendered from your own PDF for personal study. `:""}Bones, organs and major vessels in 3D: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.${PRIV?"":` <a href="CREDITS.txt">Credits and licences</a>.`} <button class="linkbtn" id="exp">Back up progress</button> · <label class="linkbtn">Restore backup<input type="file" accept=".json" id="imp" hidden></label> · <button class="linkbtn" id="reset">Reset progress</button></p></div>`;
+  document.getElementById("reset").onclick = ()=>{ if (confirm("Clear all progress, quiz history and card schedules in this browser?")) { IRStudy.reset(); try { localStorage.removeItem("ir-oncall"); localStorage.removeItem("ir-explored"); } catch(e){} buildNav(); home(); } };
   document.getElementById("exp").onclick = ()=>IRStudy.exportFile();
   document.getElementById("imp").onchange = e=>{ const f = e.target.files[0]; if (f) IRStudy.importFile(f, ok=>{ alert(ok ? "Progress restored." : "That file is not an IR Atlas backup."); buildNav(); home(); }); };
-  heroRun(document.getElementById("herocv"), document.getElementById("herocap"));
+  main.scrollTop = 0;
+  dayRun();
 }
-/* One orchestrated moment: a renal DSA run plays once on load. */
-function heroRun(cv, cap){
-  if (!cv) return; const g = cv.getContext("2d"); let seed = 7; const rnd = ()=>((seed = (seed*16807)%2147483647)/2147483647);
-  const segs = []; (function br(x,y,a,len,w,d){ if (d>7) return; const x2 = x+Math.cos(a)*len, y2 = y+Math.sin(a)*len; segs.push({x,y,x2,y2,w,d}); br(x2,y2,a-0.38-rnd()*0.22,len*0.74,w*0.7,d+1); br(x2,y2,a+0.34+rnd()*0.22,len*0.74,w*0.7,d+1); })(70,250,-0.05,92,9,0);
-  const vs = segs.map(s=>({x:s.x2+9,y:s.y2+12,x2:s.x+9,y2:s.y+12,w:s.w*1.15,d:s.d}));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; const t0 = performance.now(); const DUR = 6500;
-  const draw = t=>{
-    g.fillStyle = "#e9ebe9"; g.fillRect(0,0,640,480);
-    const art = Math.min(1,t/0.33), par = Math.max(0,Math.min(1,(t-0.38)/0.22)), ven = Math.max(0,Math.min(1,(t-0.62)/0.25)), wash = Math.max(0,(t-0.5)/0.5);
-    g.save(); g.globalAlpha = 0.42*par*(1-Math.max(0,(t-0.88)*4)); g.fillStyle = "#3a3d40"; g.beginPath(); g.ellipse(330,250,205,160,-0.08,0,7); g.fill(); g.restore();
-    g.strokeStyle = "#141618"; g.lineCap = "round";
-    segs.forEach(s=>{ const k = Math.min(1, art*8 - s.d); if (k<=0) return; g.globalAlpha = 1-wash*0.88; g.lineWidth = s.w; g.beginPath(); g.moveTo(s.x,s.y); g.lineTo(s.x+(s.x2-s.x)*k, s.y+(s.y2-s.y)*k); g.stroke(); });
-    vs.forEach(s=>{ const k = Math.min(1, ven*8-(7-s.d)); if (k<=0) return; g.globalAlpha = .8; g.lineWidth = s.w; g.beginPath(); g.moveTo(s.x,s.y); g.lineTo(s.x+(s.x2-s.x)*k, s.y+(s.y2-s.y)*k); g.stroke(); });
-    if (ven>0.85){ g.globalAlpha = .8; g.lineWidth = 18; g.beginPath(); g.moveTo(79,262); g.lineTo(0,262); g.stroke(); }
-    g.globalAlpha = 1; g.strokeStyle = "#5d6166"; g.lineWidth = 4; g.beginPath(); g.moveTo(0,250); g.lineTo(70,250); g.stroke();
-    cap.textContent = "Selective renal DSA: " + (t<0.3?"early arterial phase":t<0.42?"late arterial phase":t<0.66?"parenchymal phase":"venous phase");
-  };
-  if (reduce) return draw(0.5);
-  (function f(){ if (!document.body.contains(cv)) return; const t = Math.min(1,(performance.now()-t0)/DUR); draw(t); if (t<1) requestAnimationFrame(f); else cv.onclick = ()=>heroRun(cv,cap); })();
+/* Run of the day: a date-seeded question about a schematic renal run; the streak counts each day once (localStorage ir-run-day). */
+function dayRun(){
+  const $ = id => document.getElementById(id), cv = $("cv"); if (!cv || !window.RadRun) return;
+  const d = new Date(), key = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  const dayNo = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5);
+  let seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate(); const rnd = ()=>((seed = (seed*16807)%2147483647)/2147483647); rnd(); rnd();
+  const PH = [[0.12,"Early arterial","Main and segmental arteries only; no blush yet."],[0.36,"Late arterial","Small branches fill to the cortex; the organ has not blushed."],[0.52,"Parenchymal","The organ blushes evenly while the arteries wash out."],[0.9,"Venous","The vein fills and drains toward the IVC."]];
+  const kind = dayNo % 2 ? "phase" : "next", pick = kind==="phase" ? Math.floor(rnd()*4) : Math.floor(rnd()*3);
+  const C = kind==="phase"
+    ? {f:PH[pick], q:"Which phase is this frame?", ans:PH[pick][1], why:PH[pick][2]}
+    : {f:PH[pick], q:"Which phase comes next after this frame?", ans:PH[pick+1][1], why:"This frame is "+PH[pick][1].toLowerCase()+". Next: "+PH[pick+1][2].charAt(0).toLowerCase()+PH[pick+1][2].slice(1)};
+  let store = {date:"", streak:0}; try { const s = JSON.parse(localStorage.getItem("ir-run-day")||"null"); if (s && typeof s.streak==="number") store = s; } catch(e){}
+  const dn = k => { const [y,m,dd] = k.split("-").map(Number); return Math.floor(Date.UTC(y, m-1, dd)/864e5); };
+  let answered = store.date===key;
+  const live = store.date && dayNo - dn(store.date) <= 1 ? store.streak : 0;
+  const showStreak = n => $("streak").textContent = n ? n+"-day streak" : "No streak yet";
+  showStreak(live);
+  if (answered) $("sub").textContent = "Done today. Back tomorrow.";
+  const run = RadRun.mount(cv, {duration:5000,
+    onFrame(t){ $("tt").textContent = (t*12).toFixed(1)+" s"; $("mk").style.left = `calc(${(t*100).toFixed(1)}% - 1px)`; },
+    onEnd(){ $("lv").classList.remove("on"); ask(); }});
+  $("tt").textContent = "0.0 s"; $("mk").style.left = "-1px";
+  $("inj").onclick = ()=>{ $("ask").classList.remove("on"); $("mk").classList.add("on"); $("inj").disabled = true; $("inj").textContent = "Injecting"; $("lv").classList.add("on"); $("pht").textContent = "Watch the run"; run.play(); };
+  function ask(){
+    run.draw(C.f[0]); $("mk").classList.remove("on"); $("pht").textContent = "Your call";
+    $("q").textContent = C.q; $("why").textContent = "";
+    $("opts").innerHTML = PH.map(p=>`<button type="button">${p[1]}</button>`).join("");
+    $("opts").querySelectorAll("button").forEach(b=>b.onclick = ()=>{
+      const ok = b.textContent===C.ans;
+      $("opts").querySelectorAll("button").forEach(x=>{ x.disabled = true; if (x.textContent===C.ans) x.classList.add("ok"); });
+      if (!ok) b.classList.add("no");
+      $("pht").textContent = C.f[1];
+      let msg = (ok ? "Right. " : "It is the "+C.ans.toLowerCase()+". ") + C.why;
+      if (!answered) {
+        answered = true; store = {date:key, streak:live+1};
+        try { localStorage.setItem("ir-run-day", JSON.stringify(store)); } catch(e){}
+        showStreak(store.streak); msg += " Streak: "+store.streak+(store.streak===1?" day.":" days."); $("sub").textContent = "Done today. Back tomorrow.";
+      }
+      $("why").textContent = msg; $("mk").classList.add("on"); $("inj").disabled = false; $("inj").textContent = "Replay run";
+    });
+    $("ask").classList.add("on");
+  }
 }
-
 
 /* book figures assigned to topics: candidates = topics in the section whose page <= figure page; best caption/title word overlap wins */
 let FIGMAP = null;
@@ -174,6 +219,7 @@ function learn(key, topicId){
   main.innerHTML = `<div class="page lesson" style="--c:${s.color}">
    <header class="lhead"><span class="num">${s.num}</span><div><h1>${s.title}</h1><p class="lmeta">${s.sub}.${s.reviewed?` Last reviewed ${fmtRev(s.reviewed)}.`:""}</p></div></header>
    <nav class="toc">${s.topics.map(t=>`<a href="#/learn/${key}/${t.id}">${IRStudy.isLearned(key+"/"+t.id)?"✓ ":""}${t.title}</a>`).join("")}${sut.length?`<a href="#/learn/${key}/sutton">From Sutton</a>`:""}<a href="#/learn/${key}/check">Quick check</a></nav>
+   <div data-oncall></div>
    ${s.intro?`<aside class="scenario"><b>Scenario</b>${s.intro}</aside>`:""}
    ${s.topics.map(t=>`<article class="topic" id="t-${t.id}"><div class="th"><h2>${t.title}</h2></div><div class="tb">${t.html}</div>${practiceRow(key, t)}${figStrip(key, t)}
      <div class="tsrc"><span class="muted small">Sources</span> ${window.IRCite(t.refs, {kind:"t", id:t.id})} ${report(key+"/"+t.id, t.title)}</div>
@@ -182,6 +228,7 @@ function learn(key, topicId){
    <article class="topic" id="t-check"><div data-mq></div></article>
    <div class="pn">${prev?`<a class="btn ghost" href="#/learn/${prev.key}">Previous: ${prev.title}</a>`:"<span></span>"}${next?`<a class="btn" href="#/learn/${next.key}">Next: ${next.title}</a>`:`<a class="btn" href="#/quiz">Mixed quiz, all modules</a>`}</div></div>`;
   mountWidgets(main);
+  try { if (window.IROnCall) IROnCall.render(main.querySelector("[data-oncall]"), s); } catch(err){ console.error(err); }
   try { const tt = topicId && s.topics.find(x=>x.id===topicId); localStorage.setItem("ir-last", JSON.stringify({key, t: tt ? tt.id : null, title: `${s.num}. ${s.title}${tt ? " › " + tt.title : ""}`})); } catch(e){}
   main.querySelectorAll("[data-fig]").forEach(f=>f.onclick=()=>lightbox(f.dataset.fig));
   IRStudy.miniQuiz(main.querySelector("[data-mq]"), key, 3);
@@ -249,12 +296,22 @@ function sources(focus){
 function notFound(){ main.innerHTML = `<div class="page"><h1>Not found</h1><a href="#/">Home</a></div>`; }
 
 /* ---------- router ---------- */
-let last = "";
+let last = "", routeTok = 0;
+const TNAME = {explorer:"3D anatomy", quiz:"Questions", cards:"Flashcards", numbers:"Numbers sheet", tools:"Tools", sources:"Sources", search:"Search", book:"Book"};
+function pageTitle(parts){
+  const sfx = " – IR course – Radyssey";
+  if (!parts.length) return "Interventional radiology course – Radyssey";
+  if (parts[0]==="dsa") return "DSA simulator – Radyssey";
+  if (parts[0]==="learn") { const s = SECS.find(x=>x.key===parts[1]); if (s) { const t = parts[2] && s.topics.find(x=>x.id===parts[2]); return (t ? t.title+" – "+s.title : s.title) + sfx; } }
+  return (TNAME[parts[0]] || "Not found") + sfx;
+}
 function route(){
   const h = location.hash.slice(1) || "/"; const [path, qs] = h.split("?"); const params = new URLSearchParams(qs||""); const parts = path.split("/").filter(Boolean);
+  const tok = ++routeTok;
+  document.title = pageTitle(parts);
   nav.querySelectorAll(".navlinks a").forEach(a=>a.classList.toggle("on", a.dataset.r === (parts[0]||"home")));
   nav.querySelectorAll("[data-t]").forEach(a=>a.classList.toggle("on", a.dataset.t === parts.slice(1,3).join("/")));
-  document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false");
+  closeNav();
   const hs = document.getElementById("hsim"); if (hs) { if (parts[0]==="dsa") hs.setAttribute("aria-current","page"); else hs.removeAttribute("aria-current"); }
   const isExp = parts[0]==="explorer";
   if (!isExp && window.IR3D) IR3D.destroy();
@@ -264,10 +321,17 @@ function route(){
   last = path;
   if (same && parts[2]) { const el = document.getElementById("t-"+parts[2]); if (el) { el.scrollIntoView({behavior:"smooth"}); return; } }
   if (!parts.length) return home();
+  /* the 3D meshes load on demand: wait for them before the explorer and DSA pages, unless a newer route arrives */
+  const after = fn => {
+    if (!window.IRAnat || !IRAnat.ready) return fn();
+    main.innerHTML = `<div class="page"><p class="loading" role="status">Loading 3D anatomy…</p></div>`;
+    Promise.resolve(IRAnat.ready()).catch(e=>console.error(e)).then(()=>{ if (tok===routeTok) fn(); });
+  };
   switch(parts[0]){
     case "learn": return learn(parts[1], parts[2]);
-    case "dsa": IRDSA.destroy(); return IRDSA.render(main, params);
-    case "explorer": main.innerHTML = `<div class="xpage"></div>`; return IR3D.mount(main.firstChild, {focus: params.get("v")});
+    case "dsa": return after(()=>{ IRDSA.destroy(); IRDSA.render(main, params); });
+    case "explorer": try { localStorage.setItem("ir-explored","1"); } catch(e){}
+      return after(()=>{ main.innerHTML = `<div class="xpage"></div>`; IR3D.mount(main.firstChild, {focus: params.get("v")}); });
     case "quiz": return IRStudy.renderQuiz(main, params.get("s"));
     case "cards": return IRStudy.renderCards(main);
     case "numbers": return IRStudy.renderNumbers(main);
@@ -278,6 +342,9 @@ function route(){
     default: return notFound();
   }
 }
+function closeNav(){ document.body.classList.remove("nav-open"); burger.setAttribute("aria-expanded","false"); }
+const back = document.createElement("div"); back.id = "navback"; back.onclick = closeNav; document.body.appendChild(back);
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && document.body.classList.contains("nav-open")) { closeNav(); burger.focus(); } });
 burger.onclick = ()=>burger.setAttribute("aria-expanded", String(document.body.classList.toggle("nav-open")));
 buildNav(); window.addEventListener("hashchange", route); route();
 })();

@@ -1,5 +1,7 @@
 project:
   type: website
+  post-render:
+    - ../lessons-src/site-tools/sitemap_extra.py
   resources:
     - graf-hip-ultrasound/**
     - interventional-radiology/**

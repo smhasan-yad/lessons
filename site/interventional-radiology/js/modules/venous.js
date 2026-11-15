@@ -161,6 +161,43 @@ IRModule({
   {"id":"fc-venous-04","front":"Stent patency in SVC, subclavian and brachiocephalic stenosis (meta-analysis)","back":"Primary patency 81.5% to 1 year, 63% at 12–24 months; secondary patency better; very low certainty","refs":["chawla-2025-svcstent"]},
   {"id":"fc-venous-05","front":"Thoracic duct embolization success","back":"Clinical success about 95% for post-surgical chylothorax; leak resolved in 90% after failed surgical ligation","refs":["parikh-2025-tde","nadolski-2018-tde"]}
  ],
+ oncall:{
+  title:"A large PE and a patient who cannot be anticoagulated",
+  patient:"<p>A 58-year-old man has a large pulmonary embolism and leg DVT, but he has a bleeding problem that rules out anticoagulation for now. The team asks you to consider an IVC filter.</p>",
+  vitals:[["Diagnosis","Large PE with leg DVT"],["Anticoagulation","Contraindicated"]],
+  steps:[
+   {q:"Is an IVC filter reasonable for him?",
+    options:[
+     {t:"Yes, because DVT or PE with a contraindication to anticoagulation is an indication", ok:true, fb:"Other indications are recurrent PE despite anticoagulation, and high risk with a contraindication, for example multitrauma."},
+     {t:"No, because PREPIC2 showed filters do not help", ok:false, fb:"PREPIC2 studied patients with severe PE who could be anticoagulated. Adding a filter did not reduce recurrent PE at 3 months (3.0% vs 1.5%, not significant). It does not apply to patients who cannot be anticoagulated."},
+     {t:"Only if he has a recurrent PE first", ok:false, fb:"Recurrent PE despite anticoagulation is one indication, but a contraindication to anticoagulation is another, so he does not have to wait."}],
+    read:["ivc"], refs:["mismetti-2015-prepic2","kaufman-2020-ivcf"]},
+   {q:"You begin with a cavogram using a pigtail catheter. Where do you position the filter?",
+    options:[
+     {t:"Just below the lowest renal vein, including variant veins", ok:true, fb:"This stops the renal vein carrying clot around the filter. Pre-existing IVC thrombus may force higher placement."},
+     {t:"Above the renal veins", ok:false, fb:"The usual position is just below the lowest renal vein."},
+     {t:"At the iliac confluence", ok:false, fb:"The standard level is just below the lowest renal vein, not the confluence."}],
+    read:["ivc"], refs:["kaufman-2020-ivcf","core-radiology-2e"]},
+   {q:"The cavogram shows no inflow from the contralateral iliac vein. What does that suggest, and what do you do?",
+    options:[
+     {t:"A duplicated IVC: place one filter above the confluence, or one in each IVC", ok:true, fb:"No contralateral iliac inflow is the clue for a duplicated IVC."},
+     {t:"A megacava over 30 mm: use a standard filter", ok:false, fb:"Most filters fit an IVC under 28 to 30 mm. A megacava needs a large-caliber device or a filter in each common iliac vein."},
+     {t:"An azygos continuation: place the filter at the renal veins", ok:false, fb:"IVC interruption with azygos continuation is a separate anomaly, associated with polysplenia and congenital heart disease."}],
+    read:["ivc"], refs:["core-radiology-2e"]},
+   {q:"Three months later the bleeding has resolved and he is anticoagulated. What happens to the filter?",
+    options:[
+     {t:"Remove it, because retrievable filters should come out once the indication has passed", ok:true, fb:"The SIR 2020 guideline advises retrieval after the indication has passed, and PREPIC2 planned retrieval at 3 months."},
+     {t:"Leave it, because filters are routine with anticoagulation", ok:false, fb:"Filters are not routine add-ons for patients who can be anticoagulated."},
+     {t:"Leave it, because complications are rare", ok:false, fb:"Complications include access-site thrombosis, IVC thrombosis, perforation, and rarely fracture or embolization."}],
+    read:["ivc"], refs:["kaufman-2020-ivcf","mismetti-2015-prepic2"]}
+  ],
+  debrief:[
+   "Filter indications: contraindication to anticoagulation, recurrent PE despite it, or high risk with a contraindication.",
+   "PREPIC2: no benefit from adding a filter in patients who can be anticoagulated.",
+   "Do a cavogram first and place the filter just below the lowest renal vein.",
+   "A missing contralateral iliac inflow suggests a duplicated IVC.",
+   "Retrievable filters come out once the indication has passed."]
+ },
  numbers:[
   {"label":"Circumaortic left renal vein","value":"roughly 2–10% of people","refs":["core-radiology-2e"]},
   {"label":"Post-thrombotic syndrome 6–24 months, anticoagulation alone (ATTRACT)","value":"48%","refs":["vedantham-2017-attract"]},

@@ -90,6 +90,44 @@ IRModule({
   {"id":"fc-095","front":"Corona mortis","back":"Vessel crossing the superior pubic ramus linking obturator and external iliac systems; in about 46% of hemipelves, venous (42%) more than arterial (25%); arterial form often an obturator artery from the external iliac system","refs":["noussios-2020-corona"]},
   {"id":"fc-anatomy-01","front":"SMA to IMA collateral routes","back":"Marginal artery of Drummond along the colon; central meandering mesenteric channel (arc of Riolan); terms used inconsistently","refs":["fisher-1987-collateral"]}
  ],
+ oncall:{
+  title:"Lower GI bleeding and an unusual hepatic artery",
+  patient:"<p>A 69-year-old man has torrential lower GI bleeding. CT angiography shows a blush in the descending colon, and you take him to angiography. While you are working, you notice anatomy that does not match the textbook.</p>",
+  vitals:[["BP","88/52"],["HR","122"]],
+  steps:[
+   {q:"You need the IMA origin on the aortogram. Where do you expect it first?",
+    options:[
+     {t:"Around L3, on the left anterior aorta", ok:true, fb:"That is the classic level, but in 100 CT scans of living adults the IMA ranged from L2 to L4, so confirm it on your own aortogram."},
+     {t:"At T12, with the celiac axis", ok:false, fb:"T12 is the classic level of the celiac."},
+     {t:"At the L1-L2 disc, with the renal arteries", ok:false, fb:"The renal arteries sit near L1-L2. The IMA is lower."}],
+    read:["landmarks","sma"], refs:["goyal-2020-landmarks","core-radiology-2e"]},
+   {q:"The blush is in the descending colon. Which branch do you select?",
+    options:[
+     {t:"Left colic artery from the IMA", ok:true, fb:"The IMA supplies the descending colon through the left colic, then the sigmoid arteries, ending as the superior rectal."},
+     {t:"Middle colic artery from the SMA", ok:false, fb:"The middle colic supplies the transverse colon."},
+     {t:"Right colic artery from the SMA", ok:false, fb:"The right colic supplies the right colon and hepatic flexure."},
+     {t:"Ileocolic artery from the SMA", ok:false, fb:"The ileocolic supplies the terminal ileum, cecum and appendix."}],
+    read:["sma"], refs:["fisher-1987-collateral","core-radiology-2e"]},
+   {q:"On the celiac run you cannot see a right hepatic artery. Where do you look?",
+    options:[
+     {t:"The SMA, for a replaced or accessory right hepatic artery", ok:true, fb:"In the 1000-donor series this was the commonest variant, about 11%. A replaced right hepatic arises from the SMA with the normal origin absent."},
+     {t:"The aorta, for the entire common hepatic artery", ok:false, fb:"The whole CHA from the aorta was only 0.2%, so look at the commoner option first."},
+     {t:"The left gastric artery, for a right hepatic", ok:false, fb:"The left gastric gives the replaced or accessory left hepatic, about 10%, not the right."}],
+    read:["celiac"], refs:["hiatt-1994-hepatic","core-radiology-2e"]},
+   {q:"Later the SMA run shows a large central channel to the IMA territory. What is it called?",
+    options:[
+     {t:"The meandering mesenteric artery, often called the arc of Riolan", ok:true, fb:"This central channel enlarges when the SMA or IMA origin is occluded. The historical names are used inconsistently, so describe the vessel you see."},
+     {t:"The corona mortis", ok:false, fb:"The corona mortis is a pelvic vessel crossing the superior pubic ramus."},
+     {t:"The pathway of Winslow", ok:false, fb:"Winslow links the subclavian to the external iliac through the epigastric arteries."},
+     {t:"The marginal artery of Drummond, deep in the mesentery", ok:false, fb:"The marginal artery of Drummond runs along the colon wall; the central channel is the meandering mesenteric artery."}],
+    read:["sma"], refs:["fisher-1987-collateral"]}
+  ],
+  debrief:[
+   "Classic levels are averages; confirm the IMA, SMA and renal origins on your own aortogram.",
+   "Know the territory: the IMA gives the left colic, sigmoid and superior rectal arteries.",
+   "A missing right hepatic on the celiac run points to a replaced or accessory right hepatic from the SMA.",
+   "The marginal artery of Drummond and the central channel connect the SMA and IMA territories; describe what you see."]
+ },
  numbers:[
   {"label":"Classic hepatic arterial anatomy","value":"76% of 1000 donor livers","refs":["hiatt-1994-hepatic"]},
   {"label":"Replaced or accessory right hepatic artery (from SMA)","value":"About 11%","refs":["hiatt-1994-hepatic"]},

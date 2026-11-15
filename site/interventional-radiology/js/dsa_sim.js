@@ -45,22 +45,22 @@ const ORG = {"right kidney":{bv:0.12, mtt:3.0}, "left kidney":{bv:0.12, mtt:3.0}
 const VEINS_OF = {rrenal:["rrv"], lrenal:["lrv"], splenic:["splv"], sma:["smv"], ima:["imv"], lga:["coronary"], ileocolic:["smv"], midcolic:["smv"], rcolic:["smv"], jej1:["smv"], jej2:["smv"], lcolic:["imv"], sigmoid:["imv"], suprectal:["imv"], pha:["rhv","mhv","lhv"], rha:["rhv"], lha:["lhv"], lradial:["lbasilic","lceph"], lulnar:["lbasilic"], lbrach:["lbasilic"]};
 /* guided cases: each sets up a run and checks what the learner does */
 const CASES = [
- {k:"rate", n:"Get a diagnostic celiac run", cath:"celiac", set:{rate:2, vol:8},
+ {k:"rate", par:{runs:2, cc:30}, n:"Get a diagnostic celiac run", cath:"celiac", set:{rate:2, vol:8},
   brief:"The first celiac run was faint. Choose a rate and volume that fill the celiac branches well (at least 80 mgI/ml in the vessel), with no reflux into the aorta and an injection lasting at least 3 s. Then press Acquire.",
   learn:"The injected contrast mixes with the vessel's own flow, so strength ≈ rate ÷ (rate + flow). Too slow and the run is faint; faster than the vessel can carry and it refluxes. Volume = rate × how long you want the branches filled. Typical mesenteric injections are of the order of 5 cc/s for 25 cc; local protocols vary."},
- {k:"arch", n:"Open the aortic arch", cath:"arch", carm:[0,0],
+ {k:"arch", par:{runs:1, cc:50}, n:"Open the aortic arch", cath:"arch", carm:[0,0],
   brief:"In AP the ascending aorta, arch and descending aorta overlap, hiding the branch origins. Rotate the C-arm until the arch opens out and the three great-vessel origins separate, then Acquire.",
   learn:"The arch runs from right-anterior to left-posterior, so a left anterior oblique (LAO) view of about 30–45° lays it out flat. The origins of the brachiocephalic, left common carotid and left subclavian arteries then separate."},
- {k:"portal", n:"Indirect portography", cath:"abd",
+ {k:"portal", par:{runs:2, cc:50}, n:"Indirect portography", cath:"abd",
   brief:"Show the portal vein without puncturing it. Choose a catheter position, acquire a run and play or scrub it until the portal vein fills.",
   learn:"Contrast injected into the splenic artery or the SMA returns through the splenic vein or SMV into the portal vein in the venous phase (arterial or indirect portography). The run must be long enough: venous return takes several seconds."},
- {k:"bleed", n:"Find the lower GI bleed", cath:"abd", hidden:true, answers:[["celiac","Celiac axis"],["sma","Superior mesenteric artery"],["ima","Inferior mesenteric artery"]],
+ {k:"bleed", par:{runs:3, cc:60}, n:"Find the lower GI bleed", cath:"abd", hidden:true, answers:[["celiac","Celiac axis"],["sma","Superior mesenteric artery"],["ima","Inferior mesenteric artery"]],
   brief:"A haemodynamically unstable patient with active lower GI bleeding is sent for angiography. The bleeding branch is hidden. Find the extravasation using as little contrast as you can, then name the territory.",
   learn:"Angiography needs a bleeding rate of about 0.5–1.0 mL/min to show extravasation (traditional figure; DSA may do slightly better; Walker 2012). Extravasation is a blush that grows and persists into the venous phase, unlike a vessel, which washes out. Selective SMA and IMA runs show it better, and with less contrast, than repeated flush aortograms."},
- {k:"ras", n:"Which renal artery is narrowed?", cath:"abd", hidden:true, answers:[["rrenal","Right renal artery"],["lrenal","Left renal artery"]],
+ {k:"ras", par:{runs:1, cc:30}, n:"Which renal artery is narrowed?", cath:"abd", hidden:true, answers:[["rrenal","Right renal artery"],["lrenal","Left renal artery"]],
   brief:"An older smoker has resistant hypertension and rising creatinine. One renal artery has a significant stenosis near its origin. Acquire runs, use Colour TTP or time–density curves if it helps, then choose the side.",
   learn:"A flow-limiting stenosis (about 70% or more) delays and lowers opacification beyond it: that kidney's arteries peak later and its nephrogram is fainter and later. Atherosclerotic stenosis sits at the ostium or proximal artery; fibromuscular dysplasia affects the mid and distal artery."},
- {k:"motion", n:"Fix a motion artefact", cath:"rrenal", set:{mot:2},
+ {k:"motion", par:{runs:1, cc:15}, n:"Fix a motion artefact", cath:"rrenal", set:{mot:2},
   brief:"The patient moved 3 s into this renal run, so late frames show light and dark bone edges. Go to a frame after 4 s and use Pixel shift x and y to re-register the mask until the bones disappear.",
   learn:"Subtraction assumes nothing moved between the mask and the live frame. Pixel shift slides the mask to match the live frame. It fixes rigid movement, but not bowel peristalsis or breathing that changes from frame to frame, so breath-holds and antispasmodics still matter."}
 ];
@@ -86,59 +86,85 @@ const NM = (1<<20)-1, NOISE = new Float32Array(NM+1);
 for (let i=0;i<=NM;i+=2){ const u = Math.max(1e-9, rndN()), v = rndN(), r = Math.sqrt(-2*Math.log(u)); NOISE[i] = r*Math.cos(2*Math.PI*v); NOISE[i+1] = r*Math.sin(2*Math.PI*v); }
 
 let SIM = null;
-function destroy(){ if (SIM) { SIM.alive = false; cancelAnimationFrame(SIM.raf); SIM = null; } }
+function destroy(){ mountTok++; if (SIM) { SIM.alive = false; cancelAnimationFrame(SIM.raf); if (SIM.ro) SIM.ro.disconnect(); if (SIM.mq && SIM.mqf) SIM.mq.removeEventListener("change", SIM.mqf); SIM = null; } }
 
+let mountTok = 0;
+/* the 3D mesh data loads lazily (IRAnat.ready); never assume window.IR_ANAT exists at script load, read it when mounting */
 function mount(body, opts){
+  if (window.IRAnat && window.IRAnat.ready && !window.IR_ANAT) {
+    destroy(); const tok = mountTok; body.innerHTML = '<p class="muted" role="status">Loading 3D anatomy…</p>';
+    const go = ()=>{ if (tok === mountTok && body.isConnected) mount2(body, opts); };
+    Promise.resolve(window.IRAnat.ready()).then(go, go); return; }
+  mount2(body, opts);
+}
+const TABS = [["case","Case"],["inj","Injection"],["carm","C-arm"],["tools","Tools"]];
+function mount2(body, opts){
   opts = opts || {};
   if (!window.THREE || !window.IR3D) { body.innerHTML = '<p class="warn">3D library not loaded.</p>'; return; }
   destroy();
-  body.innerHTML = `<div class="dsa-sim">
-   <div class="sim-main">
-    <div class="sim-stage"><canvas class="sim-img"></canvas><svg class="sim-labels" viewBox="0 0 448 448" preserveAspectRatio="none"></svg>
-      <div class="sim-hud"><span data-fr></span><span data-ph></span></div><div class="sim-busy" data-busy hidden></div><div class="sim-tip"></div></div>
-    <div class="sim-bar">
-      <div class="seg sm" data-view><button data-v="dsa" class="on">DSA</button><button data-v="native">Native</button><button data-v="mip">Peak opacification</button><button data-v="road">Roadmap</button><button data-v="ttp">Colour TTP</button></div>
-      <div class="seg sm" data-labs aria-label="Vessel labels"><button data-lab="off">No labels</button><button data-lab="main" class="on">Main labels</button><button data-lab="all">All labels</button></div>
-      <input type="range" min="0" max="10" value="0" data-scrub aria-label="Frame">
-    </div>
-    <div class="sim-post">
-      <div class="sim-learn"><div class="row between"><b>Find the vessel</b><span><button class="btn ghost sm" data-quiz>Start quiz</button></span></div>
-        <div class="small" data-qmsg>Ten questions on the run you just acquired: click the vessel that is named. Labels are hidden while you play.</div></div>
-      <div class="sim-ttpbar" data-ttpbar hidden><span>early</span><i></i><span>late</span><b data-ttprange></b></div>
-      <div class="sim-tdc"><div class="row between"><b>Time–density curves</b><span><button class="btn ghost sm" data-roi>Place ROI</button> <button class="btn ghost sm" data-roiclr>Clear</button></span></div>
-        <canvas data-tdc width="640" height="170"></canvas><div class="small muted" data-tdcinfo>Press <b>Place ROI</b>, then click up to four spots on the run. Try one ROI before a stenosis and one after it: the distal curve peaks later and lower.</div></div>
-    </div>
+  const viewBtns = `<button data-v="dsa" class="on">DSA</button><button data-v="native">Native</button><button data-v="mip">Peak opacification</button><button data-v="road">Roadmap</button><button data-v="ttp">Colour TTP</button>`;
+  body.innerHTML = `<div class="dsa-sim sx">
+   <div class="sx-stagewrap" data-stagewrap>
+    <div class="sim-stage"><canvas class="sim-img" role="img" aria-label="Simulated DSA run"></canvas><svg class="sim-labels" viewBox="0 0 448 448" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sim-hud" data-hud><div class="l"><b data-hcath></b><span data-hinj></span></div><div class="r"><b data-fr></b><span data-ph></span></div></div><div class="sim-busy" data-busy hidden></div><div class="sim-tip"></div></div>
+    <div class="sx-ttpbar" data-ttpbar hidden><span>early</span><i></i><span>late</span><b data-ttprange></b></div>
+    <div class="sx-views seg sm" data-view aria-label="Image type">${viewBtns}</div>
+    <label class="sx-scrub">Frame <input type="range" min="0" max="10" value="0" data-scrub aria-label="Frame"></label>
    </div>
-   <aside class="sim-ctl">
-    <h4>Guided case</h4><select data-case><option value="">Free practice</option>${CASES.map(c=>`<option value="${c.k}">${casesDone()[c.k]?"✓ ":""}${c.n}</option>`).join("")}</select>
-    <div class="casecard" data-casecard hidden></div>
-    <h4>Catheter and injection</h4><select data-cath>${CATH.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select>
-    <div class="grid2"><label>Rate (cc/s)<input type="number" min="1" max="40" value="5" data-rate></label><label>Volume (cc)<input type="number" min="4" max="80" value="25" data-vol></label></div>
-    <label class="wl">Contrast <select data-mgi><option value="350">350 mgI/ml</option><option value="300" selected>300 mgI/ml</option><option value="240">240 mgI/ml</option><option value="150">150 (half strength)</option></select></label>
-    <div class="muted small" data-rec></div>
-    <h4>C-arm and exposure</h4>
-    <label class="wl">LAO / RAO <input type="range" min="-45" max="45" value="0" data-lao><output data-laoo>AP</output></label>
-    <label class="wl">Cranial / caudal <input type="range" min="-35" max="35" value="0" data-cra><output data-crao>0°</output></label>
-    <div class="grid2"><label>Frame rate<select data-fps><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option><option>15</option></select></label>
-      <label>Dose per frame<select data-dose><option value="250">Low</option><option value="800" selected>Normal</option><option value="2500">High</option></select></label></div>
-    <h4>Patient</h4>
-    <div class="grid2"><label>Heart rate<input type="number" min="40" max="150" value="70" data-hr></label>
-      <label>Motion<select data-mot><option value="0">Breath-hold</option><option value="1">Breathing</option><option value="2">Moves at 3 s</option></select></label></div>
-    <label class="wl">Stenosis <input type="range" min="0" max="90" step="10" value="0" data-sten><output data-steno>none</output></label>
-    <div class="muted small" data-stenwhere></div>
-    <label class="sw"><span>Active extravasation</span><input type="checkbox" data-ext><i></i></label>
-    <label class="sw"><span>Arteriovenous shunt</span><input type="checkbox" data-avf><i></i></label>
-    <div class="row"><button class="btn" data-go>Acquire run</button><button class="btn ghost" data-stop>Stop</button></div>
-    <div class="verdict" data-msg>Choose a catheter position and press Acquire.</div>
-    <h4>Post-processing</h4>
-    <label class="wl">Window <input type="range" min="20" max="400" value="150" data-win><output data-wino></output></label>
-    <label class="wl">Level <input type="range" min="-50" max="250" value="60" data-lev><output data-levo></output></label>
-    <label class="wl">Mask frame <select data-mask><option value="-1">Auto (pre-contrast)</option></select></label>
-    <label class="wl">Pixel shift x <input type="range" min="-12" max="12" step="0.5" value="0" data-shx><output data-shxo>0</output></label>
-    <label class="wl">Pixel shift y <input type="range" min="-12" max="12" step="0.5" value="0" data-shy><output data-shyo>0</output></label>
-    <label class="wl">Landmark <input type="range" min="0" max="100" value="0" data-lm><output data-lmo>0%</output></label>
-    <label class="sw"><span>Invert (white vessels)</span><input type="checkbox" data-inv><i></i></label>
-   </aside></div>`;
+   <section class="sx-sheet" aria-label="Controls">
+    <div class="sx-tabs" role="tablist" aria-label="Simulator controls">${TABS.map(([k,n],i)=>`<button role="tab" class="sx-tab sx-tab-${k}" id="sxt-${k}" data-tab="${k}" aria-controls="sxp-${k}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${n}</button>`).join("")}</div>
+
+    <div class="sx-panel sx-case on" id="sxp-case" data-panel="case" role="tabpanel" aria-labelledby="sxt-case" tabindex="0">
+      <label class="sx-field">Case <select data-case><option value="">Free practice</option>${CASES.map(c=>`<option value="${c.k}">${casesDone()[c.k]?"✓ ":""}${c.n}</option>`).join("")}</select></label>
+      <div class="sx-casecard" data-casecard></div>
+    </div>
+
+    <div class="sx-panel" id="sxp-inj" data-panel="inj" role="tabpanel" aria-labelledby="sxt-inj" tabindex="0" hidden>
+      <label class="sx-field">Catheter position <select data-cath>${CATH.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select></label>
+      <div class="grid2"><label class="sx-field">Rate (cc/s)<input type="number" inputmode="decimal" min="1" max="40" value="5" data-rate></label><label class="sx-field">Volume (cc)<input type="number" inputmode="decimal" min="4" max="80" value="25" data-vol></label></div>
+      <label class="sx-field">Contrast <select data-mgi><option value="350">350 mgI/ml</option><option value="300" selected>300 mgI/ml</option><option value="240">240 mgI/ml</option><option value="150">150 (half strength)</option></select></label>
+      <p class="muted small" data-rec></p>
+      <h4>Patient</h4>
+      <div class="grid2"><label class="sx-field">Heart rate<input type="number" inputmode="numeric" min="40" max="150" value="70" data-hr></label>
+        <label class="sx-field">Motion<select data-mot><option value="0">Breath-hold</option><option value="1">Breathing</option><option value="2">Moves at 3 s</option></select></label></div>
+      <label class="wl">Stenosis <output data-steno>none</output><input type="range" min="0" max="90" step="10" value="0" data-sten></label>
+      <p class="muted small" data-stenwhere></p>
+      <label class="sw"><span>Active extravasation</span><input type="checkbox" data-ext><i></i></label>
+      <label class="sw"><span>Arteriovenous shunt</span><input type="checkbox" data-avf><i></i></label>
+      <div class="verdict" data-msg>Choose a catheter position and press Acquire.</div>
+    </div>
+
+    <div class="sx-panel" id="sxp-carm" data-panel="carm" role="tabpanel" aria-labelledby="sxt-carm" tabindex="0" hidden>
+      <label class="wl">LAO / RAO <output data-laoo>AP</output><input type="range" min="-45" max="45" value="0" data-lao></label>
+      <div class="sx-presets"><button class="btn ghost" data-lao-set="-30">RAO 30</button><button class="btn ghost" data-lao-set="0">AP</button><button class="btn ghost" data-lao-set="30">LAO 30</button></div>
+      <label class="wl">Cranial / caudal <output data-crao>0°</output><input type="range" min="-35" max="35" value="0" data-cra></label>
+      <h4>Exposure</h4>
+      <div class="grid2"><label class="sx-field">Frame rate<select data-fps><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option><option>15</option></select></label>
+        <label class="sx-field">Dose per frame<select data-dose><option value="250">Low</option><option value="800" selected>Normal</option><option value="2500">High</option></select></label></div>
+    </div>
+
+    <div class="sx-panel" id="sxp-tools" data-panel="tools" role="tabpanel" aria-labelledby="sxt-tools" tabindex="0" hidden>
+      <div class="sx-tools-view"><p class="sx-l">Image type</p><div class="seg sm" data-view aria-label="Image type">${viewBtns}</div></div>
+      <p class="sx-l">Vessel labels</p><div class="seg sm" data-labs aria-label="Vessel labels"><button data-lab="off">No labels</button><button data-lab="main" class="on">Main labels</button><button data-lab="all">All labels</button></div>
+      <h4>Post-processing</h4>
+      <label class="wl">Window <output data-wino></output><input type="range" min="20" max="400" value="150" data-win></label>
+      <label class="wl">Level <output data-levo></output><input type="range" min="-50" max="250" value="60" data-lev></label>
+      <label class="wl">Mask frame <select data-mask><option value="-1">Auto (pre-contrast)</option></select></label>
+      <label class="wl">Pixel shift x <output data-shxo>0</output><input type="range" min="-12" max="12" step="0.5" value="0" data-shx></label>
+      <label class="wl">Pixel shift y <output data-shyo>0</output><input type="range" min="-12" max="12" step="0.5" value="0" data-shy></label>
+      <label class="wl">Landmark <output data-lmo>0%</output><input type="range" min="0" max="100" value="0" data-lm></label>
+      <label class="sw"><span>Invert (white vessels)</span><input type="checkbox" data-inv><i></i></label>
+      <div class="sx-box"><div class="row between"><b>Time–density curves</b><span class="sx-btns"><button class="btn ghost sm" data-roi aria-pressed="false">Place ROI</button> <button class="btn ghost sm" data-roiclr>Clear</button></span></div>
+        <canvas data-tdc width="640" height="170"></canvas><div class="small muted" data-tdcinfo>Press <b>Place ROI</b>, then tap up to four spots on the run. Try one ROI before a stenosis and one after it: the distal curve peaks later and lower.</div></div>
+      <div class="sx-box"><div class="row between"><b>Find the vessel</b><span><button class="btn ghost sm" data-quiz>Start quiz</button></span></div>
+        <div class="small" data-qmsg>Ten questions on the run you just acquired: tap the vessel that is named. Labels are hidden while you play.</div></div>
+    </div>
+
+    <div class="sx-acq">
+      <p class="sx-status" data-status role="status" aria-live="polite"></p>
+      <div class="sx-acqrow"><button class="btn sx-go" data-go>Acquire run</button><button class="btn ghost sx-stop" data-stop>Stop</button></div>
+    </div>
+   </section></div>`;
   const $ = s=>body.querySelector(s), val = s=>+$(s).value;
   const N = 448, NN = N*N;
   const stage = $(".sim-stage"), cv = $(".sim-img"), ctx = cv.getContext("2d"); cv.width = cv.height = N;
@@ -190,7 +216,7 @@ function mount(body, opts){
 
   /* ---------- state ---------- */
   const st = {t:0, f:0, F:1, fps:3, T:10, Ti:5, n0:800, hr:70, mot:0, playing:false, view:"dsa", rois:[], roiMode:false, an:null, job:0,
-    organs:[], ext:null, fovPts:[], phase:{}, maskKey:"", K:6.6, lab:"main", cs:null};
+    organs:[], ext:null, fovPts:[], phase:{}, maskKey:"", K:6.6, lab:"main", cs:null, free:{runs:0, cc:0}, warnShort:""};
   const Q = {on:false, n:0, ok:0, target:null, flash:null};
   const A = new Float32Array(NN), IOD = new Float32Array(NN), LIVE = new Float32Array(NN), MASK = new Float32Array(NN), TMP = new Float32Array(NN), TMP2 = new Float32Array(NN);
   let P = null; // projection
@@ -297,7 +323,7 @@ function mount(body, opts){
     st.F = Math.max(2, Math.floor(st.T*st.fps) + 1);
     $("[data-scrub]").max = st.F - 1;
     const ms = $("[data-mask]"), keep = ms.value; ms.innerHTML = `<option value="-1">Auto (pre-contrast)</option>` + Array.from({length:st.F}, (_,i)=>`<option value="${i}">Frame ${i+1} (${(i/st.fps).toFixed(1)} s)</option>`).join(""); ms.value = +keep < st.F ? keep : "-1";
-    st.reached = reached; st.cmix = cmix; st.last = {reflux, strength: Math.round(cmix*mgi), Ti: st.Ti, lao: val("[data-lao]"), cra: val("[data-cra]"), cath: c.k, vol};
+    st.reached = reached; st.cmix = cmix; st.last = {reflux, strength: Math.round(cmix*mgi), Ti: st.Ti, lao: val("[data-lao]"), cra: val("[data-cra]"), cath: c.k, vol, rate};
     // field of view: everything this injection opacifies
     const pts = []; reached.forEach(v=>v._sim.P.forEach(p=>pts.push(p)));
     for (let s=nVesselSegs;s<nS;s++) if (KIND[s]) pts.push(segs[s].b);
@@ -320,6 +346,7 @@ function mount(body, opts){
     if (orgV.length) f += `Parenchymal blush expected in the ${orgV.join(", ")}`;
     if (veinV.length) f += `${orgV.length?", then":"Then"} venous return${veinV.some(({x})=>["splv","smv","imv"].includes(x))?" through the portal vein (indirect portography)":""}.`; else if (orgV.length) f += ".";
     msg.className = "verdict"+(reflux || cmix < 0.22 && !c.flush ? " warn" : ""); msg.innerHTML = f;
+    st.warnShort = reflux ? "Reflux: the rate is more than this vessel carries." : (!c.flush && cmix < 0.22 || c.flush && cmix < 0.14) ? "Under-filled: too little contrast for this flow." : "";
     st.an = null; st.maskKey = "";
     project();
   }
@@ -335,7 +362,7 @@ function mount(body, opts){
     P = {X, Y, Z, cx, cy, k, half};
     $("[data-laoo]").textContent = Math.abs(lao)<0.01 ? "AP" : (lao>0?"LAO ":"RAO ")+Math.round(Math.abs(lao*180/Math.PI))+"°";
     $("[data-crao]").textContent = Math.abs(cra)<0.01 ? "0°" : (cra>0?"Cranial ":"Caudal ")+Math.round(Math.abs(cra*180/Math.PI))+"°";
-    buildFootprints(); buildAnatomy(); buildOrgans();
+    projGen++; buildFootprints(); buildAnatomy(); buildOrgans();
     st.an = null; st.maskKey = "";
   }
   const px = p=>[(p.dot(P.X) - P.cx)*P.k + N/2, N/2 - (p.dot(P.Y) - P.cy)*P.k, p.dot(P.Z)];
@@ -463,30 +490,58 @@ function mount(body, opts){
             r = bg*(1-a) + c[0]*255*a; g = bg*(1-a) + c[1]*255*a; b = bg*(1-a) + c[2]*255*a; }
           d[4*i] = r; d[4*i+1] = g; d[4*i+2] = b; d[4*i+3] = 255; }
         ctx.putImageData(img, 0, 0); $("[data-ttprange]").textContent = `time to peak ${t0.toFixed(1)}–${t1.toFixed(1)} s after injection`; } }
-    $("[data-fr]").textContent = `Frame ${f+1}/${st.F} · ${t.toFixed(2)} s`;
+    $("[data-fr]").textContent = t.toFixed(1)+" s"; $("[data-scrub]").setAttribute("aria-valuetext", `Frame ${f+1} of ${st.F}, ${t.toFixed(2)} s`);
+    const Lh = st.last; $("[data-hcath]").textContent = CATH.find(c=>c.k===Lh.cath).n.replace(/ \(.*\)/,""); $("[data-hinj]").textContent = `${Lh.rate} cc/s for ${Lh.vol} cc`;
     const tr = t - T0, ph = view === "mip" || view === "ttp" ? "Whole run" : tr < 0.05 ? "Mask (pre-contrast)" : tr < st.phase.organ ? "Arterial phase" : tr < st.phase.vein ? "Parenchymal phase" : "Venous phase";
     $("[data-ph]").textContent = ph; $("[data-scrub]").value = f;
     overlay(); tdc(); caseTick();
   }
   function segPath(v){ let d = ""; for (let i=0;i<SEG;i++){ const s = v._sim.s0+i; if (segs[s].skip) continue; d += (d ? "L" : "M") + seg2d[s*5].toFixed(1)+","+seg2d[s*5+1].toFixed(1) + "L" + seg2d[s*5+2].toFixed(1)+","+seg2d[s*5+3].toFixed(1); } return d; }
+  /* ---------- vessel labels: measured text, collision-free placement, cached while the set of visible vessels is unchanged ---------- */
+  let projGen = 0, labCache = {sig:"", html:""}, labCtx = null, labFont = "";
+  const labW = (txt, fs)=>{ if (!labCtx) labCtx = document.createElement("canvas").getContext("2d"); if (!labFont) labFont = getComputedStyle(svg).fontFamily || "sans-serif";
+    labCtx.font = `600 ${fs}px ${labFont}`; return labCtx.measureText(txt).width + 0.3*fs; };
+  const inRect = (r, x, y, p)=>x > r[0]-p && x < r[2]+p && y > r[1]-p && y < r[3]+p;
+  const lineHits = (x1, y1, x2, y2, r, p)=>{ for (let i=0;i<=10;i++){ const t = i/10; if (inRect(r, x1+(x2-x1)*t, y1+(y2-y1)*t, p)) return true; } return false; };
+  const rectsHit = (a, b, p)=>!(a[2]+p < b[0] || a[0]-p > b[2] || a[3]+p < b[1] || a[1]-p > b[3]);
+  function labelLayout(items, fs, topY){
+    const placed = [], pad = Math.max(1.5, fs*0.2), h = fs*1.2; let out = "";
+    const free = (r, ax, ay, lx, ly)=>{
+      if (r[0] < 2 || r[2] > N-2 || r[3] > N-2 || r[1] < topY) return false;
+      for (const q of placed) { if (rectsHit(r, q.r, pad)) return false; if (inRect(r, q.ax, q.ay, pad) || lineHits(q.ax, q.ay, q.lx, q.ly, r, 1)) return false;
+        if (inRect(q.r, ax, ay, pad*0.5) || lineHits(ax, ay, lx, ly, q.r, 1)) return false; }
+      return true; };
+    items.forEach(({v, name, anchors})=>{
+      const w = labW(name, fs); let done = false;
+      for (const dist of [fs*1.1, fs*1.8, fs*2.7, fs*3.8, fs*5.2]) { if (done) break;
+        for (const A of anchors) { if (done) break;
+          const {x:ax, y:ay, dx, dy, rr} = A, d = dist + rr;
+          // four candidate positions: either side of the vessel (normal), then straight left or right
+          for (const [ox, oy] of [[-dy*d, dx*d], [dy*d, -dx*d], [d, 0], [-d, 0]]) {
+            const tx = ax + ox, ty = ay + oy + fs*0.35, left = ox < 0;
+            const r = left ? [tx-w, ty-fs*0.88, tx, ty+fs*0.32] : [tx, ty-fs*0.88, tx+w, ty+fs*0.32];
+            if (!free(r, ax, ay, tx, ty - fs*0.3)) continue;
+            placed.push({r, ax, ay, lx:tx, ly:ty - fs*0.3}); done = true;
+            out += `<line class="ld" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty-fs*0.3).toFixed(1)}"/><circle class="ldot" cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(fs*0.17).toFixed(1)}"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${left?"end":"start"}">${esc(name)}</text>`;
+            break; } } } });
+    return out; }
   function overlay(){
+    const cw = cv.clientWidth || N, fs = Math.max(8.5, (cw < 520 ? 11 : 12)*N/cw); svg.style.setProperty("--lab-fs", fs.toFixed(2)+"px");
     let s = "";
     if (Q.flash) { if (Q.flash.wrong) s += `<path class="qflash qwrong" d="${segPath(Q.flash.wrong)}"/>`; s += `<path class="qflash" d="${segPath(Q.flash.v)}"/>`; }
     if (st.lab !== "off" && st.reached && !Q.on && st.view !== "native") {
-      const tr = st.t - T0, tp = ft(tr), whole = st.view === "mip" || st.view === "ttp", boxes = [];
-      const hit = r=>r[0] < 2 || r[1] < 14 || r[2] > N-2 || r[3] > N-2 || boxes.some(b=>!(r[2]+2 < b[0] || r[0]-2 > b[2] || r[3]+1 < b[1] || r[1]-1 > b[3]));
+      const tr = st.t - T0, tp = ft(tr), whole = st.view === "mip" || st.view === "ttp", items = [];
       tube.filter(v=>st.lab === "all" ? v.r >= 0.06 : (v.r >= 0.15 || MAIN_LAB.has(v.id))).sort((a,b)=>b.r-a.r).forEach(v=>{
-        let sg = -1;
+        const anchors = [];
         for (const fr of [0.5,0.35,0.65,0.2,0.8,0.1,0.9]) { const k = v._sim.s0 + Math.floor(SEG*fr); if (!KIND[k] || segs[k].skip) continue; if (!whole && segConc(k, tr, tp) < 0.04) continue;
-          const x = (seg2d[k*5]+seg2d[k*5+2])/2, y = (seg2d[k*5+1]+seg2d[k*5+3])/2; if (x < 4 || y < 4 || x > N-4 || y > N-4) continue; sg = k; break; }
-        if (sg < 0) return;
-        const ax = (seg2d[sg*5]+seg2d[sg*5+2])/2, ay = (seg2d[sg*5+1]+seg2d[sg*5+3])/2; let dx = seg2d[sg*5+2]-seg2d[sg*5], dy = seg2d[sg*5+3]-seg2d[sg*5+1]; const L = Math.hypot(dx,dy) || 1; dx /= L; dy /= L;
-        const name = shortName(v.name), w = name.length*5.1 + 3, rr = seg2d[sg*5+4];
-        for (const dist of [14, 24, 36, 50]) for (const sgn of [1,-1]) { const tx = ax - dy*(dist+rr)*sgn, ty = ay + dx*(dist+rr)*sgn + 3; const left = tx < ax;
-          const rect = left ? [tx-w, ty-9, tx, ty+2] : [tx, ty-9, tx+w, ty+2]; if (hit(rect)) continue; boxes.push(rect);
-          s += `<line class="ld" x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty-3).toFixed(1)}"/><circle class="ldot" cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="1.6"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${left?"end":"start"}">${esc(name)}</text>`; return; }
-      }); }
-    st.rois.forEach((r,i)=>{ s += `<circle cx="${r[0]}" cy="${r[1]}" r="4.5" fill="none" stroke="${ROI_COL[i]}" stroke-width="2"/><text class="roi" x="${r[0]+7}" y="${r[1]+4}" fill="${ROI_COL[i]}">${i+1}</text>`; });
+          const x = (seg2d[k*5]+seg2d[k*5+2])/2, y = (seg2d[k*5+1]+seg2d[k*5+3])/2; if (x < 4 || y < 4 || x > N-4 || y > N-4) continue;
+          let dx = seg2d[k*5+2]-seg2d[k*5], dy = seg2d[k*5+3]-seg2d[k*5+1]; const L = Math.hypot(dx,dy) || 1; anchors.push({x, y, dx: dx/L, dy: dy/L, rr: seg2d[k*5+4]}); if (anchors.length >= 4) break; }
+        if (anchors.length) items.push({v, name: shortName(v.name), anchors}); });
+      const hud = $("[data-hud]"), topY = Math.max(14, (hud.offsetHeight + 6)*N/cw);
+      const sig = projGen + "|" + fs.toFixed(1) + "|" + items.map(i=>i.v.id).join(",");
+      if (sig !== labCache.sig) labCache = {sig, html: labelLayout(items, fs, topY)};
+      s += labCache.html; }
+    st.rois.forEach((r,i)=>{ s += `<circle cx="${r[0]}" cy="${r[1]}" r="${(fs*0.45).toFixed(1)}" fill="none" stroke="${ROI_COL[i]}" stroke-width="${(fs*0.2).toFixed(1)}"/><text class="roi" x="${r[0]+fs*0.7}" y="${r[1]+fs*0.4}" fill="${ROI_COL[i]}">${i+1}</text>`; });
     svg.innerHTML = s;
   }
   function analyze(done){
@@ -528,20 +583,23 @@ function mount(body, opts){
   const setView = v=>{ st.view = v; body.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on", b.dataset.v===v)); draw(); };
   body.querySelectorAll("[data-v]").forEach(b=>b.onclick = ()=>setView(b.dataset.v));
   $("[data-cath]").onchange = ()=>{ setDefaults(); compute(); st.f = 0; draw(); };
-  $("[data-go]").onclick = ()=>{ if (Q.on) stopQuiz("Quiz stopped: a new run was acquired."); compute(); if (st.view === "mip" || st.view === "ttp") setView("dsa"); if (st.cs) { st.cs.runs++; st.cs.cc += val("[data-vol]"); caseAcquired(); } play(); };
+  $("[data-go]").onclick = ()=>{ if (Q.on) stopQuiz("Quiz stopped: a new run was acquired."); compute(); if (st.view === "mip" || st.view === "ttp") setView("dsa"); setStatus(st.warnShort || `Run acquired: ${st.last.rate} cc/s for ${st.last.vol} cc.`);
+    if (st.cs && !st.cs.done) { st.cs.runs++; st.cs.cc += val("[data-vol]"); caseAcquired(); } else { if (!st.cs) { st.free.runs++; st.free.cc += val("[data-vol]"); } renderCase(); }
+    play(); };
   $("[data-stop]").onclick = ()=>{ st.playing = false; };
   $("[data-scrub]").oninput = e=>{ st.playing = false; st.f = +e.target.value; draw(); };
   let rt = 0; const reproj = ()=>{ clearTimeout(rt); const lao = val("[data-lao]"), cra = val("[data-cra]");
     $("[data-laoo]").textContent = lao === 0 ? "AP" : (lao>0?"LAO ":"RAO ")+Math.abs(lao)+"°"; $("[data-crao]").textContent = cra === 0 ? "0°" : (cra>0?"Cranial ":"Caudal ")+Math.abs(cra)+"°";
     rt = setTimeout(()=>{ project(); draw(); }, 120); };
   ["[data-lao]","[data-cra]"].forEach(s=>$(s).oninput = reproj);
+  body.querySelectorAll("[data-lao-set]").forEach(b=>b.onclick = ()=>{ $("[data-lao]").value = b.dataset.laoSet; reproj(); });
   ["[data-ext]","[data-avf]","[data-rate]","[data-vol]","[data-mgi]","[data-sten]","[data-hr]","[data-mot]","[data-dose]","[data-fps]"].forEach(s=>$(s).onchange = ()=>{ st.playing = false; compute(); st.f = Math.min(st.f, st.F-1); draw(); });
   $("[data-sten]").oninput = ()=>{ const v = val("[data-sten]"); $("[data-steno]").textContent = v ? v+"%" : "none"; };
   const outs = ()=>{ $("[data-wino]").textContent = (val("[data-win]")/100).toFixed(2); $("[data-levo]").textContent = (val("[data-lev]")/100).toFixed(2);
     $("[data-shxo]").textContent = val("[data-shx]"); $("[data-shyo]").textContent = val("[data-shy]"); $("[data-lmo]").textContent = val("[data-lm]")+"%"; };
   ["[data-win]","[data-lev]","[data-lm]","[data-inv]"].forEach(s=>$(s).oninput = ()=>{ outs(); draw(); });
   ["[data-shx]","[data-shy]","[data-mask]"].forEach(s=>$(s).oninput = ()=>{ outs(); st.an = null; draw(); });
-  $("[data-roi]").onclick = ()=>{ st.roiMode = !st.roiMode; $("[data-roi]").classList.toggle("on", st.roiMode); stage.classList.toggle("roi-mode", st.roiMode); };
+  $("[data-roi]").onclick = ()=>{ st.roiMode = !st.roiMode; $("[data-roi]").classList.toggle("on", st.roiMode); $("[data-roi]").setAttribute("aria-pressed", st.roiMode); stage.classList.toggle("roi-mode", st.roiMode); };
   $("[data-roiclr]").onclick = ()=>{ st.rois = []; if (st.an) st.an.curves = []; overlay(); tdc(); $("[data-tdcinfo]").innerHTML = "ROIs cleared."; };
   const toImg = e=>{ const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/r.width*N), Math.floor((e.clientY-r.top)/r.height*N), r]; };
   stage.addEventListener("click", e=>{ if (Q.on && !st.roiMode) return quizClick(e); if (!st.roiMode) return; const [x, y] = toImg(e); if (st.rois.length >= 4) st.rois.shift(); st.rois.push([x, y]); st.an = st.an && {...st.an, curves: []}; overlay(); tdc(); });
@@ -573,16 +631,62 @@ function mount(body, opts){
     qmsg.innerHTML = ok ? `<span class="goodtxt">Correct:</span> ${bare(Q.target)}.${Q.target.info ? ` <span class="muted">${esc(Q.target.info.split(". ")[0])}.</span>` : ""}` : `<span class="badtxt">That is the ${bare(hit)}.</span> The ${bare(Q.target)} is highlighted in amber.`;
     overlay(); setTimeout(()=>{ if (Q.on) nextQ(); }, ok ? 1600 : 2800); }
   $("[data-quiz]").onclick = ()=>{ if (Q.on) return stopQuiz("Quiz stopped."); if (quizPool().length < 2) { qmsg.textContent = "Acquire a run that fills a few vessels first."; return; }
-    Q.on = true; Q.n = 0; Q.ok = 0; Q.target = null; Q.used = new Set(); st.roiMode = false; $("[data-roi]").classList.remove("on"); stage.classList.remove("roi-mode"); $("[data-quiz]").textContent = "Stop quiz"; setView("mip"); nextQ(); };
+    Q.on = true; Q.n = 0; Q.ok = 0; Q.target = null; Q.used = new Set(); st.roiMode = false; $("[data-roi]").classList.remove("on"); $("[data-roi]").setAttribute("aria-pressed", "false"); stage.classList.remove("roi-mode"); $("[data-quiz]").textContent = "Stop quiz"; setView("mip"); nextQ(); };
   /* guided cases */
-  const card = $("[data-casecard]");
-  function renderCase(result){ const cs = st.cs; if (!cs) { card.hidden = true; return; } const d = cs.def; card.hidden = false;
-    card.innerHTML = `<p class="small">${d.brief}</p><p class="small muted">Runs: ${cs.runs} · contrast used: ${cs.cc} cc</p>
-      ${d.answers && !cs.done ? `<div class="row wrap">${d.answers.map(([k,l])=>`<button class="btn ghost sm" data-ans="${k}">${l}</button>`).join("")}</div>` : ""}
-      ${result ? `<div class="verdict ${result.ok ? "" : "warn"}">${result.text}</div>` : ""}
-      ${cs.done || (result && result.reveal) ? `<p class="small"><b>Teaching point.</b> ${d.learn}</p>` : `<button class="linkbtn small" data-reveal>Give up and show the answer</button>`}`;
+  const card = $("[data-casecard]"), statusEl = $("[data-status]");
+  const plain = h=>{ const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
+  const setStatus = t=>{ statusEl.textContent = t || ""; };
+  const nRuns = n=>`${n} run${n === 1 ? "" : "s"}`;
+  const setHash = k=>{ try { if (/^#\/dsa/.test(location.hash)) history.replaceState(null, "", "#/dsa?m=sim" + (k ? "&case=" + encodeURIComponent(k) : "")); } catch(e){} };
+  const sheet = $(".sx-sheet"), wrap = $("[data-stagewrap]"), tabs = Array.from(body.querySelectorAll("[role=tab]")), panels = Array.from(body.querySelectorAll("[role=tabpanel]"));
+  const mq = window.matchMedia ? window.matchMedia("(min-width: 861px)") : {matches:true};
+  function selTab(id, focus){
+    if (id === "case" && mq.matches) return;
+    tabs.forEach(t=>{ const on = t.dataset.tab === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    panels.forEach(p=>{ const on = p.dataset.panel === id || (p.dataset.panel === "case" && mq.matches); p.classList.toggle("on", on); p.hidden = !on; });
+    if (id === "tools") { tdc(); } }
+  /* bring the sheet into view under the pinned image (phone); no-op if it is already there */
+  function revealSheet(){ const sc = body.closest("#main") || document.scrollingElement; if (!sc || mq.matches) return;
+    const top = sheet.getBoundingClientRect().top - sc.getBoundingClientRect().top, need = wrap.offsetHeight + 48;
+    if (top < need - 4 || top > sc.clientHeight*0.6) sc.scrollTop += top - need; }
+  tabs.forEach((t, i)=>{ t.onclick = ()=>selTab(t.dataset.tab);
+    t.onkeydown = e=>{ const vis = tabs.filter(x=>getComputedStyle(x).display !== "none"), j = vis.indexOf(t); let n = -1;
+      if (e.key === "ArrowRight") n = (j+1) % vis.length; else if (e.key === "ArrowLeft") n = (j-1+vis.length) % vis.length; else if (e.key === "Home") n = 0; else if (e.key === "End") n = vis.length-1;
+      if (n >= 0) { e.preventDefault(); selTab(vis[n].dataset.tab, true); } }; });
+  me.mq = mq; me.mqf = ()=>{ const cur = (tabs.find(t=>t.getAttribute("aria-selected") === "true") || tabs[0]).dataset.tab; selTab(cur === "case" && mq.matches ? "inj" : cur); labCache.sig = ""; overlay(); };
+  if (mq.addEventListener) mq.addEventListener("change", me.mqf);
+
+  const parNote = (n, par, unit)=>(par == null || !n) ? "" : n <= par ? ` <span class="sx-par ok">${n === par ? "at par" : "under par"}</span>` : ` <span class="sx-par over">over par</span>`;
+  const counts = (runs, cc, par)=>`<div class="sx-prog"><div><span class="sx-num">${runs}</span><span class="k">Runs used${par ? `, par ${par.runs}` : ""}${par ? parNote(runs, par.runs) : ""}</span></div>
+      <div><span class="sx-num">${cc} mL</span><span class="k">Contrast used${par ? `, par ${par.cc} mL` : ""}${par ? parNote(cc, par.cc) : ""}</span></div></div>`;
+  const resultLine = ()=>{ const cs = st.cs; return `Radyssey: ${cs.def.n} ${cs.ok ? "solved" : "missed"} in ${nRuns(cs.runs)}, ${cs.cc} mL`; };
+  const nextCase = ()=>{ const done = casesDone(), i = CASES.findIndex(c=>c.k === st.cs.def.k);
+    for (let j=1;j<CASES.length;j++){ const c = CASES[(i+j) % CASES.length]; if (!done[c.k]) return c; } return null; };
+  function debriefHTML(){ const cs = st.cs, d = cs.def, nx = nextCase(), answered = !!d.answers;
+    const head = cs.ok ? (answered ? "Right" : "Solved") : (answered ? "Wrong" : "Not solved");
+    return `<div class="sx-debrief ${cs.ok ? "ok" : "no"}" data-debrief tabindex="-1"><p class="sx-verdict">${head}</p><p class="sx-dtext">${cs.doneText || ""}</p>
+      ${counts(cs.runs, cs.cc, d.par)}
+      <p class="sx-teach"><b>Teaching point.</b> ${d.learn}</p>
+      <div class="sx-copy"><output data-line>${esc(resultLine())}</output><button class="btn ghost" data-copy>Copy</button></div>
+      <div class="sx-actions">${nx ? `<button class="btn" data-next>Next case</button>` : `<p class="muted small">You have solved every guided case.</p>`}${cs.ok ? "" : `<button class="btn ghost" data-retry>Try this case again</button>`}</div></div>`; }
+  function copyLine(){ const line = resultLine(), out = card.querySelector("[data-line]"), btn = card.querySelector("[data-copy]");
+    const ok = ()=>{ btn.textContent = "Copied"; setStatus("Result copied."); setTimeout(()=>{ if (btn.isConnected) btn.textContent = "Copy"; }, 2000); };
+    const fallback = ()=>{ try { const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        if (document.execCommand("copy")) return ok(); } catch(e){} btn.textContent = "Press Ctrl+C"; setStatus("Select the line and copy it."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(ok, fallback); else fallback(); }
+  function renderCase(result){ const cs = st.cs;
+    if (!cs) { card.innerHTML = `<p class="sx-brief">Free practice: set up any run with the Injection, C-arm and Tools tabs, or pick a guided case above.</p>${counts(st.free.runs, st.free.cc)}`; return; }
+    const d = cs.def;
+    card.innerHTML = `<h3 class="sx-title">${d.n}</h3><p class="sx-brief">${d.brief}</p>${cs.done ? "" : counts(cs.runs, cs.cc, d.par)}
+      ${d.answers && !cs.done ? `<p class="sx-l">Your answer</p><div class="sx-ans">${d.answers.map(([k,l])=>`<button class="btn ghost" data-ans="${k}">${l}</button>`).join("")}</div>` : ""}
+      ${result && !cs.done ? `<div class="verdict ${result.ok ? "ok" : "warn"}">${result.text}</div>` : ""}
+      ${cs.done ? debriefHTML() : `<button class="linkbtn" data-reveal>Give up and show the answer</button>`}`;
     card.querySelectorAll("[data-ans]").forEach(b=>b.onclick = ()=>answer(b.dataset.ans));
-    const rv = card.querySelector("[data-reveal]"); if (rv) rv.onclick = ()=>renderCase({ok:false, reveal:true, text: revealText()}); }
+    const rv = card.querySelector("[data-reveal]"); if (rv) rv.onclick = ()=>finish(false, `You gave up. ${revealText()}`);
+    const cp = card.querySelector("[data-copy]"); if (cp) cp.onclick = copyLine;
+    const nx = card.querySelector("[data-next]"); if (nx) nx.onclick = ()=>{ const c = nextCase(); if (c) { chooseCase(c.k); selTab("case"); revealSheet(); } };
+    const rt = card.querySelector("[data-retry]"); if (rt) rt.onclick = ()=>chooseCase(cs.def.k);
+    if (result) setStatus(plain(result.text)); }
   function revealText(){ const cs = st.cs, d = cs.def;
     if (d.k === "bleed") return `The bleed was from the ${byId[cs.ext].name} (${d.answers.find(a=>a[0]===cs.ans)[1]} territory).`;
     if (d.k === "ras") return `The stenosis was in the ${d.answers.find(a=>a[0]===cs.ans)[1].toLowerCase()}.`;
@@ -591,13 +695,17 @@ function mount(body, opts){
     if (d.k === "portal") return "Selective splenic or SMA injection, then play the run to the venous phase (about 6–10 s).";
     if (d.k === "motion") return "Pixel shift x = 6, y = −4 cancels this movement.";
     return ""; }
-  function solved(text){ const cs = st.cs; if (!cs || cs.done) return; cs.done = true; if (window.radysseyEvent) radysseyEvent("ir-case-solved-" + cs.def.k); cs.doneText = text; const d = casesDone(); d[cs.def.k] = true; try { localStorage.setItem("ir-simcases", JSON.stringify(d)); } catch(e){}
-    const o = $("[data-case]").querySelector(`option[value="${cs.def.k}"]`); if (o && !o.textContent.startsWith("✓")) o.textContent = "✓ " + o.textContent; renderCase({ok:true, text}); }
+  /* end a case, right or wrong, and show the debrief */
+  function finish(ok, text){ const cs = st.cs; if (!cs || cs.done) return; cs.done = true; cs.ok = ok; cs.doneText = text;
+    if (ok) { if (window.radysseyEvent) radysseyEvent("ir-case-solved-" + cs.def.k); const d = casesDone(); d[cs.def.k] = true; try { localStorage.setItem("ir-simcases", JSON.stringify(d)); } catch(e){}
+      const o = $("[data-case]").querySelector(`option[value="${cs.def.k}"]`); if (o && !o.textContent.startsWith("✓")) o.textContent = "✓ " + o.textContent; }
+    renderCase(); setStatus(`${ok ? "Case solved" : "Case over"}: ${plain(text)}`); selTab("case"); revealSheet(); }
+  function solved(text){ finish(true, text); }
   function answer(k){ const cs = st.cs; if (!cs || cs.done) return; if (!cs.runs) { renderCase({ok:false, text:"Acquire at least one run before you answer."}); return; }
-    const used = `${cs.runs} run${cs.runs>1?"s":""} and ${cs.cc} cc of contrast`;
-    if (k === cs.ans) solved(cs.def.k === "bleed" ? `Correct: extravasation from the ${byId[cs.ext].name}, found with ${used}.` : `Correct, found with ${used}.`);
-    else renderCase({ok:false, text: cs.def.k === "ras" ? "Not that side. Compare when each kidney's arteries peak (Colour TTP, or one ROI on each kidney)." : "Not that one. Look for a blush that grows and stays into the venous phase."}); }
-  function caseAcquired(){ const cs = st.cs; if (!cs) return; if (cs.done) { renderCase({ok:true, text: cs.doneText}); return; } const L = st.last, k = cs.def.k;
+    const used = `${nRuns(cs.runs)} and ${cs.cc} mL of contrast`;
+    if (k === cs.ans) solved(cs.def.k === "bleed" ? `Extravasation from the ${byId[cs.ext].name}, found with ${used}.` : `That is the right side, found with ${used}.`);
+    else finish(false, `${cs.def.k === "ras" ? "Not that side." : "Not that territory."} ${revealText()} ${cs.def.k === "ras" ? "Compare when each kidney's arteries peak (Colour TTP, or one ROI on each kidney)." : "Look for a blush that grows and stays into the venous phase."}`); }
+  function caseAcquired(){ const cs = st.cs; if (!cs) { renderCase(); return; } if (cs.done) { renderCase(); return; } const L = st.last, k = cs.def.k;
     if (k === "rate") { if (L.cath !== "celiac") return renderCase({ok:false, text:"Keep the catheter in the celiac trunk."});
       if (L.reflux) return renderCase({ok:false, text:`Reflux into the aorta: ${val("[data-rate]")} cc/s is more than the celiac axis carries.`});
       if (L.strength < 80) return renderCase({ok:false, text:`Still faint: about ${L.strength} mgI/ml in the vessel. Inject faster.`});
@@ -612,19 +720,23 @@ function mount(body, opts){
     if (k === "motion" && st.t > 4 && st.view === "dsa" && Math.abs(val("[data-shx]") - 6) <= 1 && Math.abs(val("[data-shy]") + 4) <= 1) solved(`Mask shifted by (${val("[data-shx]")}, ${val("[data-shy]")}) px: the bone edges cancel again.`); }
   function setCase(k){ if (Q.on) stopQuiz("Quiz stopped."); const d = CASES.find(c=>c.k===k);
     ["[data-sten]","[data-ext]"].forEach(x=>$(x).disabled = false); $("[data-sten]").value = 0; $("[data-steno]").textContent = "none"; $("[data-ext]").checked = false; $("[data-avf]").checked = false; $("[data-mot]").value = 0; $("[data-shx]").value = 0; $("[data-shy]").value = 0;
-    st.cs = null;
-    if (d) { st.cs = {def:d, runs:0, cc:0, done:false};
+    st.cs = null; st.free = {runs:0, cc:0};
+    if (d) { st.cs = {def:d, runs:0, cc:0, done:false, ok:false};
       $("[data-cath]").value = d.cath; setDefaults();
       if (d.set) { if (d.set.rate) $("[data-rate]").value = d.set.rate; if (d.set.vol) $("[data-vol]").value = d.set.vol; if (d.set.mot) $("[data-mot]").value = d.set.mot; }
       if (d.carm) { $("[data-lao]").value = d.carm[0]; $("[data-cra]").value = d.carm[1]; }
       if (k === "bleed") { const terr = Math.random() < 0.5 ? "sma" : "ima", desc = []; (function w(id){ (kids[id]||[]).filter(art).forEach(z=>{ desc.push(z); w(z.id); }); })(terr);
         const leaves = desc.filter(v=>!(kids[v.id]||[]).some(art)); st.cs.ext = (leaves[Math.floor(Math.random()*leaves.length)] || byId[terr]).id; st.cs.ans = terr; $("[data-ext]").disabled = true; }
       if (k === "ras") { st.cs.ans = Math.random() < 0.5 ? "rrenal" : "lrenal"; st.cs.sten = [st.cs.ans, 0.2, 0.75]; $("[data-sten]").disabled = true; } }
-    outs(); st.an = null; st.maskKey = ""; compute(); st.f = Math.min(st.F-1, Math.round((T0 + 1.2)*st.fps)); draw(); renderCase(); }
-  $("[data-case]").onchange = e=>setCase(e.target.value);
+    outs(); st.an = null; st.maskKey = ""; compute(); st.f = Math.min(st.F-1, Math.round((T0 + 1.2)*st.fps)); draw(); renderCase(); setStatus(d ? "Case ready. Choose the injection and C-arm, then press Acquire run." : ""); }
+  function chooseCase(k){ $("[data-case]").value = k || ""; setCase(k || ""); setHash(k); }
+  $("[data-case]").onchange = e=>{ chooseCase(e.target.value); };
   stage.addEventListener("pointerleave", ()=>{ tip.style.display = "none"; });
   if (opts.cath && CATH.some(c=>c.k===opts.cath)) $("[data-cath]").value = opts.cath;
   setDefaults(); outs(); compute(); st.f = Math.min(st.F-1, Math.round((T0 + 1.2)*st.fps)); draw();
+  renderCase(); selTab(mq.matches ? "inj" : "case"); setStatus("Choose a catheter position and press Acquire run.");
+  const syncH = ()=>body.querySelector(".sx").style.setProperty("--sx-stage-h", wrap.offsetHeight + "px");
+  syncH(); if (window.ResizeObserver) { me.ro = new ResizeObserver(()=>{ if (!me.alive) return; syncH(); overlay(); }); me.ro.observe(stage); me.ro.observe(wrap); }
   if (opts.case && CASES.some(c=>c.k===opts.case)) { $("[data-case]").value = opts.case; setCase(opts.case); }
   SIM._debug = {st, compute, draw, analyze, segs, KIND, TAU, GAIN, setView, cfg: ()=>cathCfg(), seg2d: ()=>seg2d, byId};
 }

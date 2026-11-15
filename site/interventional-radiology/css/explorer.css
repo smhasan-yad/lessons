@@ -1,0 +1,50 @@
+/* 3D explorer: overlay controls (4px controls, 10px panels, no caps, no decorative shadow).
+   Layout switches on the explorer's own width: side panel when wide, bottom sheet when narrow. */
+.x3{container-type:inline-size;container-name:x3}
+.x3 .glass{box-shadow:none;border-radius:10px}
+
+/* view tabs: one row, anchored left, never under the side panel */
+.x3 .x3-views{display:flex;flex-wrap:nowrap;align-items:stretch;left:12px;right:auto;transform:none;width:max-content;max-width:calc(100% - 386px);overflow-x:auto;scrollbar-width:none;border-radius:4px}
+.x3-views::-webkit-scrollbar{display:none}
+.x3-views button{flex:none;min-height:36px;padding:0 14px;border-radius:4px;text-transform:none;letter-spacing:0;font-weight:500}
+.x3-views button:focus-visible,.x3-grip:focus-visible,.x3-side .seg button:focus-visible,.x3-quizbar .btn:focus-visible{outline:2px solid var(--amber-fill);outline-offset:2px}
+.x3-views button.on{background:var(--amber-fill);color:var(--rdy-ink-on-amber,#15181b)}
+
+/* side panel */
+.x3-side{top:12px;right:12px;bottom:12px;width:350px;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.x3-scroll{flex:1;min-height:0;overflow:auto;padding:10px 14px 16px}
+.x3-side .tabs{border-radius:4px}
+.x3-side .tabs button{min-height:36px;border-radius:4px;text-transform:none}
+.x3-side .tabs button.on{background:var(--raised);color:var(--ink)}
+.x3-side h3,.x3-side h4{font-family:var(--font-d);text-transform:none;letter-spacing:0}
+.x3-side h4{font-size:1rem;font-weight:600;color:var(--ink)}
+.x3-side select,.x3-search{border-radius:4px}
+.x3-side .btn,.x3-quizbar .btn,.x3-found .chip{border-radius:4px;text-transform:none}
+.sw i{border-radius:4px}
+.x3-quizbar{border-radius:10px}
+.x3-grip,.x3-credit-sheet{display:none}
+.x3-tip{border-radius:4px}
+
+/* narrow explorer (phones, small windows): model fills the screen, panel is a bottom sheet */
+@container x3 (max-width:760px){
+  .x3-stage{inset:0 0 64px 0;transition:bottom .2s ease}
+  .x3[data-sheet="open"] .x3-stage{bottom:min(56%,calc(100% - 140px))}
+  .x3 .x3-views{top:8px;left:8px;right:8px;width:auto;max-width:none}
+  .x3-views button{min-height:44px;padding:0 16px}
+  .x3-quizbar{top:68px;left:8px;right:8px;width:auto;transform:none}
+  .x3-quizbar .btn{min-height:44px}
+  .x3-legend,.x3-credit{display:none}
+  .x3-side{inset:auto 0 0 0;width:auto;margin:0;border-radius:10px 10px 0 0;border-width:1px 0 0;height:64px;transition:height .2s ease;z-index:5}
+  .x3[data-sheet="open"] .x3-side{height:min(56%,calc(100% - 140px))}
+  .x3-grip{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;position:relative;touch-action:none}
+  .x3-grip .bar{position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line);opacity:.9}
+  .x3-grip .gname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 1.15rem var(--font-d);padding-top:8px}
+  .x3-grip .gact{flex:none;font-size:.85rem;color:var(--muted);padding-top:8px}
+  .x3-scroll{padding:0 16px 20px;border-top:1px solid var(--line2)}
+  .x3-side .tabs{margin-top:10px}
+  .x3-side .tabs button{min-height:44px}
+  .x3-side .btn,.x3-side select,.x3-found .chip{min-height:44px}
+  .x3-search input{min-height:44px}
+  .x3-credit-sheet{display:block;margin:18px 0 0;font-size:.74rem;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){.x3-side,.x3-stage{transition:none!important}}

@@ -22,7 +22,7 @@
   const FRAMES = [[0.12, 'Early arterial'], [0.36, 'Late arterial'], [0.52, 'Parenchymal'], [0.9, 'Venous']];
   function quiz() {
     const pick = FRAMES[Math.floor(Math.random() * FRAMES.length)];
-    last = pick[0]; run.draw(pick[0]); ph.textContent = 'Which phase?'; why.textContent = '';
+    last = pick[0]; run.draw(pick[0]); ph.textContent = 'Which phase?'; tt.textContent = '? s'; mk.style.left = '-1px'; why.textContent = '';
     opts.innerHTML = Object.keys(WHY).map(n => `<button type="button">${n}</button>`).join('');
     opts.querySelectorAll('button').forEach(b => b.onclick = () => {
       const ok = b.textContent === pick[1];

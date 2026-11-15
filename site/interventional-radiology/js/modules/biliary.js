@@ -43,6 +43,37 @@ IRModule({
   <li><b>Transperitoneal</b>: subcostal under the liver edge into the <b>fundus</b> (most mobile part); spares liver, more bile leak and incomplete tract.</li>
   <li>Remove only when: patient better · cystic and common ducts patent on cholangiogram · <b>≥6 weeks</b> for a mature tract (either route).</li></ul>`}
  ],
+ oncall:{
+  title:"Obstructed bile duct with moderate cholangitis",
+  patient:`<p>A man with a known malignant biliary stricture comes in with fever, jaundice and right upper quadrant pain. Imaging shows dilated ducts. He is sick but responding to fluids, and the team classes the cholangitis as moderate. The endoscopic route has not been possible.</p>`,
+  vitals:[["Illness","Moderate cholangitis"],["Imaging","Dilated bile ducts"],["Cause","Malignant stricture"]],
+  steps:[
+   {q:"Antibiotics have been started. What else does the Tokyo Guidelines 2018 advise for moderate cholangitis?",
+    options:[
+     {t:"Early endoscopic or percutaneous transhepatic biliary drainage",ok:true,fb:"Moderate disease calls for early drainage by either route. Severe disease needs drainage as soon as the patient is resuscitated."},
+     {t:"Antibiotics alone, since this will settle",ok:false,fb:"Antibiotics alone are usually enough only for mild cholangitis."},
+     {t:"Wait for the stricture to be stented later in the week",ok:false,fb:"The infected, obstructed system needs early drainage rather than delay."}],
+    read:["ptc"],refs:["miura-2018-tg18-cholangitis"]},
+   {q:"You go ahead with percutaneous drainage. What should be given before and how do you plan the puncture on the right side?",
+    options:[
+     {t:"Gram-negative antibiotic cover, then a midaxillary puncture with the needle passing over the top of the rib",ok:true,fb:"Stasis breeds bacteria, so antibiotics come first. The neurovascular bundle runs under each rib, hence entry over the rib."},
+     {t:"No antibiotics, to avoid masking the cultures",ok:false,fb:"Stasis breeds bacteria; antibiotic cover is part of the procedure."},
+     {t:"Aspirate bile from the duct, then fill the system with contrast",ok:false,fb:"Overfilling an infected system is the opposite of what you want."}],
+    read:["ptc"],refs:[]},
+   {q:"The cholangiogram shows tumour at the hilum, right and left ducts both obstructed. How many drains will you usually need?",
+    options:[
+     {t:"Usually two drains, one right and one left, unless the anatomy lets one drain serve both",ok:true,fb:"Hilar obstruction (Klatskin) usually needs both sides drained. MRCP helps plan."},
+     {t:"One drain on the side that was easiest to puncture, in all cases",ok:false,fb:"Only unilateral obstruction usually needs just the affected side drained."},
+     {t:"A metal stent placed at once across the tumour",ok:false,fb:"With infection the priority is drainage. Crossing the tumour is generally avoided and metal stents are for expected survival under 6 months, as a later step."}],
+    read:["psc","ptc"],refs:[]},
+   {q:"The next morning the drain output has stopped. The nurse wants to aspirate the drain. What is your instruction?",
+    options:[
+     {t:"Do not aspirate: it can pull bowel content in and cause cholangitis",ok:true,fb:"Never aspirate a biliary drain. Flushing is debated; routine exchange is about every 3 months."},
+     {t:"Aspirate firmly to clear the clot",ok:false,fb:"Aspiration pulls bowel content into the system and risks cholangitis."},
+     {t:"Remove the drain at once",ok:false,fb:"The drain is still relieving an obstructed, infected system."}],
+    read:["ptc"],refs:[]}],
+  debrief:["Moderate cholangitis: antibiotics plus early drainage, endoscopic or percutaneous.","Give gram-negative antibiotic cover first and enter on the rib's upper edge.","Hilar obstruction usually needs two drains, one for each side.","Never aspirate a biliary drain."]
+ },
  mcq:[
   {"id":"mcq-148","stem":"What is the classic angiographic finding of liver cirrhosis?","options":["Spokewheel pattern","Corkscrew appearance of the hepatic artery branches","Sunburst pattern","Bizarre neovascularity"],"answer":1,"explain":"Corkscrew hepatic artery branches are classic for cirrhosis. A hypervascular mass in a cirrhotic liver may represent HCC.","refs":["core-radiology-2e"]},
   {"id":"mcq-149","stem":"Before PTC for obstructive jaundice, which antibiotic coverage is needed?","options":["Gram-positive coverage with vancomycin","Gram-negative coverage, typically levofloxacin","Anaerobic coverage only","None; PTC is a clean procedure"],"answer":1,"explain":"Biliary stasis predisposes to bacterial overgrowth; gram-negative coverage, typically levofloxacin, is given.","refs":["core-radiology-2e"]},

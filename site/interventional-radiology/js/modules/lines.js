@@ -55,6 +55,37 @@ IRModule({
   <li>Steps: NG tube under fluoro, insufflate stomach → <b>T-fasteners</b> (gastropexy), contrast check after each → puncture and dilate → feeding commonly starts after about <b>24 h</b> if no peritoneal signs (local protocol).</li>
   <li>Leave the tube for about <b>1 month</b> before first change so the tract is mature.</li></ul>`}
  ],
+ oncall:{
+  title:"Choosing long-term access for a patient with kidney disease",
+  patient:`<p>A woman with advanced chronic kidney disease needs several weeks of intravenous treatment and may later need a dialysis fistula. The ward has asked for a PICC. You are asked to pick the access and to place it safely.</p>`,
+  vitals:[["Kidney disease","Advanced CKD"],["Future need","Possible fistula"],["Request","PICC"]],
+  steps:[
+   {q:"The ward asks for a PICC in her arm. What is the right response?",
+    options:[
+     {t:"Avoid a PICC and use a tunneled neck-vein line instead",ok:true,fb:"PICCs in CKD patients who may need a fistula risk arm vein stenosis and thrombosis, which would jeopardise future access."},
+     {t:"Place the PICC, since arm veins are plentiful",ok:false,fb:"Arm vein stenosis and thrombosis jeopardise future dialysis access."},
+     {t:"Place a nontunneled line for weeks of treatment",ok:false,fb:"Nontunneled lines should be avoided for weeks to months because of infection risk."}],
+    read:["picc","cvc"],refs:["chopra-2015-magic"]},
+   {q:"Which vein and guidance do you use for the tunneled line?",
+    options:[
+     {t:"The internal jugular under ultrasound, aspirating blood to confirm",ok:true,fb:"Preferred access is the internal jugular under ultrasound, with the external jugular if the IJ is occluded."},
+     {t:"The subclavian vein by landmarks",ok:false,fb:"The IJ under ultrasound is the preferred route."},
+     {t:"A brachial vein beside the artery",ok:false,fb:"Brachial veins risk the median nerve, and an arm line is what you are avoiding."}],
+    read:["cvc","picc"],refs:[]},
+   {q:"Her cultures return positive before the procedure. Does that change the plan?",
+    options:[
+     {t:"Yes: a tunneled line is contraindicated with active infection or positive cultures",ok:true,fb:"Tunneled lines are contraindicated with active infection or positive cultures, so treat first or choose another approach."},
+     {t:"No, tunneled lines are placed through infection",ok:false,fb:"Active infection or positive cultures contraindicates a tunneled line."},
+     {t:"Place a port instead, since it is buried",ok:false,fb:"A port is a longer-term device, and the line choice still rests on the infection."}],
+    read:["cvc"],refs:[]},
+   {q:"Once she is clear of infection, the team plans an implanted port instead. How is it accessed?",
+    options:[
+     {t:"Only with a Huber (non-coring) needle",ok:true,fb:"A port is meant for months to years, uses a snug pocket so it cannot flip, and is accessed only with a Huber needle."},
+     {t:"With any standard needle",ok:false,fb:"Only a Huber (non-coring) needle should be used."},
+     {t:"Through the skin exit and cuff",ok:false,fb:"The cuff belongs to a tunneled line, not a port."}],
+    read:["cvc"],refs:[]}],
+  debrief:["CKD patients who may need a fistula: avoid PICCs and use a tunneled neck-vein line.","Use the internal jugular under ultrasound.","Active infection or positive cultures contraindicates a tunneled line.","A port is accessed only with a Huber needle."]
+ },
  mcq:[
   {"id":"mcq-216","stem":"On exam, a dialysis fistula has a strong pulse with little or no thrill. What does this suggest?","options":["Arterial inflow stenosis","Venous outflow obstruction","Thrombosed fistula","Normal mature fistula"],"answer":1,"explain":"A strong, water-hammer pulse with a weak thrill means blood is blocked downstream, i.e. a venous outflow stenosis. A weak pulse and thrill point to inflow disease, and no pulse or thrill means thrombosis.","refs":["core-radiology-2e"]},
   {"id":"mcq-217","stem":"A dialysis fistula has a weak pulse and poor thrill. Where is the likely lesion?","options":["Venous outflow","Central veins","Arterial inflow","The fistula is thrombosed"],"answer":2,"explain":"Low pressure and flow within the access, with a weak pulse, suggests arterial inflow stenosis. A thrombosed fistula has no thrill or pulse at all.","refs":["core-radiology-2e"]},

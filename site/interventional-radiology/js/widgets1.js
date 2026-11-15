@@ -229,14 +229,14 @@ W.embolic = host=>{
 
 /* ---------------- ANGIO ---------------- */
 W.femoral = host=>{
-  host.innerHTML = frame("Femoral puncture simulator", `<svg viewBox="0 0 420 360" class="femsvg" data-s>
+  host.innerHTML = frame("Femoral puncture simulator", `<svg viewBox="0 -26 420 386" class="femsvg" data-s>
     <defs><pattern id="skinp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" class="hatch"/></pattern></defs>
     <path class="pelvis" d="M30 30 C90 60 150 110 175 150 C150 140 120 135 95 150 C70 120 45 80 30 30Z"/>
     <path class="pelvis" d="M260 150 C290 165 320 175 360 180 L360 205 C320 205 285 200 262 190Z"/>
     <path class="fneck" d="M190 222 L120 265 L105 245 L178 196"/><rect x="80" y="235" width="40" height="120" rx="14" class="fneck"/>
     <circle cx="214" cy="200" r="48" class="fhead"/><text x="120" y="330" class="muted">femur</text><text x="330" y="232" class="muted">pubis</text>
     <text x="296" y="262" class="muted">femoral head ↙</text>
-    <line x1="80" y1="70" x2="330" y2="150" class="ligament"/><text x="16" y="22" class="muted">dashed line: inguinal ligament, ASIS to pubic tubercle</text>
+    <line x1="80" y1="70" x2="330" y2="150" class="ligament"/><text x="16" y="-8" class="muted">Dashed line: inguinal ligament, ASIS to pubic tubercle</text>
     <path class="nerve" d="M190 60 C200 140 205 220 210 350"/><path class="art" d="M222 40 C228 140 232 230 236 300 L238 350"/><path class="art thin" d="M234 255 C250 290 268 320 280 350"/>
     <path class="vein" d="M258 40 C258 140 256 230 250 290 C246 320 240 340 236 360"/>
     <text x="180" y="355" class="lbl">N</text><text x="224" y="30" class="lbl">A</text><text x="256" y="30" class="lbl">V</text><text x="276" y="30" class="lbl">L</text>

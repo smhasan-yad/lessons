@@ -124,6 +124,44 @@ IRModule({
   {"id":"fc-ischemia-01","front":"Rutherford classes of acute limb ischemia","back":"I viable; IIa marginally threatened; IIb immediately threatened; III irreversible. Catheter-directed thrombolysis considered for IIa, may be considered for IIb","refs":["bjorck-2020-ali"]},
   {"id":"fc-ischemia-02","front":"GVG (2019): axes for revascularization planning in CLTI","back":"PLAN: Patient risk, Limb severity (WIfI), ANatomy (GLASS); autologous vein is the preferred conduit","refs":["conte-2019-gvg"]}
  ],
+ oncall:{
+  title:"A cold leg in a patient with atrial fibrillation",
+  patient:"<p>A 74-year-old woman in atrial fibrillation has had a cold, pale, painful right leg for six hours. She has no pedal pulses, and she cannot move her toes. The vascular team asks IR whether catheter thrombolysis is an option.</p>",
+  vitals:[["Rhythm","Atrial fibrillation"],["Onset","6 hours"]],
+  steps:[
+   {q:"With pain, pallor, no pulses and motor loss, how do you grade the limb on the Rutherford scale?",
+    options:[
+     {t:"IIb, immediately threatened", ok:true, fb:"Motor loss makes the limb immediately threatened. The 5 Ps are pain, pallor, poikilothermia, pulselessness and paresthesias."},
+     {t:"I, viable", ok:false, fb:"A viable limb has no motor loss."},
+     {t:"IIa, marginally threatened", ok:false, fb:"Marginally threatened is before motor loss. Her inability to move her toes puts her higher."},
+     {t:"III, irreversible", ok:false, fb:"Irreversible ischemia is not a candidate for thrombolysis, and there is no sign yet that she has crossed that line."}],
+    read:["lowerlimb"], refs:["bjorck-2020-ali","core-radiology-2e"]},
+   {q:"Which statement about treatment is correct?",
+    options:[
+     {t:"Surgical embolectomy or bypass, or catheter-directed thrombolysis, which may be considered at IIb", ok:true, fb:"The ESVS 2020 guideline considers catheter-directed thrombolysis for IIa and says it may be considered for IIb."},
+     {t:"Treat it as chronic limb-threatening ischemia and work through the PLAN axes", ok:false, fb:"CLTI is a chronic problem with rest pain, gangrene or an ulcer over 2 weeks, and it excludes embolic causes."},
+     {t:"Catheter thrombolysis is only for Rutherford III", ok:false, fb:"Irreversible (III) ischemia is not a candidate for thrombolysis."}],
+    read:["lowerlimb"], refs:["bjorck-2020-ali"]},
+   {q:"The team chooses thrombolysis. How is it done?",
+    options:[
+     {t:"Hydrophilic wire across, multi-sidehole infusion catheter, tPA 0.5 mg/h for 48 to 72 hours in ICU with hematocrit and fibrinogen checks", ok:true, fb:"That is the technique described, though regimens vary by centre."},
+     {t:"A single bolus of tPA, then discharge to the ward", ok:false, fb:"The infusion runs for 48 to 72 hours and needs ICU monitoring with hematocrit and fibrinogen."},
+     {t:"Stiff wire and a flush catheter at the origin of the occlusion", ok:false, fb:"A hydrophilic wire crosses the occlusion and a multi-sidehole infusion catheter delivers the drug."}],
+    read:["lowerlimb"], refs:["bjorck-2020-ali","core-radiology-2e"]},
+   {q:"Which angiographic finding would fit an embolus from the heart rather than thrombosis on atherosclerosis?",
+    options:[
+     {t:"An abrupt cutoff with a meniscus sign and little atherosclerosis", ok:true, fb:"That is the typical angiographic appearance of an embolus."},
+     {t:"Corkscrew collaterals in small vessels", ok:false, fb:"Corkscrew collaterals are described in Buerger disease."},
+     {t:"Ostial narrowing with post-stenotic dilatation", ok:false, fb:"That pattern is described for chronic mesenteric ischemia, not a limb embolus."}],
+    read:["lowerlimb","mesischemia"], refs:["bjorck-2020-ali","core-radiology-2e"]}
+  ],
+  debrief:[
+   "Grade with Rutherford: motor loss means IIb, and irreversible III is not a candidate for thrombolysis.",
+   "Catheter thrombolysis is considered at IIa and may be considered at IIb.",
+   "A typical regimen is tPA 0.5 mg/h for 48 to 72 hours in ICU, with hematocrit and fibrinogen checks.",
+   "An embolus shows an abrupt cutoff with a meniscus sign; atrial fibrillation is the usual source.",
+   "The same patient with severe abdominal pain needs CT angiography without delay to look for mesenteric ischemia."]
+ },
  numbers:[
   {"label":"Type II endoleak: treat when the sac grows by","value":"more than 5 mm (SVS: treat only with expansion)","refs":["chaikof-2018-aaa","core-radiology-2e"]},
   {"label":"Intra-arterial tPA for acute limb ischemia","value":"0.5 mg/h for 48–72 h (regimens vary)","refs":["core-radiology-2e"]},

@@ -39,6 +39,37 @@ IRModule({
   <li>Simultaneous or sequential right and left sampling, with a peripheral (IVC) sample. <b>Renal double curve (RDC)</b> catheter helps select the adrenal vein; the right vein is short and enters the IVC posteriorly, so it is the harder one.</li>
   <li><b>Selectivity index (SI)</b> compares cortisol in the adrenal vein with the peripheral sample, to prove the catheter was in the adrenal vein. <b>Lateralization index (LI)</b> compares cortisol-corrected aldosterone between sides. Cut-offs are not universal: they differ by centre and by whether cosyntropin is used. In the AVIS-2 registry, cosyntropin raised the rate of bilateral selective success at SI ≥2.0 but lowered lateralization rates, and strict cut-offs gave low rates of identified unilateral disease.</li></ul>`}
  ],
+ oncall:{
+  title:"An infected obstructed kidney at night",
+  patient:`<p>A woman with a ureteric stone presents with flank pain, fever and rigors. Ultrasound shows a dilated collecting system on the affected side, and the urology team suspects pyonephrosis. They ask you to drain the kidney urgently.</p>`,
+  vitals:[["Presentation","Fever and rigors"],["Ultrasound","Dilated collecting system"],["Suspected","Infected obstruction"]],
+  steps:[
+   {q:"How urgent is this, and what is the first procedure?",
+    options:[
+     {t:"Emergent percutaneous nephrostomy to drain the obstructed system",ok:true,fb:"An obstructed kidney is the commonest indication for nephrostomy, and infected obstruction (pyonephrosis) is emergent."},
+     {t:"Elective stone treatment next week",ok:false,fb:"Infected obstruction is emergent; drain first and leave definitive work for later."},
+     {t:"Uterine artery embolization",ok:false,fb:"This is a gynecological procedure and is unrelated to an obstructed kidney."}],
+    read:["pcn"],refs:[]},
+   {q:"How will you see the collecting system for the puncture?",
+    options:[
+     {t:"Ultrasound, as the system is dilated",ok:true,fb:"A dilated system is usually targeted under ultrasound. A non-dilated system needs IV contrast and fluoroscopy."},
+     {t:"Blind puncture by landmarks",ok:false,fb:"You need to see the collecting system."},
+     {t:"Fluoroscopy after filling the system with large volumes of contrast",ok:false,fb:"With infection, contrast volume should be kept small to limit sepsis risk."}],
+    read:["pcn"],refs:[]},
+   {q:"Where do you aim to enter the kidney?",
+    options:[
+     {t:"Through the avascular plane of Brödel, from a posterolateral entry toward a posterior calyx, with the patient prone",ok:true,fb:"This plane lies between the ventral and dorsal arterial branches and lowers the risk of bleeding."},
+     {t:"Straight through the renal pelvis",ok:false,fb:"The aim is the posterior calyx through the avascular plane."},
+     {t:"Anteriorly through a central calyx",ok:false,fb:"The usual approach is posterior with the patient prone."}],
+    read:["pcn"],refs:[]},
+   {q:"The urine is purulent. What do you do about further manipulation?",
+    options:[
+     {t:"Keep manipulation and contrast to a minimum, drain, and leave definitive work for later",ok:true,fb:"This lowers the risk of sepsis. Transient hematuria is nearly universal; serious bleeding is rare."},
+     {t:"Fully opacify the system and place an antegrade stent now",ok:false,fb:"Extra manipulation and contrast raise sepsis risk in an infected system."},
+     {t:"Stop and wait for the fever to settle before draining",ok:false,fb:"The infected obstruction is what needs to be drained."}],
+    read:["pcn"],refs:[]}],
+  debrief:["An infected obstructed kidney is an emergency: drain first.","Use ultrasound for a dilated system and enter through the plane of Brödel.","With infection, minimise manipulation and contrast.","Transient hematuria is common; serious bleeding is rare."]
+ },
  mcq:[
   {"id":"mcq-202","stem":"A febrile patient with an obstructing ureteral stone has pus in the collecting system on ultrasound. What is the status of percutaneous nephrostomy?","options":["Elective","Emergent indication","Contraindicated","Only if retrograde stent fails twice"],"answer":1,"explain":"An infected obstructed kidney (pyonephrosis) is a urologic emergency and is an emergent indication for decompression; either nephrostomy or retrograde stent is acceptable, and nephrostomy is chosen when retrograde access is difficult or the patient is unstable. Definitive stone treatment waits until sepsis has settled.","refs":["core-radiology-2e"]},
   {"id":"mcq-203","stem":"To minimize bleeding during nephrostomy, the kidney should be entered through Brödel's avascular zone. Which approach targets it?","options":["Anterior approach to an anterior calyx","Direct puncture of the renal pelvis","Posterolateral kidney directed towards a posterior calyx","Medial approach through the hilum"],"answer":2,"explain":"Brödel's zone lies between the ventral and dorsal renal artery branches; the usual entry is the posterolateral kidney toward a posterior calyx, with the patient prone. Pelvic or hilar puncture risks larger vessels.","refs":["core-radiology-2e"]},

@@ -47,6 +47,40 @@ IRModule({
   <li>In a 2020 meta-analysis of nine studies BRTO had higher overall survival and lower rebleeding than TIPS for bleeding gastric varices, but BRTO is only offered to patients with a suitable shunt, so the groups are not equivalent. Variants use coils or plugs (e.g., PARTO) for shorter procedures.</li>
   <li>Complications: hematuria, worse esophageal varices, ascites, hydrothorax, SBP, portal vein thrombosis.</li></ul>`}
  ],
+ oncall:{
+  title:"A bleeding cirrhotic and a decision about early TIPS",
+  patient:`<p>Overnight you are called about a man with alcohol-related cirrhosis who vomited blood. He has had a vasoactive drug and endoscopic band ligation of esophageal varices. His score sheet gives Child-Pugh C, 11 points. Hepatology asks whether a shunt can be placed within the day.</p>`,
+  vitals:[["Child-Pugh","C, 11 points"],["Bleeding source","Esophageal varices"],["Treated so far","Drug plus banding"]],
+  steps:[
+   {q:"Banding and the drug have been given. What is the best next step in his care?",
+    options:[
+     {t:"Pre-emptive TIPS with a PTFE-covered stent, within 72 hours and ideally under 24 hours",ok:true,fb:"Child-Pugh C below 14 points meets the Baveno VII criteria for pre-emptive TIPS. In the first randomized trial, 1-year survival was 86% vs 61%."},
+     {t:"Continue the drug and repeat banding only, and consider TIPS if he rebleeds",ok:false,fb:"Waiting for rebleeding gives up the survival benefit seen with early TIPS in high-risk patients."},
+     {t:"Surgical devascularization",ok:false,fb:"This is not the pathway for variceal bleeding in this module. TIPS is the shunt option offered to high-risk patients."},
+     {t:"BRTO through a gastrorenal shunt",ok:false,fb:"BRTO treats gastric varices and needs a gastrorenal or gastrocaval shunt. This patient has esophageal varices."}],
+    read:["tips"],refs:["defranchis-2022-baveno7","garciapagan-2010-earlytips"]},
+   {q:"Before you commit, which finding would make TIPS likely futile?",
+    options:[
+     {t:"Child-Pugh of 14 or more, unless a transplant is imminent",ok:true,fb:"TIPS may be futile at Child-Pugh 14 or more, or with MELD above 30 and lactate above 12 mmol/L, unless transplant is near."},
+     {t:"Recurrent ascites in the last year",ok:false,fb:"Recurrent ascites is an indication for TIPS, not a reason to avoid it."},
+     {t:"Child-Pugh C at 11 points",ok:false,fb:"Child-Pugh C below 14 is exactly the group that qualifies for early TIPS."},
+     {t:"Esophageal varices as the bleeding source",ok:false,fb:"Esophageal and gastro-esophageal varices (types 1 and 2) are the Baveno VII target for pre-emptive TIPS."}],
+    read:["tips"],refs:["defranchis-2022-baveno7"]},
+   {q:"Which finding is an absolute contraindication and must be excluded before the procedure?",
+    options:[
+     {t:"Right-sided heart failure",ok:true,fb:"Absolute contraindications are right heart failure, severe active hepatic failure and severe hepatic encephalopathy."},
+     {t:"Hepatic hydrothorax",ok:false,fb:"Hepatic hydrothorax is one of the indications for TIPS."},
+     {t:"Budd-Chiari syndrome",ok:false,fb:"Budd-Chiari is an indication for TIPS."},
+     {t:"Refractory ascites",ok:false,fb:"Refractory ascites is an indication for TIPS."}],
+    read:["tips"],refs:[]},
+   {q:"The tract is dilated and the covered stent is deployed. What gradient do you aim for?",
+    options:[
+     {t:"A portosystemic gradient below 12 mmHg",ok:true,fb:"Below 12 mmHg gives near-complete protection from rebleeding. A fall of at least 50% from baseline is a useful alternative."},
+     {t:"Below 5 mmHg",ok:false,fb:"Over-reducing the gradient raises the risk of encephalopathy."},
+     {t:"Below 30 mmHg",ok:false,fb:"This does not reach the protective target for variceal bleeding."}],
+    read:["tips"],refs:["defranchis-2022-baveno7"]}],
+  debrief:["Esophageal varices bleeding in Child-Pugh C below 14 points: think pre-emptive TIPS with a covered stent within 72 hours.","Check for futility (Child-Pugh 14 or more) and for absolute contraindications before you commit.","The hardest step is entering the portal vein; aim for a gradient below 12 mmHg.","BRTO is for gastric varices with a gastrorenal or gastrocaval shunt, not for this patient."]
+ },
  mcq:[
   {"id":"mcq-164","stem":"Wedged hepatic vein pressure is 22 mm Hg and free hepatic vein pressure is 8 mm Hg. What is the HVPG and what does it mean?","options":["14 mm Hg: clinically significant portal hypertension (≥10)","14 mm Hg: portal hypertension but not clinically significant","30 mm Hg: clinically significant portal hypertension","8 mm Hg: normal"],"answer":0,"explain":"HVPG = wedged − free = 14 mm Hg. Above 5 mm Hg indicates sinusoidal portal hypertension, and ≥10 mm Hg defines clinically significant portal hypertension (Baveno VII). Adding the two pressures (30) or using free pressure alone (8) is wrong.","refs":["defranchis-2022-baveno7"]},
   {"id":"mcq-165","stem":"Esophageal varices in portal hypertension are fed by which portal-to-systemic pathway?","options":["Splenic vein to azygos veins","IMV to inferior hemorrhoidal veins","Umbilical vein to epigastric veins","Coronary vein to azygos/hemiazygos veins"],"answer":3,"explain":"Esophageal varices: coronary (left gastric) vein to azygos/hemiazygos. Caput medusae: umbilical to epigastric. Rectal varices: IMV to inferior hemorrhoidal. Gastric fundal varices drain mainly through a gastrorenal shunt.","refs":["core-radiology-2e"]},

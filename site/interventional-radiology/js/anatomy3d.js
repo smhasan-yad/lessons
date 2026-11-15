@@ -195,10 +195,30 @@ const TOURS = {
 let R = null; // runtime state
 const COL = {art:0xd23c46, vein:0x2f6fc4, portal:0x7b55d6, lymph:0xe0b23a, nerve:0xe6d64f};
 const ORGCOL = {liver:0x9a4636, spleen:0x7a3456, kidney:0x9b5040, stomach:0xc99c7c, pancreas:0xd8b06a, gallbladder:0x4f9a5c, duodenum:0xc7957a, bladder:0xd9c17a, heart:0xb13b42, lung:0xc98f9a, colon:0xb98a6e};
-const HAS = !!window.IR_ANAT;
+let HAS = !!window.IR_ANAT;
 const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
-if (HAS && !V._warped) { V.forEach(v=>{ const w = IR_ANAT.warp[v.id]; if (w) v.pts = w; }); V._warped = true; }
-const LEVELS = HAS ? IR_ANAT.levels : LV.map((n,i)=>({n, y:lvY(i), z:-0.6}));
+const DEFAULT_LEVELS = LV.map((n,i)=>({n, y:lvY(i), z:-0.6}));
+let LEVELS = DEFAULT_LEVELS;
+/* The real-mesh data (about 2 MB) loads on demand. Until IRAnat.ready() resolves, IR3D.vessels are the
+   unwarped schematic set, enough for search and counts. ready() warps them and switches HAS on. */
+function applyAnat(){
+  if (!window.IR_ANAT) return false;
+  if (!V._warped) { V.forEach(v=>{ const w = IR_ANAT.warp[v.id]; if (w) v.pts = w; }); V._warped = true; }
+  HAS = true; LEVELS = IR_ANAT.levels; return true;
+}
+applyAnat(); // no-op unless the data was already loaded some other way
+let anatP = null;
+window.IRAnat = { ready(){
+  if (anatP) return anatP;
+  anatP = new Promise((res, rej)=>{
+    if (applyAnat()) return res(window.IR_ANAT);
+    const s = document.createElement("script"); s.src = "js/anatomy_meshes.js?v=17"; s.async = true;
+    s.onload = ()=> applyAnat() ? res(window.IR_ANAT) : (anatP = null, rej(new Error("3D mesh data missing")));
+    s.onerror = ()=>{ s.remove(); anatP = null; rej(new Error("3D mesh data failed to load")); };
+    document.head.appendChild(s);
+  });
+  return anatP;
+} };
 function levelAt2(y){
   const L = LEVELS; if (y > L[0].y + 1.6) return "above T1 (cervical)"; if (y < L[16].y - 1.8) return "sacrum / pelvis";
   let best = 0; L.forEach((l,i)=>{ if (Math.abs(l.y-y) < Math.abs(L[best].y-y)) best = i; });
@@ -372,19 +392,22 @@ const ICON = {
   info:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg>',
   search:'<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>'
 };
+const CREDIT = "Bones, organs and major vessels: BodyParts3D © DBCLS, CC BY-SA 2.1 JP. Branches: schematic models built for this atlas.";
 function UI(){
   const tours = Object.entries(TOURS).map(([k,t])=>`<option value="${k}">${t.t}</option>`).join("");
   const targ = V.filter(v=>["art","vein","portal"].includes(v.sys)).sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<option value="${v.id}">${v.name}</option>`).join("");
   const sw = (attr, label, on) => `<label class="sw"><span>${label}</span><input type="checkbox" ${attr} ${on?"checked":""}><i></i></label>`;
   return `<div class="x3">
   <div class="x3-stage"><div class="x3-tip"></div><svg class="x3-lab"></svg>
-    <div class="x3-views seg" role="tablist">${[["ap","Front"],["lat","Side"],["obl","Oblique"],["chest","Chest"],["abd","Abdomen"],["pelvis","Pelvis"],["leg","Legs"]].map(([k,l])=>`<button data-view="${k}">${l}</button>`).join("")}</div>
+    <div class="x3-views seg" role="group" aria-label="View">${[["ap","Front"],["lat","Side"],["obl","Oblique"],["chest","Chest"],["abd","Abdomen"],["pelvis","Pelvis"],["leg","Legs"]].map(([k,l])=>`<button data-view="${k}">${l}</button>`).join("")}</div>
     <div class="x3-quizbar" hidden></div>
     <div class="x3-legend"><span class="dot art"></span>Artery<span class="dot vein"></span>Vein<span class="dot portal"></span>Portal<span class="dot lymph"></span>Lymph</div>
-    <div class="x3-credit">Bones, organs and major vessels: BodyParts3D © DBCLS, CC BY-SA 2.1 JP. Branches: schematic models built for this atlas.</div>
+    <div class="x3-credit">${CREDIT}</div>
   </div>
-  <aside class="x3-side glass">
-    <div class="tabs seg small" role="tablist"><button data-tab="info" class="on">${ICON.info}Inspector</button><button data-tab="layers">${ICON.layers}View</button><button data-tab="learn">${ICON.tour}Learn</button><button data-tab="route">${ICON.route}Route</button></div>
+  <aside class="x3-side glass" aria-label="Explorer panel">
+    <button class="x3-grip" type="button" aria-expanded="false" aria-controls="x3-scroll"><i class="bar"></i><span class="gname">Tap a vessel to inspect it</span><span class="gact">Details</span></button>
+    <div class="x3-scroll" id="x3-scroll">
+    <div class="tabs seg small" role="group" aria-label="Panel"><button data-tab="info" class="on">${ICON.info}Inspector</button><button data-tab="layers">${ICON.layers}View</button><button data-tab="learn">${ICON.tour}Learn</button><button data-tab="route">${ICON.route}Route</button></div>
     <section data-pane="info">
       <div class="x3-search">${ICON.search}<input class="x3-find" placeholder="Find a structure"></div><div class="x3-found"></div>
       <div class="x3-info"><p class="muted">Click any vessel to see its origin level, territory and IR relevance. Hover bones and organs to name them.</p></div>
@@ -414,11 +437,25 @@ function UI(){
       <div class="row"><button class="btn sm" data-act="route">Trace route</button><button class="btn sm ghost" data-act="clearroute">Clear</button></div>
       <div class="x3-routeinfo"></div>
     </section>
+    <p class="x3-credit-sheet">${CREDIT}</p>
+    </div>
   </aside></div>`;
 }
 function tab(k){ R.host.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on", b.dataset.tab===k)); R.host.querySelectorAll("[data-pane]").forEach(p=>p.hidden = p.dataset.pane!==k); }
 
+function sheet(open){
+  const x = R.host.querySelector(".x3"), g = R.host.querySelector(".x3-grip"); if (!x || !g) return;
+  if (open === undefined) open = x.dataset.sheet !== "open";
+  x.dataset.sheet = open ? "open" : ""; g.setAttribute("aria-expanded", open ? "true" : "false");
+  g.querySelector(".gact").textContent = open ? "Close" : "Details";
+}
+function gripName(t){ const n = R.host.querySelector(".x3-grip .gname"); if (n) n.textContent = t; }
 function wireUI(host){
+  const grip = host.querySelector(".x3-grip"); let gy = null, moved = false;
+  grip.addEventListener("pointerdown", e=>{ gy = e.clientY; moved = false; });
+  grip.addEventListener("pointerup", e=>{ if (gy === null) return; const dy = e.clientY - gy; gy = null; if (Math.abs(dy) > 24) { moved = true; sheet(dy < 0); } });
+  grip.addEventListener("click", ()=>{ if (moved) { moved = false; return; } sheet(); });
+  host.addEventListener("keydown", e=>{ if (e.key === "Escape" && host.querySelector(".x3").dataset.sheet === "open") sheet(false); });
   host.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click", ()=>tab(b.dataset.tab)));
   host.querySelectorAll("[data-layer]").forEach(cb=>cb.addEventListener("change", ()=>{ R.groups[cb.dataset.layer].visible = cb.checked; }));
   host.querySelector("[data-dsa]").addEventListener("change", e=>setDSA(e.target.checked));
@@ -507,14 +544,14 @@ function updateLabels(){
   svg.innerHTML = out;
 }
 function showCtx(n){
-  tab("info");
+  tab("info"); gripName(n.charAt(0).toUpperCase()+n.slice(1));
   R.host.querySelector(".x3-info").innerHTML = `<h3>${n.charAt(0).toUpperCase()+n.slice(1)}</h3><p class="muted">Context structure (BodyParts3D). Useful for orientation; select a vessel for its details.</p>`;
 }
 function select(id, flyTo){
   const v = R.byId[id]; if (!v) return;
   if (v.hidden && v.variant) { R.variants.add(v.variant); const cb = R.host.querySelector(`[data-var="${v.variant}"]`); if (cb) cb.checked = true; applyVariants(); }
   if (!R.groups[v.sys].visible) { R.groups[v.sys].visible = true; const cb = R.host.querySelector(`[data-layer="${v.sys}"]`); if (cb) cb.checked = true; }
-  R.sel = v; refreshHighlight(); tab("info");
+  R.sel = v; refreshHighlight(); tab("info"); gripName(v.name);
   const box = R.host.querySelector(".x3-info");
   const par = R.byId[v.parent];
   const meas = levelAt2(v.pts[0][1]);
@@ -528,7 +565,7 @@ function select(id, flyTo){
    <p>${v.info||""}</p>${v.cath?`<div class="cath"><b>Catheter</b> ${v.cath}</div>`:""}
    <div class="row">${srcLink}<button class="btn sm ghost" data-routeto="${v.id}">Route here</button>${simC?`<a class="btn sm ghost" href="#/dsa?m=sim&c=${simC.k}" title="Inject from: ${simC.n}">Simulate a DSA run</a>`:""}</div>`;
   box.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); select(a.dataset.go, true); }));
-  const rt = box.querySelector("[data-routeto]"); if (rt) rt.addEventListener("click", ()=>{ R.host.querySelector(".x3-target").value = v.id; const acc = v.sys==="art" ? "rcfa" : (v.sys==="portal"||["rhv","mhv","lhv","svc","azygos"].includes(v.id) ? "rij" : "rcfv"); R.host.querySelector(".x3-access").value = acc; tab("route"); traceRoute(acc, v.id); });
+  const rt = box.querySelector("[data-routeto]"); if (rt) rt.addEventListener("click", ()=>{ R.host.querySelector(".x3-target").value = v.id; const acc = v.sys==="art" ? "rcfa" : (v.sys==="portal"||["rhv","mhv","lhv","svc","azygos"].includes(v.id) ? "rij" : "rcfv"); R.host.querySelector(".x3-access").value = acc; tab("route"); sheet(true); traceRoute(acc, v.id); });
   if (flyTo) { const c = v.curve.getPointAt(0.5); const d = Math.max(34, v.curve.getLength()*1.6); fly([c.x+d*0.15, c.y+d*0.1, c.z+d], [c.x,c.y,c.z]); }
   if (window.IRStudy) IRStudy.mark("v3d:"+id);
 }
@@ -540,7 +577,7 @@ function startTour(k){
   const bar = R.host.querySelector(".x3-quizbar"); bar.hidden = false;
   const show = ()=>{ const id = T.ids[R.tour.i]; select(id, true);
     bar.innerHTML = `<b>${T.t}</b><span class="muted">${R.tour.i+1} of ${T.ids.length}</span><span>${R.byId[id].name}</span>
-    <span class="sp"></span><button class="btn sm ghost" data-t="prev">Back</button><button class="btn sm" data-t="next">${R.tour.i===T.ids.length-1?"Finish":"Next"}</button><button class="btn sm ghost" data-t="end" aria-label="Close">✕</button>`;
+    <span class="sp"></span><button class="btn sm ghost" data-t="prev">Back</button><button class="btn sm" data-t="next">${R.tour.i===T.ids.length-1?"Finish":"Next"}</button><button class="btn sm ghost" data-t="end">Close</button>`;
     bar.querySelector('[data-t="prev"]').onclick = ()=>{ R.tour.i = Math.max(0,R.tour.i-1); show(); };
     bar.querySelector('[data-t="next"]').onclick = ()=>{ if (R.tour.i===T.ids.length-1) return endBar(); R.tour.i++; show(); };
     bar.querySelector('[data-t="end"]').onclick = endBar; };
@@ -559,7 +596,7 @@ function nextQ(){
   R.quiz.ans = ans; R.sel = ans; refreshHighlight();
   const c = ans.curve.getPointAt(0.5); fly([c.x+6, c.y+5, c.z+40], [c.x,c.y,c.z], 700);
   const bar = R.host.querySelector(".x3-quizbar"); bar.hidden = false;
-  bar.innerHTML = `<b>Which vessel is pulsing?</b><span class="muted">${R.quiz.score} of ${R.quiz.n}</span><span class="sp"></span>` + opts.map(o=>`<button class="btn sm ghost" data-q="${o.id}">${o.name}</button>`).join("") + `<button class="btn sm ghost" data-q="__end" aria-label="Close">✕</button>`;
+  bar.innerHTML = `<b>Which vessel is pulsing?</b><span class="muted">${R.quiz.score} of ${R.quiz.n}</span><span class="sp"></span>` + opts.map(o=>`<button class="btn sm ghost" data-q="${o.id}">${o.name}</button>`).join("") + `<button class="btn sm ghost" data-q="__end">Close</button>`;
   bar.querySelectorAll("[data-q]").forEach(b=>b.onclick = ()=>{
     if (b.dataset.q==="__end") return endBar();
     R.quiz.n++; const ok = b.dataset.q === ans.id; if (ok) R.quiz.score++;

@@ -8,7 +8,7 @@ W.giflow = host=>{
    <label>Hemodynamics<select data-h><option value="s">Stable</option><option value="u">Unstable, actively bleeding</option></select></label>
    <label>Endoscopy result<select data-e><option value="fail">Failed / not possible</option><option value="ok">Hemostasis achieved</option></select></label></div>
    <ol class="flow" data-f></ol>
-   <h5>Smallest detectable bleeding rate</h5><div class="rates">${[["Tagged RBC scan",0.2,"0.2–0.4 mL/min"],["CT angiography",0.35,"≈0.35 mL/min"],["Catheter angiography",0.5,"0.5–1.0 mL/min"]].map(r=>`<div class="rate"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]*90}%"></i></div><b>${r[2]}</b></div>`).join("")}</div><p class="muted">Lower bar = more sensitive.</p>`);
+   <h5>Smallest bleeding rate each test can detect</h5><div class="rates">${[["Tagged RBC scan",0.1,0.4,"about 0.1–0.4 mL/min"],["CT angiography (older figures)",0.3,0.4,"about 0.3–0.4 mL/min"],["Catheter angiography",0.5,1.0,"0.5–1.0 mL/min"]].map(r=>`<div class="rate"><span>${r[0]}</span><div class="bar" role="img" aria-label="${r[0]}: ${r[3]}"><i style="margin-left:${r[1]*100}%;width:${Math.max(r[2]-r[1],0.02)*100}%"></i></div><b>${r[3]}</b></div>`).join("")}</div><p class="muted">Bars show the range on a 0 to 1 mL/min scale. A bar further left means a more sensitive test; sources differ on the exact figures.</p>`);
   const up = ()=>{ const s = $(host,"[data-s]").value, h = $(host,"[data-h]").value, e = $(host,"[data-e]").value; let st = [];
     $(host,"[data-e]").parentElement.style.display = s==="u" ? "" : "none";
     if (s==="u") { st.push("Endoscopy first: diagnostic and therapeutic.");
@@ -16,7 +16,7 @@ W.giflow = host=>{
       else st.push("Embolize if a bleed is seen on CTA or endoscopy.", "Negative angiogram? Empiric embolization of the left gastric or GDA is acceptable (rich celiac–SMA collaterals)."); }
     else { if (h==="s") st.push("Localize first: mesenteric CTA (rapid, available) or tagged RBC scan; both more sensitive than angiography.", "Positive → angiography and superselective coil embolization of the bleeding branch.");
       else st.push("Unstable with active bleeding → straight to angiography.");
-      st.push("Do NOT embolize empirically in the lower GI tract: poor collaterals, bowel infarction.", "Bleeder unreachable (e.g., antimesenteric)? Intra-arterial vasopressin 0.2–0.4 U/min ≤24 h (rebleeds after stopping; complications up to 20%).", "Diverticulosis is the commonest cause in older adults; angiodysplasia (cecum/ascending colon; Heyde syndrome)."); }
+      st.push("Do not embolize empirically in the lower GI tract: poor collaterals, bowel infarction.", "Bleeder unreachable (e.g., antimesenteric)? Intra-arterial vasopressin 0.2–0.4 U/min ≤24 h (rebleeds after stopping; complications up to 20%).", "Diverticulosis is the commonest cause in older adults; angiodysplasia (cecum/ascending colon; Heyde syndrome)."); }
     $(host,"[data-f]").innerHTML = st.map(x=>`<li>${x}</li>`).join(""); };
   $$(host,"select").forEach(x=>x.onchange=up); up();
 };
@@ -24,7 +24,7 @@ W.giflow = host=>{
 W.endoleak = host=>{
   const T = {IA:["Type IA","Proximal attachment seal failure.","Prompt treatment recommended (SVS 2018): balloon the attachment site, extra bare-metal stent, or embolize.","bad"],
    IB:["Type IB","Distal (iliac) attachment seal failure.","Prompt treatment, as for IA.","bad"],
-   II:["Type II","Retrograde sac filling from branch vessels (IMA, lumbars). MOST COMMON.","Often slow and self-thromboses. SVS 2018 advises surveillance if the sac is stable and intervention if it expands (a growth of >5 mm is a commonly used trigger): transarterial or direct sac puncture, embolize the feeder.","warn"],
+   II:["Type II","Retrograde sac filling from branch vessels (IMA, lumbars). The most common type.","Often slow and self-thromboses. SVS 2018 advises surveillance if the sac is stable and intervention if it expands (a growth of >5 mm is a commonly used trigger): transarterial or direct sac puncture, embolize the feeder.","warn"],
    III:["Type III","Loss of device integrity (fabric tear or junction separation).","Prompt: new stent-graft over the defect, then angioplasty.","bad"],
    IV:["Type IV","Graft porosity (usually seen on early post-implant imaging).","Usually managed by surveillance rather than intervention.","muted"], V:["Type V","Endotension: sac grows without a visible leak.","Managed by surveillance; reintervention is individualized.","muted"]};
   host.innerHTML = frame("Endoleak explorer", `<div class="row">${Object.keys(T).map(k=>`<button class="btn sm ghost" data-k="${k}">${k}</button>`).join("")}</div>
@@ -284,4 +284,37 @@ W.gtube = host=>stepper(host, "Percutaneous gastrostomy", [
  {t:"Gastropexy", d:"Deploy three T-fasteners to pin the anterior gastric wall to the abdominal wall; inject a little contrast after each to confirm intragastric position.", svg:mini(`<ellipse cx="130" cy="85" rx="90" ry="45" class="organ"/><line x1="0" y1="40" x2="260" y2="40" class="skin"/>${[100,130,160].map(x=>`<line x1="${x}" y1="20" x2="${x}" y2="55" class="needle"/><line x1="${x-8}" y1="55" x2="${x+8}" y2="55" class="tfast"/>`).join("")}`)},
  {t:"Puncture, dilate, place tube", d:"Definitive puncture in the middle of the pexy triangle, serial dilation, gastrostomy tube placed.", svg:mini(`<ellipse cx="130" cy="85" rx="90" ry="45" class="organ"/><line x1="0" y1="40" x2="260" y2="40" class="skin"/><path class="drain" d="M130 0 V80 C130 95 150 95 150 82 C150 72 135 72 132 80"/>`)},
  {t:"Aftercare", d:"Use after 24 h if there are no peritoneal signs. Leave in place at least 1 month for a mature transperitoneal tract.", svg:mini(`<text x="30" y="80">24 h → feed</text><text x="30" y="120">≥ 1 month → mature tract</text>`)}]);
+})();
+
+/* ---------------- shared polish: widget CSS tweaks and basic ARIA (runs once, after both widget files) ---------------- */
+(function(){
+const W = window.IRW; if (!W || W._a11y) return;
+const css = document.createElement("style"); css.id = "irw-style";
+css.textContent = `.wcard{border-radius:10px;box-shadow:none}.wbody{min-width:0}.wbody select,.wbody input[type=number]{min-height:36px;border-radius:4px}
+.wbody label{min-width:0}.wbody input[type=range]{width:100%;min-height:24px}.wbody output{font-variant-numeric:tabular-nums}
+.rate{grid-template-columns:190px 1fr 150px}.bar{position:relative}.bar i{border-radius:4px}
+.toolgrid>*{min-width:0}.wbody .row{flex-wrap:wrap}.wbody table{display:block;overflow-x:auto;max-width:100%}
+@media (max-width:560px){.rate{grid-template-columns:1fr;gap:4px}.grid3,.grid2,.cklist,.stp,.lmwrap{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}}`;
+document.head.appendChild(css);
+function a11y(host){
+  const title = (host.querySelector(".whead")||{}).textContent || "Interactive figure";
+  const name = title.replace(/^\s*Try it\s*/,"").trim();
+  host.querySelectorAll("input[type=range]").forEach(i=>{
+    if (i.getAttribute("aria-label") || i.closest("label")) return;
+    i.setAttribute("aria-label", name + ": slider");
+  });
+  host.querySelectorAll(".verdict, .dfb, .winfo, .stp-txt, .flow").forEach(v=>{ v.setAttribute("aria-live","polite"); });
+  host.querySelectorAll(".wbody svg").forEach(s=>{
+    if (s.getAttribute("role") || s.getAttribute("aria-hidden")) return;
+    if (s.closest("button")) { s.setAttribute("aria-hidden","true"); return; }
+    s.setAttribute("role","img");
+    s.setAttribute("aria-label", name + (s.matches(".femsvg") ? " figure. Click or tap where you would puncture." : " figure"));
+  });
+}
+W._a11y = a11y;
+Object.keys(W).forEach(k=>{
+  if (k[0] === "_" || typeof W[k] !== "function") return;
+  const f = W[k];
+  W[k] = function(host){ const r = f.apply(this, arguments); try { a11y(host); } catch(e){} return r; };
+});
 })();

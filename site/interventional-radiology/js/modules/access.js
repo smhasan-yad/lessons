@@ -102,6 +102,44 @@ IRModule({
   {"id":"fc-access-02","front":"Arterial (not venous) air embolism: position","back":"Flat supine, not head-down; 100% oxygen","refs":["mccarthy-2016-air"]},
   {"id":"fc-access-03","front":"Why can a femoral-head landmark still give a high stick?","back":"High BMI lowers the inguinal ligament; the CFA bifurcation is also high in about 15%, so confirm with imaging","refs":["yaganti-2013-femoral"]}
  ],
+ oncall:{
+  title:"A swollen groin after an angiogram",
+  patient:"<p>A 66-year-old woman with leg claudication has a right retrograde femoral puncture for a diagnostic angiogram. Two hours after the procedure the ward nurse calls: the groin is swollen and she can feel a pulsatile lump. She is taking an anticoagulant.</p>",
+  vitals:[["BP","132/80"],["HR","88"]],
+  steps:[
+   {q:"Looking back, where should the needle have gone in for this retrograde puncture?",
+    options:[
+     {t:"Over the femoral head at its inferomedial margin, confirmed with fluoroscopy or ultrasound", ok:true, fb:"The head is a hard backstop for compression and artery and nerve lie side by side there. Landmarks are only a guide, as the inferior epigastric loop and CFA bifurcation vary."},
+     {t:"At the skin crease, which marks the artery reliably", ok:false, fb:"The skin crease is only a landmark. A high BMI lowers the inguinal ligament and predisposes to high sticks."},
+     {t:"Above the inguinal ligament, to leave room to compress", ok:false, fb:"A high puncture, near the inferior epigastric origin, risks a retroperitoneal hematoma."},
+     {t:"Well below the femoral head, away from the ligament", ok:false, fb:"A low puncture may cross the femoral vein and cause an AV fistula or pseudoaneurysm, and there is no bone to compress against."}],
+    read:["femoral"], refs:["yaganti-2013-femoral"]},
+   {q:"What is the best next investigation for a pulsatile groin lump?",
+    options:[
+     {t:"Color Doppler ultrasound", ok:true, fb:"A pseudoaneurysm shows swirling yin-yang flow with a high-velocity jet at the neck. Doppler also shows an AV fistula."},
+     {t:"Reassure her, because it is a superficial hematoma", ok:false, fb:"A pulsatile lump needs imaging. A pseudoaneurysm occurred in about 1.5% of femoral catheterizations in a series of 29,091."},
+     {t:"Immediate surgical exploration", ok:false, fb:"Surgery is for rupture, infection, skin necrosis or failure of other treatment, not the first step."}],
+    read:["accesscx"], refs:["dzijan-2014-pseudoaneurysm","core-radiology-2e"]},
+   {q:"The duplex shows a large pseudoaneurysm with a clear neck. How do you treat it?",
+    options:[
+     {t:"Ultrasound-guided thrombin injection", ok:true, fb:"This is now the accepted standard for larger or persistent pseudoaneurysms, with 97% overall success in one algorithm."},
+     {t:"Wait and repeat the duplex", ok:false, fb:"Waiting suits small ones, roughly under 2 to 3 cm, which often thrombose unless the patient is anticoagulated."},
+     {t:"Manual compression as the first choice", ok:false, fb:"Compression is kept for small ones, those without a definable neck, those next to a vessel, or those with an AV fistula."},
+     {t:"Open surgical repair", ok:false, fb:"Surgery is kept for rupture, infection, skin necrosis or failure."}],
+    read:["accesscx"], refs:["houlind-2017-falseaneurysm","dzijan-2014-pseudoaneurysm"]},
+   {q:"For her next procedure the team suggests radial access. A Barbeau test shows a type D tracing. What do you do?",
+    options:[
+     {t:"Do not use the radial artery on that side", ok:true, fb:"Type D means no recovery within 2 minutes, so transradial access is avoided. Only 1.5% of 1010 patients were excluded this way, versus 6.3% by the modified Allen test."},
+     {t:"Proceed, and give subcutaneous nitroglycerin", ok:false, fb:"Subcutaneous nitroglycerin reduces spasm and occlusion, but it does not fix a type D result."},
+     {t:"Proceed with a higher heparin dose", ok:false, fb:"A higher heparin dose lowers radial artery occlusion, but it does not make type D acceptable."}],
+    read:["radial"], refs:["barbeau-2004-oximetry"]}
+  ],
+  debrief:[
+   "Puncture over the femoral head, confirmed with imaging; too low risks AV fistula or pseudoaneurysm, too high risks retroperitoneal hematoma.",
+   "A pulsatile groin lump after catheterization needs color Doppler.",
+   "Ultrasound-guided thrombin injection is the standard for larger or persistent pseudoaneurysms; small ones may thrombose and be rechecked.",
+   "Barbeau type D means no transradial access."]
+ },
  numbers:[
   {"label":"Radial artery occlusion after transradial access","value":"7.7% at 24 h, 5.5% beyond one week","refs":["rashid-2016-rao"]},
   {"label":"Femoral pseudoaneurysm after catheterization","value":"About 1.5%","refs":["dzijan-2014-pseudoaneurysm"]},

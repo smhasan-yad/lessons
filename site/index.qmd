@@ -1,6 +1,6 @@
 ---
 title: "Radyssey"
-pagetitle: "Radyssey: hands-on radiology for residents"
+pagetitle: "Hands-on radiology for residents"
 title-block-style: none
 description: "A free simulation lab for radiology residents: acquire DSA runs, measure angles, answer cases and get rotation-ready. Every fact cited."
 page-layout: full
@@ -52,8 +52,8 @@ html-math-method: plain
     <h3>Interventional radiology<span>Course, simulator and 3D anatomy</span></h3>
     <div class="rows">
       <a class="row" href="interventional-radiology/"><img src="interventional-radiology/card.png" alt="" loading="lazy"><div><b>IR course</b><span>Twelve modules from safe procedures to oncology, each opening with an on-call scenario, with questions and flashcards.</span></div><span class="kind">Course</span></a>
-      <a class="row" href="dsa-simulator/"><span class="thumb run-thumb" aria-hidden="true"></span><div><b>DSA run simulator</b><span>Place the catheter, set the injection and acquire a run. Six guided cases, including a hidden GI bleed.</span></div><span class="kind">Simulator</span></a>
-      <a class="row" href="3d-vascular-anatomy/"><span class="thumb tree-thumb" aria-hidden="true"></span><div><b>3D vascular anatomy</b><span>Rotate the arteries, veins and portal system on real segmented anatomy; tours, variants and a vessel quiz.</span></div><span class="kind">3D anatomy</span></a>
+      <a class="row" href="dsa-simulator/"><img src="dsa-simulator/card.png" alt="" loading="lazy"><div><b>DSA run simulator</b><span>Place the catheter, set the injection and acquire a run. Six guided cases, including a hidden GI bleed.</span></div><span class="kind">Simulator</span></a>
+      <a class="row" href="3d-vascular-anatomy/"><img src="3d-vascular-anatomy/card.png" alt="" loading="lazy"><div><b>3D vascular anatomy</b><span>Rotate the arteries, veins and portal system on real segmented anatomy; tours, variants and a vessel quiz.</span></div><span class="kind">3D anatomy</span></a>
     </div>
     <h3>Ultrasound<span>Single-image lessons</span></h3>
     <div class="rows">

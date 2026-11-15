@@ -3,6 +3,43 @@
 IRModule({
  key:"bleeding", num:5, track:"vascular", title:"Bleeding", sub:"Trauma, pelvic fractures, GI bleeding, hemoptysis, obstetric hemorrhage, pulmonary AVM", color:"#f87171",
  reviewed:"2026-11",
+ oncall:{
+  title:"An unstable patient with lower GI bleeding",
+  patient:"<p>A 78-year-old woman has passed three large bloody stools in two hours, without pain. She takes no anticoagulant. The emergency team has given blood, yet her pressure keeps falling. The endoscopist cannot come in until morning. The CTA is back and shows active extravasation in the colon.</p>",
+  vitals:[["Pressure","84/50"],["Heart rate","124"],["Haemoglobin","7.1 g/dL"]],
+  steps:[
+   {q:"The CTA shows active extravasation and she is unstable. What do you advise?",
+    options:[
+     {t:"Catheter angiography with a view to embolization", ok:true, fb:"For an unstable patient the ACR pathway is CTA, then catheter angiography and embolization. A bleeding point is already seen, so you can go straight to treatment."},
+     {t:"Urgent colonoscopy within 24 hours", ok:false, fb:"Urgent colonoscopy has not been shown to improve outcomes such as rebleeding, and she cannot wait for it. The bleed is already localised."},
+     {t:"A tagged red cell scan to localise it first", ok:false, fb:"The scan picks up slower bleeding and shows intermittent bleeds, but it localises poorly. Here the CTA has already found the bleed and she is unstable."}],
+    read:["gibleed"], refs:["karuppasamy-2021-acrlgib","sengupta-2023-lgib"]},
+   {q:"Selective angiography shows extravasation from a middle colic branch. What is the most likely cause?",
+    options:[
+     {t:"Diverticulosis", ok:true, fb:"Diverticular bleeding is the commonest cause of acute lower GI bleeding in older adults, and a bleed seen at angiography can be treated through the catheter."},
+     {t:"Angiodysplasia", ok:false, fb:"Angiodysplasia is a common cause of unexplained bleeding and anaemia, most often in the cecum and ascending colon, and it tends to rebleed. The commonest cause in this age group is diverticular."},
+     {t:"Hemorrhoids", ok:false, fb:"Hemorrhoidal bleeding is treated through the distal superior rectal branches. It does not come from a middle colic branch."},
+     {t:"Mesenteric ischemia", ok:false, fb:"Ischemia is a different problem, treated with a different drug (papaverine for non-occlusive disease). It does not explain active extravasation from a colic branch."}],
+    read:["gibleed"], refs:["karuppasamy-2021-acrlgib","walker-2012-gibleed"]},
+   {q:"You can reach the bleeding branch with a microcatheter. What do you embolize with?",
+    options:[
+     {t:"Microcoils placed in the bleeding branch itself", ok:true, fb:"Superselective microcoil embolization is usually the most effective option, with major complications in under 2% of patients. Going as distal as possible keeps the ischemia risk low."},
+     {t:"A vasopressin infusion at 0.2 to 0.4 units per minute", ok:false, fb:"Vasopressin is now second line. It often controls the bleed at first, but rebleeding after stopping is common, up to about half, and it can cause angina, MI, hypertension and mesenteric ischemia."},
+     {t:"Coils in the proximal vessel to be quick", ok:false, fb:"Proximal or non-selective embolization of the colonic supply raises the risk of infarction. Embolize as distally and selectively as the catheter allows."}],
+    read:["gibleed"], refs:["walker-2012-gibleed","karuppasamy-2021-acrlgib"]},
+   {q:"The bleeding has stopped on the final run. What do you plan for the next day?",
+    options:[
+     {t:"Watch for bowel ischemia and rebleeding", ok:true, fb:"Ischemia is the complication to guard against after colonic embolization, and rebleeding is the other thing to look for. Both should be named in the handover."},
+     {t:"Add a vasopressin infusion for 24 hours as well", ok:false, fb:"Vasopressin is an alternative to coils, not an add-on. Its own risks include angina, MI, hypertension and mesenteric ischemia."},
+     {t:"No special watch: major complications are under 2%", ok:false, fb:"Rare is not zero. The ischemia risk is small only because you embolized selectively, so the team still needs to know what to look for."}],
+    read:["gibleed"], refs:["walker-2012-gibleed"]}
+  ],
+  debrief:[
+   "Unstable with a positive CTA: go to catheter angiography and embolization, not to another test.",
+   "Embolization is only possible if extravasation is seen. Never embolize the colon empirically.",
+   "Superselective microcoils in the bleeding branch are the first choice. Vasopressin is second line.",
+   "Name ischemia and rebleeding in the handover."]
+ },
  intro:`<p>It is 3 a.m. and the trauma team, the endoscopist, the pulmonologist and the obstetrician each want you on the phone about a patient who is bleeding. One has a pelvic fracture and a falling pressure, one has melena after a failed endoscopy, one is coughing up blood, one is three weeks post-partum and bleeding again.</p><p>This module lets you decide who needs angiography now, who needs another test or a different team first, what to embolize with, and which complication to guard against in each territory.</p>`,
  sources:{
   "kettenbach-2022-bae": {type:"guideline", short:"CIRSE BAE 2022", year:2022, doi:"10.1007/s00270-022-03127-w", pmid:"35396612",

@@ -26,7 +26,7 @@ window.RadRun = (function () {
       lastT = t;
       const ink = css("--rdy-vessel") || "#152029", bg = css("--rdy-screen") || "#F7F9F8";
       g.setTransform(2, 0, 0, 2, 0, 0); g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      g.translate(78, -12); g.scale(1.08, 1.08); // centre the tree on the screen
+      g.translate(48, -4); // centre the tree and keep the kidney blush on the screen
       const art = Math.min(1, t / 0.33), par = Math.max(0, Math.min(1, (t - 0.38) / 0.22)), ven = Math.max(0, Math.min(1, (t - 0.62) / 0.25)), wash = Math.max(0, (t - 0.5) / 0.5);
       g.save(); g.globalAlpha = 0.3 * par * (1 - Math.max(0, (t - 0.88) * 4)); g.fillStyle = ink; g.beginPath(); g.ellipse(330, 250, 205, 160, -0.08, 0, 7); g.fill(); g.restore();
       g.strokeStyle = ink; g.lineCap = "round";

@@ -7,7 +7,7 @@ function render(host, params){
   /* real angiograms exist only in the private study build (js/dsa_figs.js); the public build is simulator-only */
   const REAL = (window.IR_DSA||[]).length > 0;
   const mode = REAL ? (params.get("m") || "real") : "sim";
-  host.innerHTML = `<div class="page dsapage"><h1>DSA runs</h1>
+  host.innerHTML = `<div class="page dsapage dsa-m-${mode}"><h1>DSA runs</h1>
    <p class="lead">${REAL?"Read real angiograms, then acquire":"Acquire"} your own runs on the 3D anatomy: pick the catheter position, injection and C-arm angle, and watch contrast move through arterial, parenchymal and venous phases.</p>
    ${REAL?`<div class="seg" role="tablist"><button data-m="real" class="${mode==="real"?"on":""}">Real angiograms</button><button data-m="sim" class="${mode==="sim"?"on":""}">Run simulator</button></div>`:""}
    <div data-body></div></div>`;

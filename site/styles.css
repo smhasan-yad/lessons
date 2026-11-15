@@ -47,7 +47,9 @@ main.content li { margin-bottom: .4em; }
 /* ---------- home ---------- */
 .rdy-home { max-width: var(--rdy-max); margin: 0 auto; }
 .rdy-home .readout { font-family: var(--rdy-font-d); font-weight: 600; font-variant-numeric: tabular-nums; }
-.rdy-home .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding: 40px 0 56px; }
+.rdy-home .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; padding: 40px 0 56px; }
+.rdy-home .hero-text { padding-top: clamp(16px, 6vw, 72px); }
+.rdy-home h2 { border-bottom: 0; padding-bottom: 0; }
 .rdy-home .hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); max-width: 11ch; margin: 0; }
 .rdy-home .hero .lede { font-size: 1.25rem; line-height: 1.5; color: var(--rdy-slate); max-width: 34ch; margin: 20px 0 28px; }
 .rdy-home .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }

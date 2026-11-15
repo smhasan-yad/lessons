@@ -24,7 +24,10 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.10.19
-      - name: Render
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Render (also runs site/_quarto.yml post-render: sitemap_extra.py)
         run: quarto render site
       - uses: actions/upload-pages-artifact@v3
         with:

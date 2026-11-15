@@ -1,0 +1,113 @@
+/* Practice area: questions, flashcards, numbers to know, and the per-module quick check.
+   Uses the atlas variables from style.css (which map to the --rdy-* tokens). Classes are prefixed pq-. */
+.pq{max-width:760px}
+.pq h1{font-size:2.6rem;margin:.1em 0 .2em}
+.pq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pq-panel{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:24px;margin:0 0 16px}
+.pq-readout,.pq-big{font-family:var(--font-d);font-weight:600;font-variant-numeric:tabular-nums}
+.pq-big{font-size:4.2rem;line-height:1} .pq-big small{font-size:1.9rem;color:var(--muted);font-weight:500}
+.pq-fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.pq-fs legend{font:600 1.35rem var(--font-d);padding:0;margin-bottom:10px}
+.pq-msg{color:var(--bad);font-size:.9rem;margin:10px 0 0;min-height:1.4em}
+.pq-startrow,.pq-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.pq-startrow .btn,.pq-actions .btn{min-height:44px;min-width:150px;padding:8px 20px;font-size:1rem}
+.pq .btn.sm{min-height:44px;min-width:0;padding:6px 14px;font-size:.92rem}
+.pq .btn:focus-visible,.pq-opt:focus-visible,.pq-chip:focus-visible,.pq-grade:focus-visible,.pq-card:focus-visible{outline:3px solid var(--amber-fill);outline-offset:2px}
+
+/* start: modes and chips */
+.pq-modes{display:grid;gap:8px}
+.pq-mode{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);cursor:pointer;font-size:1rem}
+.pq-mode input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pq-mode b{font-size:1.05rem} .pq-mode span{color:var(--muted);font-size:.88rem;grid-column:1}
+.pq-mode .pq-readout{grid-column:2;grid-row:1 / span 2;font-size:1.7rem}
+.pq-mode:has(input:checked){border-color:var(--amber-fill);background:var(--amber-wash)} .pq-mode:has(input:checked) .pq-readout{color:var(--ink)}
+.pq-mode:has(input:focus-visible){outline:3px solid var(--amber-fill);outline-offset:2px}
+.pq-mode.off{opacity:.55;cursor:not-allowed} .pq-mode.off input{cursor:not-allowed}
+.pq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pq-chip{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);font:600 .95rem var(--font);cursor:pointer}
+.pq-chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,var(--surface))}
+.pq-chip[aria-pressed=true]::before{content:"\2713\00a0"}
+.pq-n{font-weight:400;color:var(--muted);font-size:.85rem}
+
+/* question */
+.pq-qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;color:var(--muted);font-size:.9rem}
+.pq-qhead .pq-readout{font-size:1.4rem;color:var(--ink)}
+.pq-timer{font:600 1.4rem var(--font-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pq-bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pq-bar>i{display:block;height:100%;background:var(--rdy-ttp);background-size:var(--full,100%) 100%;transition:width .25s}
+.pq-qmod{margin:18px 0 6px;color:var(--muted);font-size:.9rem}
+.pq-stem{font:500 clamp(1.4rem,4.6vw,1.75rem)/1.3 var(--font-d);letter-spacing:0;margin:0 0 20px;max-width:none;outline:none}
+.pq-opts{display:grid;gap:10px;margin:0 0 20px}
+.pq-opt{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;text-align:left;width:100%;min-height:56px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer}
+.pq-l{display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--muted);border-radius:4px;font:600 1.2rem var(--font-d);color:var(--muted)}
+.pq-ot{padding-top:5px;min-width:0;overflow-wrap:anywhere}
+.pq-opt:hover:not(:disabled){border-color:var(--ink)}
+.pq-opt[aria-checked=true]{border-color:var(--amber-fill);background:var(--amber-wash)}
+.pq-opt[aria-checked=true] .pq-l{background:var(--amber-fill);border-color:var(--amber-fill);color:var(--rdy-on-beam)}
+.pq-opt:disabled{cursor:default;color:var(--ink)}
+.pq-opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
+.pq-opt.right .pq-l{background:var(--good);border-color:var(--good);color:var(--rdy-plate)}
+.pq-opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.pq-opt.wrong .pq-l{background:var(--bad);border-color:var(--bad);color:var(--rdy-plate)}
+.pq-tag{display:block;font-size:.85rem;font-weight:600;margin-top:2px}
+.pq-opt.right .pq-tag{color:var(--good)} .pq-opt.wrong .pq-tag{color:var(--bad)}
+.pq-hint{margin:12px 0 0}
+.pq-fb:empty{display:none}
+.pq-fb{margin-top:20px}
+.pq-box{border-left:4px solid var(--line);padding:4px 0 4px 16px}
+.pq-box.ok{border-color:var(--good)} .pq-box.no{border-color:var(--bad)}
+.pq-box h3{margin:0 0 6px;font-size:1.5rem} .pq-box.ok h3{color:var(--good)} .pq-box.no h3{color:var(--bad)}
+.pq-box p{max-width:68ch}
+
+/* debrief */
+.pq-score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 6px}
+.pq-pct{color:var(--muted)}
+.pq-bars{list-style:none;padding:0;margin:8px 0 22px;display:grid;gap:14px}
+.pq-bars li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.pq-bars .pq-bar{grid-column:1 / -1;height:8px;border-radius:4px}
+.pq-bars .pq-bar>i{background:var(--ink);transition:none}
+.pq-bars .pq-readout{font-size:1.2rem}
+.pq-sugg{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 22px;background:var(--field)}
+.pq-sugg p{margin:0 0 10px}
+.pq-review{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.pq-ri{border-top:1px solid var(--line);padding-top:12px} .pq-ri p{margin:4px 0;max-width:68ch}
+
+/* flashcards */
+.pq-due{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.pq-due>span:last-child{font-size:1.1rem}
+.pq-card{display:block;min-height:240px;padding:24px;margin:16px 0;border:1.5px solid var(--ink);border-radius:10px;background:var(--rdy-screen);outline:none}
+.pq-side{display:block;color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.pq-txt{display:block;font:500 clamp(1.4rem,5vw,1.9rem)/1.25 var(--font-d)}
+.pq-ans{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)} .pq-ans:empty{display:none}
+.pq-txt.pq-bk{font:400 1.15rem/1.5 var(--font)}
+.pq-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pq-grade{display:grid;gap:2px;place-items:center;min-height:64px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface);color:var(--ink);font:600 1rem var(--font);cursor:pointer}
+.pq-grade span{font:500 1.05rem var(--font-d);color:var(--muted)}
+.pq-grade:hover{background:color-mix(in srgb,var(--ink) 7%,var(--surface))}
+
+/* numbers to know */
+.pq-tools{margin:14px 0 6px}
+.pq-find{flex:1;max-width:420px;min-width:200px}
+.pq-find input{width:100%;min-height:44px;font-size:1rem;padding:8px 12px}
+.pq .pq-tools .btn{min-height:44px}
+.pq-nt{margin:0;font-size:.95rem} .pq-nt td{padding:10px 12px 10px 0}
+.pq-nq{width:42%} .pq-na b{font-weight:600}
+.numbers .pq-panel h2{margin:0 0 6px;font-size:1.7rem}
+.numbers .pq-panel{padding:18px 22px}
+
+.miniq.pq{max-width:none} .miniq .pq-panel{margin:0;padding:18px}
+.miniq .pq-stem{font-size:1.35rem}
+
+@media (max-width:620px){
+  .pq h1{font-size:2.2rem}
+  .pq-panel{border-radius:10px;padding:18px 14px}
+  .pq-opt{min-height:64px;padding:14px}
+  .pq-actions .btn,.pq-startrow .btn{flex:1 1 100%}
+  .pq-grades{gap:6px} .pq-grade{font-size:.9rem}
+  .pq-big{font-size:3.4rem}
+  .pq-card{min-height:200px;padding:18px}
+  .pq-nt{display:block} .pq-nt tbody,.pq-nt tr,.pq-nt td{display:block;width:auto}
+  .pq-nt tr{border-bottom:1px solid var(--line);padding:10px 0} .pq-nt td{border:0;padding:2px 0}
+}
+@media (prefers-reduced-motion:reduce){ .pq-bar>i{transition:none} .pq *{scroll-behavior:auto!important} }
+@media print{ .pq-panel{border:0;padding:0;margin:0 0 8pt} .pq-find,.pq-tools,[data-count]{display:none!important} .pq-nt{font-size:10pt} .pq-nt td{padding:3pt 8pt 3pt 0} }

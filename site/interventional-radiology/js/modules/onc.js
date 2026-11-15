@@ -61,6 +61,37 @@ IRModule({
   <tr><td>Key point</td><td>cT1a: partial nephrectomy has priority; <b>thermal ablation</b> is an option with good efficacy for tumours <b>≤3 cm</b>, and for patients unfit for surgery</td><td>Benign; not reliably told from RCC on cross-section; biopsy may help</td><td>Macroscopic fat on CT/MR; bleeding risk if <b>&gt;4 cm</b>; particle embolization. Angiographic patterns are historical: diagnosis today rests on cross-sectional imaging (fat) and, if needed, biopsy.</td></tr></table>
   <ul><li>Active surveillance is an accepted option for small enhancing masses (&lt;2 cm) and predominantly cystic Bosniak 3–4 lesions after shared decision-making.</li></ul>`}
  ],
+ oncall:{
+  title:"A solitary HCC at the tumour board: choosing ablation or TACE",
+  patient:`<p>A 64-year-old with Child-Pugh A cirrhosis has a solitary 2.5 cm hepatocellular carcinoma lying next to a hepatic vein. He is well and has no vascular invasion. The board asks you for a locoregional plan.</p>`,
+  vitals:[["Liver function","Child-Pugh A"],["Tumour","Solitary, 2.5 cm"],["Position","Beside a hepatic vein"]],
+  steps:[
+   {q:"What is the best first-line locoregional option for this tumour?",
+    options:[
+     {t:"Thermal ablation, as the tumour is small and solitary",ok:true,fb:"Results are best for tumours of about 3 cm or less; a solitary HCC of this size is the standard ablation target in BCLC 2022."},
+     {t:"TACE as the first choice",ok:false,fb:"TACE is aimed at BCLC-B disease with well-defined tumour burden, not a small solitary tumour that ablation can treat."},
+     {t:"Systemic therapy",ok:false,fb:"Systemic therapy is for BCLC-C disease with vascular invasion or extrahepatic spread, which he does not have."}],
+    read:["ablation"],refs:["reig-2022-bclc","ahmed-2014-ablation"]},
+   {q:"The tumour sits beside a hepatic vein. Which problem should you plan for?",
+    options:[
+     {t:"Heat sink: blood flow carries heat away, shrinks the zone and can leave tumour behind",ok:true,fb:"Heat sink affects all thermal methods, radiofrequency most. Microwave suffers less."},
+     {t:"Cryoshock",ok:false,fb:"Cryoshock follows large liver cryoablations; it is not the problem raised by a perivascular tumour."},
+     {t:"Nothing: vessels do not alter the ablation zone",ok:false,fb:"Nearby vessels cool the zone, which is why the margin matters."}],
+    read:["ablation","abcompare"],refs:["ahmed-2014-ablation"]},
+   {q:"Which technique suits a tumour near a vessel, and what margin do you aim for?",
+    options:[
+     {t:"Microwave, aiming for a rim of ablated tissue of at least 5 mm and ideally 10 mm",ok:true,fb:"Microwave has less heat sink and works through char. Post-procedure imaging should show the zone covering the tumour with at least 5 mm."},
+     {t:"Radiofrequency alone, with no stated margin",ok:false,fb:"Radiofrequency has the most heat sink, and the plan should state the intended margin."},
+     {t:"Cryoablation, because it cauterizes the tract",ok:false,fb:"Cryoablation does not cauterize; it brings more bleeding. Its strength is the iceball, which is visible on imaging."}],
+    read:["abcompare","ablation"],refs:["ahmed-2014-ablation","reig-2022-bclc"]},
+   {q:"A different patient has a multifocal tumour, preserved portal flow and a bilirubin of 2.4 mg/dL. What does that bilirubin change about TACE?",
+    options:[
+     {t:"Bilirubin above about 2 mg/dL predicts more adverse events and worse survival, so liver function needs a careful look first",ok:true,fb:"Some units use 3 mg/dL as a hard stop. Preserved liver function is a core condition for TACE."},
+     {t:"Nothing, since TACE ignores liver function",ok:false,fb:"Bilirubin above about 2 mg/dL, or ascites needing diuretics, predicts more adverse events."},
+     {t:"It proves portal vein invasion is present",ok:false,fb:"Bilirubin does not show vascular invasion; that needs imaging."}],
+    read:["tace"],refs:["lucatelli-2021-tace","reig-2022-bclc"]}],
+  debrief:["A solitary HCC of about 3 cm or less is an ablation target; plan for heat sink next to vessels.","State the margin: at least 5 mm, ideally 10 mm.","TACE needs well-defined tumour burden, preserved portal flow and good liver function; bilirubin above about 2 mg/dL raises risk.","Portal vein invasion or extrahepatic spread means BCLC-C and systemic therapy."]
+ },
  mcq:[
   {"id":"mcq-176","stem":"A 58-year-old with a solitary 2.5 cm HCC and Child-Pugh A cirrhosis is offered percutaneous ablation. Up to roughly what diameter is ablation considered competitive with resection for a solitary HCC?","options":["1 cm","3 cm","6 cm","8 cm"],"answer":1,"explain":"BCLC 2022 states that for solitary HCC up to 3 cm ablation survival is competitive with resection (equal up to 2 cm); microwave may extend usefulness to about 4 cm. The AUA guideline likewise cites good ablation efficacy for renal tumours up to 3 cm. Efficacy falls and local progression rises with larger size, so 6 or 8 cm is not suited to ablation alone.","refs":["reig-2022-bclc","campbell-2021-aua-renal"]},
   {"id":"mcq-177","stem":"After RFA of a liver tumor abutting a large hepatic vein, follow-up shows residual tumor along the vessel. What phenomenon explains this?","options":["Cryoshock","Tumor seeding","Grounding pad burn","Heat sink"],"answer":3,"explain":"Heat sink (perfusion-mediated cooling): flowing blood in adjacent vessels carries heat away, shrinking and reshaping the ablation zone and leaving tumour behind. It is a major cause of incomplete ablation, and RFA is the most susceptible method. Cryoshock is a systemic response, not a local residual-tumour mechanism.","refs":["ahmed-2014-ablation","core-radiology-2e"]},
