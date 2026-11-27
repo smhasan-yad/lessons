@@ -8,6 +8,7 @@ project:
     - interventional-radiology/**
     - dsa-simulator/**
     - 3d-vascular-anatomy/**
+    - mri-physics/**
     - logo.svg
     - logo-dark.svg
     - fonts/**

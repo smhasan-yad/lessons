@@ -59,6 +59,10 @@ html-math-method: plain
     <div class="rows">
       <a class="row" href="graf-hip-ultrasound/"><img src="graf-hip-ultrasound/card.png" alt="" loading="lazy"><div><b>Graf hip ultrasound</b><span>Draw the three lines on one real image, measure α and β, and type the hip.</span></div><span class="kind">Lesson</span></a>
     </div>
+    <h3>MRI<span>Scanner hardware and physics</span></h3>
+    <div class="rows">
+      <a class="row" href="mri-physics/"><img src="mri-physics/card.png" alt="" loading="lazy"><div><b>Inside the magnet</b><span>Cut open a 3D scanner, then run the physics yourself: spins, echoes, contrast, k-space, sequences and diffusion. 36 questions.</span></div><span class="kind">3D and labs</span></a>
+    </div>
     <h3>Next up<span>Being written</span></h3>
     <div class="rows">
       <div class="row soon"><span class="thumb" aria-hidden="true"></span><div><b>TI-RADS on real nodules</b><span>Score the five features, then compare with the reference.</span></div><span class="kind">Lesson</span></div>

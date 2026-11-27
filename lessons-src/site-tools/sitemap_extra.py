@@ -10,7 +10,7 @@ smap = os.path.join(out, "sitemap.xml")
 if not os.path.isfile(smap):
     print("sitemap_extra: no sitemap.xml at", smap, "(skipped)"); sys.exit(0)
 
-paths = ["interventional-radiology/", "graf-hip-ultrasound/"]
+paths = ["interventional-radiology/", "graf-hip-ultrasound/", "mri-physics/"]
 for root in ("dsa-simulator", "3d-vascular-anatomy"):
     top = os.path.join(out, root)
     for d, _, files in os.walk(top):
