@@ -21,7 +21,7 @@ const T0 = 0.7;      // s of mask frames before the injection starts
 const CATH = [
  {k:"arch", n:"Aortic arch (pigtail)", v:"aorta_th", at:0.06, rate:25, vol:50, qb:80, flush:1, fov:[28,64,-13,13], carm:[30,0], sten:["lsubcl",0.3]},
  {k:"abd", n:"Abdominal aorta at L1 (pigtail)", v:"aorta_ab", at:0.25, rate:15, vol:30, qb:50, flush:1, fov:[1,27], sten:["rrenal",0.25]},
- {k:"celiac", n:"Celiac trunk", v:"celiac", at:0.2, rate:5, vol:25, qb:12, sten:["cha",0.4]},
+ {k:"celiac", n:"Coeliac trunk", v:"celiac", at:0.2, rate:5, vol:25, qb:12, sten:["cha",0.4]},
  {k:"sma", n:"Superior mesenteric artery", v:"sma", at:0.12, rate:5, vol:25, qb:8, sten:["sma",0.35]},
  {k:"ima", n:"Inferior mesenteric artery", v:"ima", at:0.2, rate:3, vol:15, qb:2.5, est:1, sten:["ima",0.4]},
  {k:"splenic", n:"Splenic artery", v:"splenic", at:0.12, rate:5, vol:25, qb:5, est:1, sten:["splenic",0.45]},
@@ -34,7 +34,7 @@ const CATH = [
  {k:"rcfa", n:"Right CFA, leg runoff", v:"rcfa", at:0.2, rate:5, vol:40, qb:5, est:1, sten:["rsfa",0.7]},
  {k:"lsubcl", n:"Left subclavian artery", v:"lsubcl", at:0.3, rate:5, vol:20, qb:6, est:1, sten:["laxill",0.5]}
 ];
-/* resting flows (cc/s) used to split flow where known; elsewhere Murray's law */
+/* resting flows (mL/s) used to split flow where known; elsewhere Murray's law */
 const QREF = {aorta_th:80, aorta_ab:50, bca:12, lcca:6, lsubcl:6, rsubcl:6, rcca:6, rvert:1.8, lvert:1.8, celiac:12, sma:8, rrenal:9, lrenal:9, ima:2.5,
   splenic:5, cha:5, lga:1.5, rbronch:1.2, lbronch:1.2, rcia:7, lcia:7, reia:5, leia:5, riia:4, liia:4, rcfa:5, lcfa:5, rsfa:3, lsfa:3, rpfa:2, lpfa:2,
   rlumb0:0.3, llumb0:0.3, rlumb1:0.3, llumb1:0.3};
@@ -45,16 +45,16 @@ const ORG = {"right kidney":{bv:0.12, mtt:3.0}, "left kidney":{bv:0.12, mtt:3.0}
 const VEINS_OF = {rrenal:["rrv"], lrenal:["lrv"], splenic:["splv"], sma:["smv"], ima:["imv"], lga:["coronary"], ileocolic:["smv"], midcolic:["smv"], rcolic:["smv"], jej1:["smv"], jej2:["smv"], lcolic:["imv"], sigmoid:["imv"], suprectal:["imv"], pha:["rhv","mhv","lhv"], rha:["rhv"], lha:["lhv"], lradial:["lbasilic","lceph"], lulnar:["lbasilic"], lbrach:["lbasilic"]};
 /* guided cases: each sets up a run and checks what the learner does */
 const CASES = [
- {k:"rate", par:{runs:2, cc:30}, n:"Get a diagnostic celiac run", cath:"celiac", set:{rate:2, vol:8},
-  brief:"The first celiac run was faint. Choose a rate and volume that fill the celiac branches well (at least 80 mgI/ml in the vessel), with no reflux into the aorta and an injection lasting at least 3 s. Then press Acquire.",
-  learn:"The injected contrast mixes with the vessel's own flow, so strength ≈ rate ÷ (rate + flow). Too slow and the run is faint; faster than the vessel can carry and it refluxes. Volume = rate × how long you want the branches filled. Typical mesenteric injections are of the order of 5 cc/s for 25 cc; local protocols vary."},
+ {k:"rate", par:{runs:2, cc:30}, n:"Get a diagnostic coeliac run", cath:"celiac", set:{rate:2, vol:8},
+  brief:"The first coeliac run was faint. Choose a rate and volume that fill the coeliac branches well (at least 80 mg I/mL in the vessel), with no reflux into the aorta and an injection lasting at least 3 s. Then press Acquire.",
+  learn:"The injected contrast mixes with the vessel's own flow, so strength ≈ rate ÷ (rate + flow). Too slow and the run is faint; faster than the vessel can carry and it refluxes. Volume = rate × how long you want the branches filled. Typical mesenteric injections are of the order of 5 mL/s for 25 mL; local protocols vary."},
  {k:"arch", par:{runs:1, cc:50}, n:"Open the aortic arch", cath:"arch", carm:[0,0],
   brief:"In AP the ascending aorta, arch and descending aorta overlap, hiding the branch origins. Rotate the C-arm until the arch opens out and the three great-vessel origins separate, then Acquire.",
   learn:"The arch runs from right-anterior to left-posterior, so a left anterior oblique (LAO) view of about 30–45° lays it out flat. The origins of the brachiocephalic, left common carotid and left subclavian arteries then separate."},
  {k:"portal", par:{runs:2, cc:50}, n:"Indirect portography", cath:"abd",
   brief:"Show the portal vein without puncturing it. Choose a catheter position, acquire a run and play or scrub it until the portal vein fills.",
   learn:"Contrast injected into the splenic artery or the SMA returns through the splenic vein or SMV into the portal vein in the venous phase (arterial or indirect portography). The run must be long enough: venous return takes several seconds."},
- {k:"bleed", par:{runs:3, cc:60}, n:"Find the lower GI bleed", cath:"abd", hidden:true, answers:[["celiac","Celiac axis"],["sma","Superior mesenteric artery"],["ima","Inferior mesenteric artery"]],
+ {k:"bleed", par:{runs:3, cc:60}, n:"Find the lower GI bleed", cath:"abd", hidden:true, answers:[["celiac","Coeliac axis"],["sma","Superior mesenteric artery"],["ima","Inferior mesenteric artery"]],
   brief:"A haemodynamically unstable patient with active lower GI bleeding is sent for angiography. The bleeding branch is hidden. Find the extravasation using as little contrast as you can, then name the territory.",
   learn:"Angiography needs a bleeding rate of about 0.5–1.0 mL/min to show extravasation (traditional figure; DSA may do slightly better; Walker 2012). Extravasation is a blush that grows and persists into the venous phase, unlike a vessel, which washes out. Selective SMA and IMA runs show it better, and with less contrast, than repeated flush aortograms."},
  {k:"ras", par:{runs:1, cc:30}, n:"Which renal artery is narrowed?", cath:"abd", hidden:true, answers:[["rrenal","Right renal artery"],["lrenal","Left renal artery"]],
@@ -86,7 +86,7 @@ const NM = (1<<20)-1, NOISE = new Float32Array(NM+1);
 for (let i=0;i<=NM;i+=2){ const u = Math.max(1e-9, rndN()), v = rndN(), r = Math.sqrt(-2*Math.log(u)); NOISE[i] = r*Math.cos(2*Math.PI*v); NOISE[i+1] = r*Math.sin(2*Math.PI*v); }
 
 let SIM = null;
-function destroy(){ mountTok++; if (SIM) { SIM.alive = false; cancelAnimationFrame(SIM.raf); if (SIM.ro) SIM.ro.disconnect(); if (SIM.mq && SIM.mqf) SIM.mq.removeEventListener("change", SIM.mqf); SIM = null; } }
+function destroy(){ mountTok++; if (SIM) { SIM.alive = false; if (SIM.room) SIM.room.close(); cancelAnimationFrame(SIM.raf); if (SIM.ro) SIM.ro.disconnect(); if (SIM.mq && SIM.mqf) SIM.mq.removeEventListener("change", SIM.mqf); SIM = null; } }
 
 let mountTok = 0;
 /* the 3D mesh data loads lazily (IRAnat.ready); never assume window.IR_ANAT exists at script load, read it when mounting */
@@ -102,8 +102,9 @@ function mount2(body, opts){
   opts = opts || {};
   if (!window.THREE || !window.IR3D) { body.innerHTML = '<p class="warn">3D library not loaded.</p>'; return; }
   destroy();
-  const viewBtns = `<button data-v="dsa" class="on">DSA</button><button data-v="native">Native</button><button data-v="mip">Peak opacification</button><button data-v="road">Roadmap</button><button data-v="ttp">Colour TTP</button>`;
+  const viewBtns = `<button data-v="dsa" class="on">DSA</button><button data-v="native">Native</button><button data-v="mip" title="The darkest value each pixel reached during the run">Peak</button><button data-v="road">Roadmap</button><button data-v="ttp" title="Colour by the time each pixel took to peak">Colour TTP</button>`;
   body.innerHTML = `<div class="dsa-sim sx">
+   <section class="sx-room" data-room aria-label="The angiography room"></section>
    <div class="sx-stagewrap" data-stagewrap>
     <div class="sim-stage"><canvas class="sim-img" role="img" aria-label="Simulated DSA run"></canvas><svg class="sim-labels" viewBox="0 0 448 448" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="sim-hud" data-hud><div class="l"><b data-hcath></b><span data-hinj></span></div><div class="r"><b data-fr></b><span data-ph></span></div></div><div class="sim-busy" data-busy hidden></div><div class="sim-tip"></div></div>
@@ -121,8 +122,8 @@ function mount2(body, opts){
 
     <div class="sx-panel" id="sxp-inj" data-panel="inj" role="tabpanel" aria-labelledby="sxt-inj" tabindex="0" hidden>
       <label class="sx-field">Catheter position <select data-cath>${CATH.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select></label>
-      <div class="grid2"><label class="sx-field">Rate (cc/s)<input type="number" inputmode="decimal" min="1" max="40" value="5" data-rate></label><label class="sx-field">Volume (cc)<input type="number" inputmode="decimal" min="4" max="80" value="25" data-vol></label></div>
-      <label class="sx-field">Contrast <select data-mgi><option value="350">350 mgI/ml</option><option value="300" selected>300 mgI/ml</option><option value="240">240 mgI/ml</option><option value="150">150 (half strength)</option></select></label>
+      <div class="grid2"><label class="sx-field">Rate (mL/s)<input type="number" inputmode="decimal" min="1" max="40" value="5" data-rate></label><label class="sx-field">Volume (mL)<input type="number" inputmode="decimal" min="4" max="80" value="25" data-vol></label></div>
+      <label class="sx-field">Contrast <select data-mgi><option value="350">350 mg I/mL</option><option value="300" selected>300 mg I/mL</option><option value="240">240 mg I/mL</option><option value="150">150 (half strength)</option></select></label>
       <p class="muted small" data-rec></p>
       <h4>Patient</h4>
       <div class="grid2"><label class="sx-field">Heart rate<input type="number" inputmode="numeric" min="40" max="150" value="70" data-hr></label>
@@ -135,6 +136,7 @@ function mount2(body, opts){
     </div>
 
     <div class="sx-panel" id="sxp-carm" data-panel="carm" role="tabpanel" aria-labelledby="sxt-carm" tabindex="0" hidden>
+      <div data-roomslot></div>
       <label class="wl">LAO / RAO <output data-laoo>AP</output><input type="range" min="-45" max="45" value="0" data-lao></label>
       <div class="sx-presets"><button class="btn ghost" data-lao-set="-30">RAO 30</button><button class="btn ghost" data-lao-set="0">AP</button><button class="btn ghost" data-lao-set="30">LAO 30</button></div>
       <label class="wl">Cranial / caudal <output data-crao>0°</output><input type="range" min="-35" max="35" value="0" data-cra></label>
@@ -225,7 +227,7 @@ function mount2(body, opts){
 
   const cathCfg = ()=>CATH.find(c=>c.k===$("[data-cath]").value);
   function setDefaults(){ const c = cathCfg(); $("[data-rate]").value = c.rate; $("[data-vol]").value = c.vol; $("[data-lao]").value = (c.carm||[0,0])[0]; $("[data-cra]").value = (c.carm||[0,0])[1];
-    $("[data-rec]").innerHTML = `Typical injection (approximate; protocols vary): ${c.rate} cc/s for ${c.vol} cc. Resting flow at the tip ≈ ${c.qb} cc/s.${c.carm ? ` The C-arm starts at LAO ${c.carm[0]}° to open the arch.` : ""}`;
+    $("[data-rec]").innerHTML = `Typical injection (approximate; protocols vary): ${c.rate} mL/s for ${c.vol} mL. Resting flow at the tip ≈ ${c.qb} mL/s.${c.carm ? ` The C-arm starts at LAO ${c.carm[0]}° to open the arch.` : ""}`;
     const sv = byId[c.sten[0]]; $("[data-stenwhere]").textContent = sv ? `Stenosis is placed in the ${sv.name.replace(/ \(.*\)/,"").replace(/^(Left|Right) /, m=>m.toLowerCase())}.` : ""; }
 
   /* ---------- physics: transport of contrast over the tree ---------- */
@@ -298,13 +300,15 @@ function mount2(body, opts){
     veinStarts.forEach(({x, v})=>{ const k = v.id; if (curveFor[k] === undefined) { const m = avf ? 0.5 : (ORG[ORGAN_OF[k]] || {mtt:5}).mtt;
         const h = new Float32Array(nG); for (let n=0;n<nG;n++) h[n] = gammaPdf(n*DT, m, 3); venCurves.push(conv(inputCurve(endT[k] + 0.3), h)); curveFor[k] = venCurves.length-1; }
       vq.push([x, curveFor[k], 0, SEG, endG[k]*(avf ? 0.95 : 0.8), QREF[k] || 3]); });
-    const seen = new Set();
-    while (vq.length){ const [vid, ci, d0, from, g, Qv] = vq.shift(); const v = byId[vid]; if (!v || !v._sim || seen.has(vid)) continue; seen.add(vid);
+    /* veins are drawn from their central end outwards, so blood runs down the index; the vena cava and the portal vein are drawn with the flow.
+       A second inflow into those two fills the part that is still empty (renal veins below the hepatic veins) */
+    const seen = new Set(), WITH = new Set(["ivc","pv"]);
+    while (vq.length){ const [vid, ci, d0, from, g, Qv] = vq.shift(); const v = byId[vid], up = WITH.has(vid); if (!v || !v._sim || seen.has(vid) && !up) continue; seen.add(vid);
       const Pp = v._sim.P; let d = d0; const u = Math.min(40, Math.max(5, Qv/(Math.PI*v.r*v.r)));
-      for (let i=Math.min(from, SEG)-1;i>=0;i--){ const s = v._sim.s0+i; KIND[s] = 2; VC[s] = ci; VDEL[s] = d; GAIN[s] = g; d += Pp[i].distanceTo(Pp[i+1])/u; }
+      for (let i = up ? Math.min(from, SEG-1) : Math.min(from, SEG)-1; up ? i<SEG : i>=0; i += up ? 1 : -1){ const s = v._sim.s0+i; if (up && KIND[s] === 2) break; KIND[s] = 2; VC[s] = ci; VDEL[s] = d; GAIN[s] = g; d += Pp[i].distanceTo(Pp[i+1])/u; }
       const par = byId[v.parent];
       if (par && par._sim && !art(par)) { const dil = Math.min(1, Math.max(0.12, 1.2*Math.pow(v.r/par.r, 2)));
-        vq.push([par.id, ci, d, v.sys==="portal" && par.id==="pv" ? SEG : v._sim.ai, g*dil, Qv]); }
+        vq.push([par.id, ci, d, v._sim.ai, g*dil, Qv]); }
       if (vid==="pv") ["rpv","lpv"].forEach(x=>{ const z = byId[x]; if (!z || !z._sim) return; const PP = z._sim.P; let dd = d; for (let i=0;i<SEG;i++){ const s = z._sim.s0+i; KIND[s] = 2; VC[s] = ci; VDEL[s] = dd; GAIN[s] = g*0.8; dd += PP[i].distanceTo(PP[i+1])/12; } });
     }
     // extravasation from a distal reached branch: contrast pools and stays
@@ -334,10 +338,10 @@ function mount2(body, opts){
     st.fovPts = fp2.length ? fp2 : pts.length ? pts : [new THREE.Vector3(), new THREE.Vector3(1,1,1)];
     // feedback
     const strength = Math.round(cmix*mgi);
-    let f = `<b>${c.n}</b>, ${rate} cc/s for ${vol} cc (${st.Ti.toFixed(1)} s injection). Contrast mixes with about ${c.qb} cc/s of blood, so the vessel holds about <b>${strength} mgI/ml</b>. `;
+    let f = `<b>${c.n}</b>, ${rate} mL/s for ${vol} mL (${st.Ti.toFixed(1)} s injection). Contrast mixes with about ${c.qb} mL/s of blood, so the vessel holds about <b>${strength} mg I/mL</b>. `;
     if (reflux) f += `<span class="badtxt">Reflux:</span> the rate exceeds what this vessel carries (typical: ${c.rate} for ${c.vol}), so contrast spills back into the ${byId[start.parent].name.replace(/ \(.*\)/,"")}. `;
     else if (!c.flush && cmix < 0.22 || c.flush && cmix < 0.14) f += `<span class="badtxt">Under-filled:</span> too little contrast for this flow; small branches fade into the noise. `;
-    else if (rate > 1.5*c.rate) f += `The rate is well above the usual ${c.rate} cc/s: denser vessels, but closer to reflux and a higher risk of dissection. `;
+    else if (rate > 1.5*c.rate) f += `The rate is well above the usual ${c.rate} mL/s: denser vessels, but closer to reflux and a higher risk of dissection. `;
     else f += `Injection is in the usual range for this site. `;
     if (sten > 0 && !(st.cs && st.cs.def.hidden)) f += `A ${Math.round(sten*100)}% stenosis cuts flow beyond it to about ${Math.round(fS*100)}%, so distal filling is late. `;
     if (avf) f += "With an AV shunt, a vein fills during the arterial phase. ";
@@ -363,7 +367,7 @@ function mount2(body, opts){
     $("[data-laoo]").textContent = Math.abs(lao)<0.01 ? "AP" : (lao>0?"LAO ":"RAO ")+Math.round(Math.abs(lao*180/Math.PI))+"°";
     $("[data-crao]").textContent = Math.abs(cra)<0.01 ? "0°" : (cra>0?"Cranial ":"Caudal ")+Math.round(Math.abs(cra*180/Math.PI))+"°";
     projGen++; buildFootprints(); buildAnatomy(); buildOrgans();
-    st.an = null; st.maskKey = "";
+    st.an = null; st.maskKey = ""; if (me.room) me.room.field();
   }
   const px = p=>[(p.dot(P.X) - P.cx)*P.k + N/2, N/2 - (p.dot(P.Y) - P.cy)*P.k, p.dot(P.Z)];
   /* vessel footprints: per vessel, the union of round-capped segments (max chord, so no gaps at bends and no double
@@ -491,10 +495,10 @@ function mount2(body, opts){
           d[4*i] = r; d[4*i+1] = g; d[4*i+2] = b; d[4*i+3] = 255; }
         ctx.putImageData(img, 0, 0); $("[data-ttprange]").textContent = `time to peak ${t0.toFixed(1)}–${t1.toFixed(1)} s after injection`; } }
     $("[data-fr]").textContent = t.toFixed(1)+" s"; $("[data-scrub]").setAttribute("aria-valuetext", `Frame ${f+1} of ${st.F}, ${t.toFixed(2)} s`);
-    const Lh = st.last; $("[data-hcath]").textContent = CATH.find(c=>c.k===Lh.cath).n.replace(/ \(.*\)/,""); $("[data-hinj]").textContent = `${Lh.rate} cc/s for ${Lh.vol} cc`;
+    const Lh = st.last; $("[data-hcath]").textContent = CATH.find(c=>c.k===Lh.cath).n.replace(/ \(.*\)/,""); $("[data-hinj]").textContent = `${Lh.rate} mL/s for ${Lh.vol} mL`;
     const tr = t - T0, ph = view === "mip" || view === "ttp" ? "Whole run" : tr < 0.05 ? "Mask (pre-contrast)" : tr < st.phase.organ ? "Arterial phase" : tr < st.phase.vein ? "Parenchymal phase" : "Venous phase";
     $("[data-ph]").textContent = ph; $("[data-scrub]").value = f;
-    overlay(); tdc(); caseTick();
+    overlay(); tdc(); caseTick(); if (me.room) me.room.frame();
   }
   function segPath(v){ let d = ""; for (let i=0;i<SEG;i++){ const s = v._sim.s0+i; if (segs[s].skip) continue; d += (d ? "L" : "M") + seg2d[s*5].toFixed(1)+","+seg2d[s*5+1].toFixed(1) + "L" + seg2d[s*5+2].toFixed(1)+","+seg2d[s*5+3].toFixed(1); } return d; }
   /* ---------- vessel labels: measured text, collision-free placement, cached while the set of visible vessels is unchanged ---------- */
@@ -579,19 +583,19 @@ function mount2(body, opts){
   }
 
   /* ---------- playback and controls ---------- */
-  function play(){ st.playing = true; st.f = 0; let last = performance.now(), acc = 0; draw();
+  function play(){ st.playing = true; st.f = 0; st.start = performance.now(); let last = performance.now(), acc = 0; draw();
     (function loop(now){ if (!me.alive || !st.playing || !document.body.contains(stage)) return; acc += (now-last)/1000; last = now;
       if (acc >= 1/st.fps) { acc = acc % (1/st.fps); if (st.f >= st.F-1) { st.playing = false; return; } st.f++; draw(); }
       me.raf = requestAnimationFrame(loop); })(last); }
   const setView = v=>{ st.view = v; body.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on", b.dataset.v===v)); draw(); };
   body.querySelectorAll("[data-v]").forEach(b=>b.onclick = ()=>setView(b.dataset.v));
   $("[data-cath]").onchange = ()=>{ setDefaults(); compute(); st.f = 0; draw(); };
-  $("[data-go]").onclick = ()=>{ if (Q.on) stopQuiz("Quiz stopped: a new run was acquired."); compute(); if (st.view === "mip" || st.view === "ttp") setView("dsa"); setStatus(st.warnShort || `Run acquired: ${st.last.rate} cc/s for ${st.last.vol} cc.`);
+  $("[data-go]").onclick = ()=>{ if (Q.on) stopQuiz("Quiz stopped: a new run was acquired."); compute(); if (st.view === "mip" || st.view === "ttp") setView("dsa"); setStatus(st.warnShort || `Run acquired: ${st.last.rate} mL/s for ${st.last.vol} mL.`);
     if (st.cs && !st.cs.done) { st.cs.runs++; st.cs.cc += val("[data-vol]"); caseAcquired(); } else { if (!st.cs) { st.free.runs++; st.free.cc += val("[data-vol]"); } renderCase(); }
     play(); };
   $("[data-stop]").onclick = ()=>{ st.playing = false; };
   $("[data-scrub]").oninput = e=>{ st.playing = false; st.f = +e.target.value; draw(); };
-  let rt = 0; const reproj = ()=>{ clearTimeout(rt); const lao = val("[data-lao]"), cra = val("[data-cra]");
+  let rt = 0; const reproj = ()=>{ clearTimeout(rt); if (me.room) me.room.angle(); const lao = val("[data-lao]"), cra = val("[data-cra]");
     $("[data-laoo]").textContent = lao === 0 ? "AP" : (lao>0?"LAO ":"RAO ")+Math.abs(lao)+"°"; $("[data-crao]").textContent = cra === 0 ? "0°" : (cra>0?"Cranial ":"Caudal ")+Math.abs(cra)+"°";
     rt = setTimeout(()=>{ project(); draw(); }, 120); };
   ["[data-lao]","[data-cra]"].forEach(s=>$(s).oninput = reproj);
@@ -640,7 +644,7 @@ function mount2(body, opts){
   const plain = h=>{ const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
   const setStatus = t=>{ statusEl.textContent = t || ""; };
   const nRuns = n=>`${n} run${n === 1 ? "" : "s"}`;
-  const setHash = k=>{ try { if (/^#\/dsa/.test(location.hash)) history.replaceState(null, "", "#/dsa?m=sim" + (k ? "&case=" + encodeURIComponent(k) : "")); } catch(e){} };
+  const setHash = k=>{ try { if (!location.hash && window.IR_START) history.replaceState(null, "", "../dsa-simulator/" + (k ? encodeURIComponent(k) + "/" : "")); else if (/^#\/dsa/.test(location.hash)) history.replaceState(null, "", "#/dsa?m=sim" + (k ? "&case=" + encodeURIComponent(k) : "")); } catch(e){} };
   const sheet = $(".sx-sheet"), wrap = $("[data-stagewrap]"), tabs = Array.from(body.querySelectorAll("[role=tab]")), panels = Array.from(body.querySelectorAll("[role=tabpanel]"));
   const mq = window.matchMedia ? window.matchMedia("(min-width: 1100px)") : {matches:true};
   function selTab(id, focus){
@@ -656,7 +660,7 @@ function mount2(body, opts){
     t.onkeydown = e=>{ const vis = tabs.filter(x=>getComputedStyle(x).display !== "none"), j = vis.indexOf(t); let n = -1;
       if (e.key === "ArrowRight") n = (j+1) % vis.length; else if (e.key === "ArrowLeft") n = (j-1+vis.length) % vis.length; else if (e.key === "Home") n = 0; else if (e.key === "End") n = vis.length-1;
       if (n >= 0) { e.preventDefault(); selTab(vis[n].dataset.tab, true); } }; });
-  me.mq = mq; me.mqf = ()=>{ const cur = (tabs.find(t=>t.getAttribute("aria-selected") === "true") || tabs[0]).dataset.tab; selTab(cur === "case" && mq.matches ? "inj" : cur); labCache.sig = ""; overlay(); };
+  me.mq = mq; me.mqf = ()=>{ if (window.IRRoom && !opts.plain) placeRoom(); const cur = (tabs.find(t=>t.getAttribute("aria-selected") === "true") || tabs[0]).dataset.tab; selTab(cur === "case" && mq.matches ? "inj" : cur); labCache.sig = ""; overlay(); };
   if (mq.addEventListener) mq.addEventListener("change", me.mqf);
 
   const parNote = (n, par, unit)=>(par == null || !n) ? "" : n <= par ? ` <span class="sx-par ok">${n === par ? "at par" : "under par"}</span>` : ` <span class="sx-par over">over par</span>`;
@@ -693,7 +697,7 @@ function mount2(body, opts){
   function revealText(){ const cs = st.cs, d = cs.def;
     if (d.k === "bleed") return `The bleed was from the ${byId[cs.ext].name} (${d.answers.find(a=>a[0]===cs.ans)[1]} territory).`;
     if (d.k === "ras") return `The stenosis was in the ${d.answers.find(a=>a[0]===cs.ans)[1].toLowerCase()}.`;
-    if (d.k === "rate") return "For example 5 cc/s for 25 cc: about 88 mgI/ml, no reflux, a 5 s injection.";
+    if (d.k === "rate") return "For example 5 mL/s for 25 cc: about 88 mg I/mL, no reflux, a 5 s injection.";
     if (d.k === "arch") return "LAO 30–45° opens the arch.";
     if (d.k === "portal") return "Selective splenic or SMA injection, then play the run to the venous phase (about 6–10 s).";
     if (d.k === "motion") return "Pixel shift x = 6, y = −4 cancels this movement.";
@@ -709,11 +713,11 @@ function mount2(body, opts){
     if (k === cs.ans) solved(cs.def.k === "bleed" ? `Extravasation from the ${byId[cs.ext].name}, found with ${used}.` : `That is the right side, found with ${used}.`);
     else finish(false, `${cs.def.k === "ras" ? "Not that side." : "Not that territory."} ${revealText()} ${cs.def.k === "ras" ? "Compare when each kidney's arteries peak (Colour TTP, or one ROI on each kidney)." : "Look for a blush that grows and stays into the venous phase."}`); }
   function caseAcquired(){ const cs = st.cs; if (!cs) { renderCase(); return; } if (cs.done) { renderCase(); return; } const L = st.last, k = cs.def.k;
-    if (k === "rate") { if (L.cath !== "celiac") return renderCase({ok:false, text:"Keep the catheter in the celiac trunk."});
-      if (L.reflux) return renderCase({ok:false, text:`Reflux into the aorta: ${val("[data-rate]")} cc/s is more than the celiac axis carries.`});
-      if (L.strength < 80) return renderCase({ok:false, text:`Still faint: about ${L.strength} mgI/ml in the vessel. Inject faster.`});
+    if (k === "rate") { if (L.cath !== "celiac") return renderCase({ok:false, text:"Keep the catheter in the coeliac trunk."});
+      if (L.reflux) return renderCase({ok:false, text:`Reflux into the aorta: ${val("[data-rate]")} mL/s is more than the coeliac axis carries.`});
+      if (L.strength < 80) return renderCase({ok:false, text:`Still faint: about ${L.strength} mg I/mL in the vessel. Inject faster.`});
       if (L.Ti < 3) return renderCase({ok:false, text:`The injection lasts only ${L.Ti.toFixed(1)} s, so the branches are barely filled. Give more volume.`});
-      return solved(`Diagnostic run: about ${L.strength} mgI/ml, no reflux, ${L.Ti.toFixed(1)} s injection.`); }
+      return solved(`Diagnostic run: about ${L.strength} mg I/mL, no reflux, ${L.Ti.toFixed(1)} s injection.`); }
     if (k === "arch") { if (L.cath !== "arch") return renderCase({ok:false, text:"Keep the pigtail in the arch."});
       if (L.lao >= 20 && L.lao <= 50 && Math.abs(L.cra) <= 15) return solved(`LAO ${L.lao}°: the arch opens and the great-vessel origins separate.`);
       return renderCase({ok:false, text: L.lao < 0 ? "RAO foreshortens the arch further. Rotate the other way." : L.lao < 20 ? "Still overlapping. Rotate further to the left (LAO)." : L.lao > 50 ? "Too steep: the arch starts to fold back. Come back a little." : "Keep the cranial/caudal tilt near zero."}); }
@@ -740,8 +744,19 @@ function mount2(body, opts){
   renderCase(); selTab(mq.matches ? "inj" : "case"); setStatus("Choose a catheter position and press Acquire run.");
   const syncH = ()=>body.querySelector(".sx").style.setProperty("--sx-stage-h", wrap.offsetHeight + "px");
   syncH(); if (window.ResizeObserver) { me.ro = new ResizeObserver(()=>{ if (!me.alive) return; syncH(); overlay(); }); me.ro.observe(stage); me.ro.observe(wrap); }
+  /* the room beside the film: always on wide windows, on demand inside the C-arm tab on narrow ones */
+  const roomEl = $("[data-room]"), slot = $("[data-roomslot]"), grid = body.querySelector(".sx");
+  const conc = (t, o)=>{ const tr = t - T0; if (tr <= 0) { o.fill(0); return; } const tp = ft(tr); for (let s=0;s<nS;s++) o[s] = KIND[s] ? segConc(s, tr, tp) : 0; };
+  const simState = ()=>({t:st.t, f:st.f, F:st.F, fps:st.fps, T:st.T, hr:st.hr, playing:st.playing, view:st.view, clock: st.playing ? Math.min(st.T, (performance.now()-st.start)/1000) : st.t, rate:val("[data-rate]"), vol:val("[data-vol]"), lao:val("[data-lao]"), cra:val("[data-cra]"), name:$("[data-cath]").value, runs: st.cs ? st.cs.runs : st.free.runs, peak: Math.round((T0 + 1.4)*st.fps)});
+  const simField = ()=>{ const b = new THREE.Box3().setFromPoints(st.fovPts), c = b.getCenter(new THREE.Vector3()); return c.addScaledVector(P.X, P.cx - c.dot(P.X)).addScaledVector(P.Y, P.cy - c.dot(P.Y)); };
+  const aim = (l, c)=>{ $("[data-lao]").value = l; $("[data-cra]").value = c; reproj(); if (window.RadyTheme && RadyTheme.ranges) RadyTheme.ranges(body); };
+  const openRoom = ()=>{ if (me.room || !window.IRRoom) return; me.room = IRRoom.mount(roomEl, {segs, tube, conc, film:cv, state:simState, field:simField, aim, axis:()=>{ const l = val("[data-lao]")*Math.PI/180, q = val("[data-cra]")*Math.PI/180; return new THREE.Vector3(Math.sin(l)*Math.cos(q), Math.sin(q), Math.cos(l)*Math.cos(q)); }}); };
+  const placeRoom = ()=>{ if (mq.matches) { if (roomEl.parentNode !== grid) grid.prepend(roomEl); if (!me.room) (window.requestIdleCallback || setTimeout)(()=>{ if (me.alive && mq.matches) openRoom(); }, {timeout:900}); }
+    else { if (roomEl.parentNode !== slot) slot.append(roomEl); if (!me.room) { roomEl.innerHTML = '<button type="button" class="rm-open"><img src="../assets/posters/carm.webp" alt="" width="800" height="600"><span>Show the room in 3D</span></button>'; roomEl.firstChild.onclick = openRoom; } } };
+  if (window.IRRoom && !opts.plain) placeRoom(); else roomEl.remove();
+  if (window.RadyTheme && RadyTheme.ranges) RadyTheme.ranges(body.firstElementChild);
   if (opts.case && CASES.some(c=>c.k===opts.case)) { $("[data-case]").value = opts.case; setCase(opts.case); }
-  SIM._debug = {st, compute, draw, analyze, segs, KIND, TAU, GAIN, setView, cfg: ()=>cathCfg(), seg2d: ()=>seg2d, byId};
+  SIM._debug = {conc, st, compute, draw, analyze, segs, KIND, TAU, GAIN, setView, cfg: ()=>cathCfg(), seg2d: ()=>seg2d, byId};
 }
-window.IRDSASIM = {mount, destroy, CASES, CATH, casesDone, _dbg: ()=>SIM && SIM._debug, _core:{bolus, emgCdf, stenFlow, dispersion, gammaPdf, CATH, QREF}};
+window.IRDSASIM = {mount, destroy, CASES, CATH, casesDone, _dbg: ()=>SIM && SIM._debug, _room: ()=>SIM && SIM.room, _core:{bolus, emgCdf, stenFlow, dispersion, gammaPdf, CATH, QREF}};
 })();

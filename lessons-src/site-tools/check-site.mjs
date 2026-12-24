@@ -1,0 +1,82 @@
+// The site as a whole, served the way it is published (https address, folder /lessons/): every page, menu, search, light switch, progress, the direct pages of the simulator and the anatomy.
+//   node lessons-src/site-tools/check-site.mjs [pages] [direct] [body] [search] [progress] [home]        nothing named: all, four browsers side by side, under a minute
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { launch } from './browser.mjs';
+import { course } from './course.mjs';
+import { OUT, serve } from './serve.mjs';
+const bad = [], wait = ms => new Promise(r => setTimeout(r, ms));
+const say = (ok, t) => { console.log((ok ? '  ok    ' : '  WRONG ') + t); if (!ok) bad.push(t); }, errors = b => [...new Set(b.errors.splice(0))].filter(e => !/goatcounter/.test(e)).join(' | ').slice(0, 400);
+const until = async (b, x, ms = 15000) => { for (let t = 0; t < ms; t += 80) { if (await b.ev(x).catch(() => false)) return true; await wait(80); } return false; };
+
+const { host: HOST, at, missed, close } = await serve();
+const list = [...readFileSync(join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/www\.radyssey\.com\/lessons\/([^<]*)<\/loc>/g)].map(m => m[1]);
+
+const jobs = {
+  // every page: opens without errors, has one main title, its own title, description and share picture, marks its place in the menu; every link inside the site leads somewhere
+  async pages() {
+    say(list.length >= 13, `${list.length} pages in the sitemap`); const b = await launch({ width: 1366, height: 800 }), seen = new Map(), links = new Set(); try {
+      for (const p of [...list, 'progress/', '404.html']) { missed.clear(); await b.open(at(p)); await until(b, `!!document.querySelector('main h1')`); await b.wait(250);
+        const r = await b.ev(`(()=>{const q=(s,a)=>{const e=document.querySelector(s);return e?a?e.getAttribute(a):e.textContent:''},m=[...document.querySelectorAll('.rdy-hdr nav a[aria-current]')].map(a=>a.textContent).join();return {t:document.title,d:q('meta[name=description]','content'),i:q('meta[property="og:image"]','content'),c:q('link[rel=canonical]','href'),h:[...document.querySelectorAll('h1')].filter(e=>e.offsetParent).length,m,wide:document.documentElement.scrollWidth>innerWidth+1,ed:/education only/i.test(document.body.innerText),links:[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith(location.origin))}})()`), e = errors(b), no = [];
+        r.links.forEach(l => links.add(l.split('#')[0])); if (e) no.push('errors: ' + e); if (!/^(404|progress)/.test(p)) { if (!r.d || r.d.length < 60) no.push('no description'); if (seen.has(r.t)) no.push('same title as ' + seen.get(r.t)); seen.set(r.t, p); if (r.c !== 'https://www.radyssey.com/lessons/' + p) no.push('canonical ' + r.c);
+          const f = join(OUT, r.i.replace('https://www.radyssey.com/lessons/', '')); if (!existsSync(f)) no.push('no share picture ' + r.i); else { const h = readFileSync(f), k = statSync(f).size; if (h.readUInt32BE(16) !== 1200 || h.readUInt32BE(20) !== 630 || k > 600000) no.push(`share picture ${h.readUInt32BE(16)} x ${h.readUInt32BE(20)}, ${k} bytes`); } }
+        if (r.h !== 1) no.push(r.h + ' main titles'); if (r.wide) no.push('wider than the window'); if (missed.size) no.push('missing files: ' + [...missed]); say(!no.length, `${p || 'home'}: ${r.t}${r.m ? ' [' + r.m + ']' : ''}${no.length ? '   ' + no.join('; ') : ''}`); }
+      const dead = []; for (const l of links) { const r = await fetch(l, { method: 'HEAD' }).catch(() => 0); if (!r || !r.ok) dead.push(l.replace(HOST, '')); } say(!dead.length, `${links.size} links inside the site, dead: ${dead.join(' ') || 'none'}`);
+    } finally { await b.close(); }
+  },
+  // the simulator, its cases and the anatomy at their own addresses
+  async direct() {
+    const b = await launch({ width: 1366, height: 800 }), K = course().cases, sim = `!!(window.IRDSASIM&&IRDSASIM._dbg()&&document.querySelector('.sim-img')&&document.querySelector('.sx-room canvas'))`; try {
+      for (const c of [null, ...K]) { await b.open(at('dsa-simulator/' + (c ? c.k + '/' : ''))); const ok = await until(b, sim); await b.wait(200); const r = await b.ev(`[location.pathname+location.hash,(document.querySelector('[data-casecard]')||{}).innerText||'',document.title].join('\\n')`); say(ok && r.startsWith('/lessons/dsa-simulator/' + (c ? c.k + '/' : '') + '\n') && r.includes(c ? c.n : 'Free practice'), `${c ? c.n : 'free practice'} opens at its address ${r.split('\n')[0]}`); }
+      await b.open(at('dsa-simulator/')); await until(b, sim); await b.ev(`(()=>{const s=[...document.querySelectorAll('select')].find(s=>[...s.options].some(o=>o.value==='portal'));s.value='portal';s.dispatchEvent(new Event('change',{bubbles:true}))})()`); await b.wait(500); let p = await b.ev('location.pathname+location.hash'); say(p === '/lessons/dsa-simulator/portal/', 'choosing a case changes the address: ' + p);
+      await b.open(HOST + p); await until(b, sim); say(await until(b, `document.querySelector('[data-casecard]').innerText.includes('Indirect portography')`, 4000), 'and that address opens the case again');
+      await b.ev(`document.querySelector('.skip').click()`); say(await b.ev(`document.activeElement.id==='main'&&location.pathname==='/lessons/dsa-simulator/portal/'&&!location.hash`), 'the skip link moves to the content and keeps the address');
+      await b.ev(`document.querySelector('#nav a[href="#/learn/bleeding"]').click()`); say(await until(b, `location.pathname==='/lessons/interventional-radiology/'&&/learn\\/bleeding/.test(location.hash)&&/Bleeding/.test(document.querySelector('h1').innerText)`), 'a module in the contents leads into the course'); const e = errors(b); say(!e, 'no errors ' + e);
+    } finally { await b.close(); }
+  },
+  // the 3D anatomy: apart and together, search, tour, quiz, route
+  async body() {
+    const b = await launch({ width: 1366, height: 800 }), S = 'IR3D._state()'; try {
+      await b.open(at('3d-vascular-anatomy/')); say(await until(b, `!!(window.IR3D&&${S}&&document.querySelector('[data-pull]'))`), 'opens at its own address'); await b.wait(400);
+      await b.ev(`document.querySelector('[data-pull="1"]').click()`); await b.wait(1500); let r = await b.ev(`(()=>{const R=${S},x=k=>R.groups[k].position.x;return [R.apart,x('bone')<x('vein')&&x('vein')<x('art')&&x('art')<x('organ'),[...document.querySelectorAll('.x3-lab .sys')].map(t=>t.textContent).join()]})()`); say(r[0] === 1 && r[1] && r[2].split(',').length >= 5, 'taken apart: ' + r[2]);
+      // a press on an artery that has moved still finds it, and the camera goes to where it now is
+      const c = await b.ev(`(()=>{const R=${S},v=R.byId.aorta_ab,p=v.curve.getPointAt(.4).clone().add(R.groups.art.position).project(R.camera),q=R.renderer.domElement.getBoundingClientRect();return [q.left+(p.x*.5+.5)*q.width,q.top+(-p.y*.5+.5)*q.height]})()`); await b.click(...c); await b.wait(200); say(/aorta|artery/i.test(await b.ev(`document.querySelector('.x3-info h3').textContent`)), 'a vessel answers in its new place: ' + await b.ev(`document.querySelector('.x3-info h3').textContent`));
+      await b.ev(`IR3D.focus('sma')`); await b.wait(1100); say(await b.ev(`Math.abs(${S}.controls.target.x-${S}.byId.sma.curve.getPointAt(.5).x-${S}.groups.art.position.x)<.5`), 'the camera goes to the moved vessel'); say(await b.ev(`/Right colic artery/.test(document.querySelector('.x3-info').innerText)`), 'branches keep their side (right colic artery)');
+      await b.ev(`document.querySelector('[data-view=lat]').click()`); await b.wait(1300); say(await b.ev(`${S}.apart===0`), 'a view from the side puts the body together again');
+      await b.ev(`document.querySelector('[data-act=route]').click()`); await b.wait(400); await b.ev(`(()=>{const f=document.querySelector('.x3-find');f.value='splenic';f.dispatchEvent(new Event('input'))})()`); say(await b.ev(`document.querySelectorAll('.x3-found [data-go]').length>1`), 'find a structure'); await b.ev(`document.querySelector('.x3-target').value='splenic';document.querySelector('[data-act=route]').click()`); await b.wait(300); say(await b.ev(`document.querySelectorAll('.x3-routeinfo .route li').length>3`), 'a route from the groin to the splenic artery');
+      await b.ev(`document.querySelector('[data-act=tour]').click()`); await b.wait(200); await b.ev(`document.querySelector('.x3-quizbar [data-t=next]').click()`); await b.wait(200); say(await b.ev(`/2 of/.test(document.querySelector('.x3-quizbar').innerText)`), 'a guided tour'); await b.ev(`document.querySelector('.x3-quizbar [data-t=end]').click();document.querySelector('[data-act=quiz]').click()`); await b.wait(200); await b.ev(`document.querySelector('.x3-quizbar [data-q="'+${S}.quiz.ans.id+'"]').click()`); say(await b.ev(`${S}.quiz.score===1`), 'the vessel quiz'); const e = errors(b); say(!e, 'no errors ' + e);
+    } finally { await b.close(); }
+  },
+  // find anything: both spellings, keyboard, from every kind of page; light switch stays on from page to page; menu on the phone
+  async search() {
+    const b = await launch({ width: 1366, height: 800 }); try {
+      await b.open(at('')); const hits = async q => { await b.ev(`(async()=>{const i=document.querySelector('.rdy-pal input');i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'));await new Promise(r=>setTimeout(r,60))})()`); return b.ev(`[...document.querySelectorAll('.rdy-pal li a')].map(a=>a.firstChild.textContent+' > '+a.href)`); }; await b.ev(`RadyTheme.find()`); await until(b, `document.querySelectorAll('.rdy-pal li').length>0`);
+      for (const [x, y] of [['coeliac', 'celiac'], ['tumour', 'tumor'], ['artefact', 'artifact'], ['ischaemia', 'ischemia'], ['haemorrhage', 'hemorrhage'], ['catheterise', 'catheterize']]) { const a = await hits(x), c = await hits(y); say(a.length > 0 && a.join() === c.join(), `${x} and ${y} find the same (${a.length})`); }
+      for (const [q, to] of [['k-space', 'mri-physics/#kspace'], ['pigtail drain', 'take-apart/#drain'], ['find the lower gi bleed', 'dsa-simulator/bleed/'], ['standard plane', 'graf'], ['gastroduodenal', 'explorer']]) { const a = await hits(q); say(a.slice(0, 5).some(h => h.includes(to)), `"${q}" finds ${to}${a.slice(0, 5).some(h => h.includes(to)) ? '' : ': ' + a.slice(0, 5).join(' ; ')}`); }
+      await hits('filter'); await b.key('ArrowDown'); await b.key('ArrowUp'); await b.key('Enter'); say(await until(b, `!location.pathname.endsWith('/lessons/')`, 6000), 'Enter opens the first hit: ' + await b.ev('location.pathname+location.hash')); await b.open(at('about.html')); await b.ev(`RadyTheme.find()`); await b.key('Escape'); say(await b.ev(`!document.querySelector('.rdy-pal')`), 'Escape closes it');
+      for (const p of ['', 'interventional-radiology/', 'mri-physics/', 'graf-hip-ultrasound/', 'take-apart/', 'progress/', 'about.html', 'dsa-simulator/']) { await b.open(at(p)); if (!p) await b.ev(`localStorage.removeItem('quarto-color-scheme');location.reload()`), await b.wait(500), await b.ev(`document.querySelector('.rdy-theme').click()`); const r = await b.ev(`[document.documentElement.dataset.theme,document.querySelectorAll('.rdy-hdr nav a').length]`); say(r[0] === 'light' && r[1] === 5, `${p || 'home'}: room lights on, five entries in the menu`); }
+      await b.size(390, 844, true); await b.open(at('')); await b.ev(`document.querySelector('.rdy-menu').click()`); say(await b.ev(`(()=>{const a=document.querySelector('.rdy-hdr nav a').getBoundingClientRect();return a.width>60&&a.height>=40})()`), 'the menu opens on a phone'); const e = errors(b); say(!e, 'no errors ' + e);
+    } finally { await b.close(); }
+  },
+  // progress: what the lessons store appears, can be saved to a file, deleted and loaded again
+  async progress() {
+    const b = await launch({ width: 1366, height: 900 }); try {
+      await b.open(at('about.html')); const seed = { 'ir-atlas-v1': JSON.stringify({ learned: { 'topic:access': 1 } }), 'radyssey:graf': JSON.stringify({ score: 12, answered: 14, total: 18, babies: { n: 5, ok: 4 } }), 'radyssey:mri-labs': JSON.stringify({ 'p.spins': { seen: true, tries: [0, 1, 2, 3] }, last: 'spins' }), 'radyssey:mri-physics': JSON.stringify({ 'The signal': 90 }), 'radyssey:bench': JSON.stringify({ stent: { q: 80 } }), 'ir-simcases': JSON.stringify({ rate: 1 }) };
+      await b.ev(`Object.entries(${JSON.stringify(seed)}).forEach(([k,v])=>localStorage.setItem(k,v))`); await b.open(at('progress/')); await b.wait(300); const text = () => b.ev(`document.querySelector('main').innerText`); let t = await text(); for (const w of ['12 of 14 answers right', '5 unknown hips measured', '1 of 17 chapters opened', '4 of 4 tried', 'The signal, 90%', 'Carry on']) say(t.includes(w), 'shows "' + w + '"');
+      const file = await b.ev(`(async()=>{let blob;const o=URL.createObjectURL;URL.createObjectURL=x=>{blob=x;return o.call(URL,x)};[...document.querySelectorAll('button')].find(x=>/Save to a file/.test(x.textContent)).click();await new Promise(r=>setTimeout(r,200));return blob?await blob.text():''})()`); say(file.includes('radyssey:graf') && file.includes('ir-atlas-v1'), `saves ${file.length} characters to a file`);
+      await b.ev(`document.getElementById('wipe').click()`); say(await b.ev(`!!localStorage.getItem('radyssey:graf')`), 'asks before it deletes'); await b.ev(`document.getElementById('wipe').click()`); await b.wait(200); say(await b.ev(`!localStorage.getItem('radyssey:graf')&&!localStorage.getItem('ir-atlas-v1')&&!localStorage.getItem('radyssey:mri-labs')`), 'deletes everything');
+      await b.open(at('progress/')); await b.ev(`(()=>{const i=document.querySelector('input[type=file]'),d=new DataTransfer();d.items.add(new File([${JSON.stringify(file)}],'progress.json',{type:'application/json'}));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))})()`); await b.wait(900); await b.open(at('progress/')); await b.wait(300); t = await text(); say(t.includes('12 of 14 answers right') && t.includes('The signal, 90%') && t.includes('4 of 4 tried'), 'and loads it again from the file'); const e = errors(b); say(!e, 'no errors ' + e);
+    } finally { await b.close(); }
+  },
+  // the home page: the slider opens the machine, the run plays and asks for the phase
+  async home() {
+    const b = await launch({ width: 1366, height: 800 }); try {
+      await b.open(at('')); await b.wait(900); const pic = () => b.ev(`(()=>{const c=document.querySelector('.hero canvas')||document.querySelector('.hero img');return c.toDataURL?c.toDataURL('image/webp',.3).length+':'+c.toDataURL('image/webp',.3).slice(2000,2060):c.currentSrc})()`); const a = await pic(); await b.ev(`(()=>{const s=document.querySelector('.hero input[type=range]');s.value=s.max;s.dispatchEvent(new Event('input',{bubbles:true}))})()`); await b.wait(900); say(a !== await pic(), 'the slider of the first picture takes the machine apart');
+      for (const w of ['Ultrasound machine', 'MRI scanner']) { const o = await pic(); await b.ev(`[...document.querySelectorAll('.hero button')].find(x=>x.textContent.includes('${w}')).click()`); await b.wait(1100); say(o !== await pic(), w + ' in the first picture'); }
+      await b.ev(`document.querySelector('#inject').scrollIntoView({block:'center'});document.querySelector('#inject').click()`); say(await until(b, `document.querySelectorAll('.ask .opts button').length===4`, 14000), 'the run plays, then asks for the phase'); await b.ev(`document.querySelector('.ask .opts button').click()`); await b.wait(300); say((await b.ev(`document.querySelector('.ask .why').textContent.length`)) > 20, 'and explains the answer: ' + await b.ev(`document.querySelector('.ask .why').textContent.slice(0,90)`)); const e = errors(b); say(!e, 'no errors ' + e);
+    } finally { await b.close(); }
+  },
+};
+const want = process.argv.slice(2), todo = Object.keys(jobs).filter(k => !want.length || want.includes(k)), t0 = Date.now(), left = todo.slice();
+await Promise.all(Array.from({ length: Math.min(4, todo.length) }, async () => { for (let k; (k = left.shift());) { try { await jobs[k](); console.log(`${k} done after ${((Date.now() - t0) / 1e3).toFixed(0)} s`); } catch (e) { say(false, k + ': ' + String(e.stack || e).slice(0, 400)); } } })); close();
+console.log(bad.length ? `\nFAILED: ${bad.length}\n- ${bad.join('\n- ')}` : `\nPASS in ${((Date.now() - t0) / 1e3).toFixed(0)} s`); process.exit(bad.length ? 1 : 0);

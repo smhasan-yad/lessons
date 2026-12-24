@@ -1,9 +1,5 @@
-# Quarto build output (rebuilt by GitHub Actions)
+# The built site (GitHub Actions builds it again)
 _site/
-.quarto/
-/site/_site/
-/site/.quarto/
-/site/_freeze/
 
 # Video build files (frames and stills are temporary; MP4s are shared by hand)
 /video/out/
@@ -12,6 +8,7 @@ _site/
 *.tmp.mp4
 
 # Private planning notes: not for the public repository
+/lessons-src/atlas-path.txt
 /PLAN.md
 /LAUNCH_PROMPT.md
 /handoff_journal.md

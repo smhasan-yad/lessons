@@ -7,8 +7,8 @@ function render(host, params){
   /* real angiograms exist only in the private study build (js/dsa_figs.js); the public build is simulator-only */
   const REAL = (window.IR_DSA||[]).length > 0;
   const mode = REAL ? (params.get("m") || "real") : "sim";
-  host.innerHTML = `<div class="page dsapage dsa-m-${mode}"><h1>DSA runs</h1>
-   <p class="lead">${REAL?"Read real angiograms, then acquire":"Acquire"} your own runs on the 3D anatomy: pick the catheter position, injection and C-arm angle, and watch contrast move through arterial, parenchymal and venous phases.</p>
+  host.innerHTML = `<div class="page dsapage dsa-m-${mode}"><h1>${REAL ? "DSA runs" : "Run simulator"}</h1>
+   <p class="lead">${REAL?"Read real angiograms, or acquire":"Acquire"} your own runs: choose the catheter, the injection and the C-arm angle. The room, the film and the contrast in the patient move together.</p>
    ${REAL?`<div class="seg" role="tablist"><button data-m="real" class="${mode==="real"?"on":""}">Real angiograms</button><button data-m="sim" class="${mode==="sim"?"on":""}">Run simulator</button></div>`:""}
    <div data-body></div></div>`;
   host.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ location.hash = "#/dsa?m="+b.dataset.m; });
@@ -18,7 +18,7 @@ function render(host, params){
 function destroy(){ if (window.IRDSASIM) IRDSASIM.destroy(); }
 
 /* ------------------------------------------------------------------ real angiograms */
-const GROUPS = [["Phases of a run",["p598_0","p598_1","p598_2","p598_3"]],["Celiac axis",["p599_0","p599_2"]],["SMA and IMA",["p601_3"]],["Pelvis",["p603_0"]],["Upper limb",["p616_0","p616_1","p616_2","p617_0"]],["Lower limb runoff",["p618_0","p618_1","p618_2","p618_3"]]];
+const GROUPS = [["Phases of a run",["p598_0","p598_1","p598_2","p598_3"]],["Coeliac axis",["p599_0","p599_2"]],["SMA and IMA",["p601_3"]],["Pelvis",["p603_0"]],["Upper limb",["p616_0","p616_1","p616_2","p617_0"]],["Lower limb runoff",["p618_0","p618_1","p618_2","p618_3"]]];
 function real(body, start){
   const D = {}; (window.IR_DSA||[]).forEach(f=>D[f.id]=f);
   const first = start && D[start] ? start : "p599_2";

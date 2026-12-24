@@ -1,0 +1,24 @@
+# Addresses that have been public. The build fails when one of them stops working.
+index.html
+about.html
+404.html
+favicon.svg
+interventional-radiology/
+graf-hip-ultrasound/
+mri-physics/
+3d-vascular-anatomy/
+dsa-simulator/
+dsa-simulator/arch/
+dsa-simulator/bleed/
+dsa-simulator/motion/
+dsa-simulator/portal/
+dsa-simulator/ras/
+dsa-simulator/rate/
+interventional-radiology/card.png
+graf-hip-ultrasound/card.png
+mri-physics/card.png
+3d-vascular-anatomy/card.png
+dsa-simulator/card.png
+assets/radyssey.css
+assets/theme.js
+assets/analytics.js

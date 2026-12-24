@@ -33,9 +33,9 @@ add({id:"aorta_th", name:"Thoracic aorta (ascending, arch, descending)", sys:"ar
  info:"Arch gives the brachiocephalic, left common carotid and left subclavian arteries. Traumatic pseudoaneurysm classically at the isthmus, just beyond the left subclavian origin (often misstated as “distal to the brachiocephalic artery”). Aortogram: 25 cc/s for 50 cc (pigtail).", cath:"Pigtail / flush catheter"});
 add({id:"aorta_ab", name:"Abdominal aorta", sys:"art", r:0.95, parent:"aorta_th",
  pts:[[1.0,22,3],[0.8,18,3.2],[0.6,14,3.3],[0.5,10,3.3],[0.4,6,3.3]],
- info:"Celiac T12, SMA T12–L1, renals L1–L2, IMA L3 (left of midline), bifurcation about L4. Abdominal aortogram: 15 cc/s for 30 cc. EVAR endoleaks: type II (IMA, lumbars) most common.", cath:"Pigtail / flush catheter"});
+ info:"Coeliac T12, SMA T12–L1, renals L1–L2, IMA L3 (left of midline), bifurcation about L4. Abdominal aortogram: 15 cc/s for 30 cc. EVAR endoleaks: type II (IMA, lumbars) most common.", cath:"Pigtail / flush catheter"});
 add({id:"bca", name:"Brachiocephalic trunk", sys:"art", r:0.55, parent:"aorta_th", pts:[[-0.6,47,4.6],[-1.5,50,4.4],[-2.2,52.5,4]], info:"First arch branch; divides into right subclavian and right common carotid."});
-add({id:"rsubcl", name:"Right subclavian artery", sys:"art", r:0.4, parent:"bca", pts:[[-2.2,52.5,4],[-4,54,3.6],[-7,54,3],[-9.5,53,2.6]], info:"Branches: vertebral, internal thoracic (mammary), thyrocervical, costocervical, dorsal scapular. Becomes axillary at the lateral margin of the 1st rib. Non-bronchial systemic collaterals from its branches (and the internal thoracic artery) can feed hemoptysis that persists after bronchial and pulmonary artery assessment."});
+add({id:"rsubcl", name:"Right subclavian artery", sys:"art", r:0.4, parent:"bca", pts:[[-2.2,52.5,4],[-4,54,3.6],[-7,54,3],[-9.5,53,2.6]], info:"Branches: vertebral, internal thoracic (mammary), thyrocervical, costocervical, dorsal scapular. Becomes axillary at the lateral margin of the 1st rib. Non-bronchial systemic collaterals from its branches (and the internal thoracic artery) can feed haemoptysis that persists after bronchial and pulmonary artery assessment."});
 add({id:"lsubcl", name:"Left subclavian artery", sys:"art", r:0.4, parent:"aorta_th", pts:[[1.1,47.2,2.9],[1.8,50,3],[2.5,53,3.2],[4,54,3.4],[7,54,3],[9.5,53,2.6]], info:"Arises directly from the arch. Same five branches as the right. Becomes axillary at the lateral margin of the 1st rib."});
 add({id:"rcca", name:"Right common carotid", sys:"art", r:0.4, parent:"bca", pts:[[-2.2,52.5,4],[-2.4,57,4],[-2.6,63,3.6]], info:"From the brachiocephalic trunk."});
 add({id:"lcca", name:"Left common carotid", sys:"art", r:0.4, parent:"aorta_th", pts:[[0.2,47.8,3.8],[1.5,52,4],[2.4,57,4],[2.6,63,3.6]], info:"Second arch branch."});
@@ -46,35 +46,35 @@ add({id:"lima", name:"Left internal thoracic (mammary) → superior epigastric",
 bi({id:"axill", name:"axillary artery", sys:"art", r:0.36, parent:"subcl", pts:[[-9.5,53,2.6],[-12,51,2],[-13.5,48,1.8]], info:"From the lateral margin of the 1st rib to the inferior margin of teres major; 3 parts, 6 branches."});
 bi({id:"brach", name:"brachial artery", sys:"art", r:0.32, parent:"axill", pts:[[-13.5,48,1.8],[-14.5,40,1.5],[-15,33,1.8]], info:"Medial upper arm; gives the deep brachial; divides in the antecubital fossa into radial and ulnar. Brachial artery → forearm vein is a dialysis fistula site."});
 bi({id:"radial", name:"radial artery", sys:"art", r:0.2, parent:"brach", pts:[[-15,33,1.8],[-16.5,26,2.2],[-17.4,19.5,2.4],[-16.8,17.6,2.4],[-15.4,17.4,2.2]], info:"Lateral forearm → anatomical snuffbox → deep palmar arch. Transradial access: Barbeau test (oximeter on thumb); type D = do not use. Spasm cocktail: heparin, nitroglycerin, verapamil. Radial → cephalic is the wrist dialysis fistula."});
-bi({id:"ulnar", name:"ulnar artery", sys:"art", r:0.2, parent:"brach", pts:[[-15,33,1.8],[-14.8,26,1.8],[-15,19.5,2],[-15.6,16.6,2.6],[-17,16.4,2.6]], info:"Medial forearm → superficial palmar arch → common palmar digital arteries. Hypothenar hammer: injured as it crosses the hamate (jackhammer users) → digits 4–5 ischemia; treatment surgical. Reverse Barbeau: oximeter on 5th finger."});
-add({id:"rbronch", level:"T5–T6", name:"Right bronchial artery", sys:"art", r:0.17, parent:"aorta_th", pts:[[1.7,37.6,2.3],[0.2,38,3.4],[-1.8,38.6,3.8],[-3.6,38.8,3.4]], info:"Bronchial arteries arise from the descending thoracic aorta at T5–T6 (variable; 1–2 per side). Source of 90% of massive hemoptysis. Embolize with particles to near-stasis; first exclude bronchial-to-pulmonary-vein shunting, which would carry particles to the brain (a right-to-left route; often misstated as a “left-to-right shunt”); beware anterior spinal artery. Catheter: Mickelson.", cath:"Mickelson (reform in the aorta), then microcatheter"});
+bi({id:"ulnar", name:"ulnar artery", sys:"art", r:0.2, parent:"brach", pts:[[-15,33,1.8],[-14.8,26,1.8],[-15,19.5,2],[-15.6,16.6,2.6],[-17,16.4,2.6]], info:"Medial forearm → superficial palmar arch → common palmar digital arteries. Hypothenar hammer: injured as it crosses the hamate (jackhammer users) → digits 4–5 ischaemia; treatment surgical. Reverse Barbeau: oximeter on 5th finger."});
+add({id:"rbronch", level:"T5–T6", name:"Right bronchial artery", sys:"art", r:0.17, parent:"aorta_th", pts:[[1.7,37.6,2.3],[0.2,38,3.4],[-1.8,38.6,3.8],[-3.6,38.8,3.4]], info:"Bronchial arteries arise from the descending thoracic aorta at T5–T6 (variable; 1–2 per side). Source of 90% of massive haemoptysis. Embolise with particles to near-stasis; first exclude bronchial-to-pulmonary-vein shunting, which would carry particles to the brain (a right-to-left route; often misstated as a “left-to-right shunt”); beware anterior spinal artery. Catheter: Mickelson.", cath:"Mickelson (reform in the aorta), then microcatheter"});
 add({id:"lbronch", level:"T5–T6", name:"Left bronchial artery", sys:"art", r:0.17, parent:"aorta_th", pts:[[1.9,36.6,2.4],[3,37,3.2],[4,37.4,3.4]], info:"T5–T6 origin. Coils are rarely used in BAE because rebleeding is common and coils block retreatment.", cath:"Mickelson, then microcatheter"});
-// celiac axis
-add({id:"celiac", level:"T12", name:"Celiac trunk", sys:"art", r:0.45, parent:"aorta_ab", pts:[[0.8,18,3.6],[0.8,18.3,5.8]], info:"Arises at T12. Classic trifurcation (about 75%): left gastric, common hepatic, splenic. Celiac–SMA collaterals (pancreaticoduodenal arcades) allow empiric upper GI embolization.", cath:"C2 (Cobra, a simple curve) or SOS (reverse curve); both are commonly used"});
-add({id:"lga", name:"Left gastric artery", sys:"art", r:0.24, parent:"celiac", pts:[[0.8,18.3,5.8],[1.6,20.5,6.5],[2.4,22.5,6.2]], info:"Source of bleeding in Mallory-Weiss tear; may be embolized empirically for upper GI bleeding. Gives a replaced (11–12%) or accessory left hepatic artery."});
-add({id:"splenic", name:"Splenic artery", sys:"art", r:0.34, parent:"celiac", pts:[[0.8,18.3,5.8],[2.5,18.6,5.4],[4,17.8,4.6],[5.5,19,3.6],[7.2,18.6,2.4],[8.5,19.6,1.5]], info:"Tortuous. Splenic artery aneurysm = most common visceral aneurysm (multiparous women, portal hypertension, ruptures in pregnancy). Treat if symptomatic, >2.5 cm, or before pregnancy: coil distal to the neck, then proximal. Proximal splenic embolization between the dorsal pancreatic and pancreatica magna preserves the spleen and avoids pancreatitis. Plugs for splenic trauma."});
-add({id:"dpanc", name:"Dorsal pancreatic artery", sys:"art", r:0.11, parent:"splenic", pts:[[2.3,18.6,5.4],[2.6,16.8,5.2]], info:"Proximal landmark for proximal splenic artery embolization."});
-add({id:"pmagna", name:"Pancreatica magna artery", sys:"art", r:0.11, parent:"splenic", pts:[[5.5,19,3.6],[5.7,17.4,3.9]], info:"Distal landmark: embolize the mid splenic artery between dorsal pancreatic and pancreatica magna."});
+// coeliac axis
+add({id:"celiac", level:"T12", name:"Coeliac trunk", sys:"art", r:0.45, parent:"aorta_ab", pts:[[0.8,18,3.6],[0.8,18.3,5.8]], info:"Arises at T12. Classic trifurcation (about 75%): left gastric, common hepatic, splenic. Coeliac–SMA collaterals (pancreaticoduodenal arcades) allow empiric upper GI embolisation.", cath:"C2 (Cobra, a simple curve) or SOS (reverse curve); both are commonly used"});
+add({id:"lga", name:"Left gastric artery", sys:"art", r:0.24, parent:"celiac", pts:[[0.8,18.3,5.8],[1.6,20.5,6.5],[2.4,22.5,6.2]], info:"Source of bleeding in Mallory-Weiss tear; may be embolised empirically for upper GI bleeding. Gives a replaced (11–12%) or accessory left hepatic artery."});
+add({id:"splenic", name:"Splenic artery", sys:"art", r:0.34, parent:"celiac", pts:[[0.8,18.3,5.8],[2.5,18.6,5.4],[4,17.8,4.6],[5.5,19,3.6],[7.2,18.6,2.4],[8.5,19.6,1.5]], info:"Tortuous. Splenic artery aneurysm = most common visceral aneurysm (multiparous women, portal hypertension, ruptures in pregnancy). Treat if symptomatic, >2.5 cm, or before pregnancy: coil distal to the neck, then proximal. Proximal splenic embolisation between the dorsal pancreatic and pancreatica magna preserves the spleen and avoids pancreatitis. Plugs for splenic trauma."});
+add({id:"dpanc", name:"Dorsal pancreatic artery", sys:"art", r:0.11, parent:"splenic", pts:[[2.3,18.6,5.4],[2.6,16.8,5.2]], info:"Proximal landmark for proximal splenic artery embolisation."});
+add({id:"pmagna", name:"Pancreatica magna artery", sys:"art", r:0.11, parent:"splenic", pts:[[5.5,19,3.6],[5.7,17.4,3.9]], info:"Distal landmark: embolise the mid splenic artery between dorsal pancreatic and pancreatica magna."});
 add({id:"cha", name:"Common hepatic artery", sys:"art", r:0.32, parent:"celiac", pts:[[0.8,18.3,5.8],[-1,18.2,6.2],[-2.6,18.4,6.2]], info:"Gives the GDA, then continues as the proper hepatic artery."});
-add({id:"gda", name:"Gastroduodenal artery (GDA)", sys:"art", r:0.22, parent:"cha", pts:[[-2.6,18.4,6.2],[-2.9,16.5,7],[-3,14.6,7.4]], info:"Classic target for empiric embolization in duodenal ulcer bleeding (upper GI). Gives the superior pancreaticoduodenal and right gastroepiploic arteries."});
-add({id:"spda", name:"Superior pancreaticoduodenal artery", sys:"art", r:0.1, parent:"gda", pts:[[-2.95,15.6,7.2],[-3.6,14.6,6.4],[-3.2,13.4,5.6]], info:"Forms the pancreaticoduodenal arcade with the inferior pancreaticoduodenal (SMA): the key celiac–SMA collateral."});
+add({id:"gda", name:"Gastroduodenal artery (GDA)", sys:"art", r:0.22, parent:"cha", pts:[[-2.6,18.4,6.2],[-2.9,16.5,7],[-3,14.6,7.4]], info:"Classic target for empiric embolisation in duodenal ulcer bleeding (upper GI). Gives the superior pancreaticoduodenal and right gastroepiploic arteries."});
+add({id:"spda", name:"Superior pancreaticoduodenal artery", sys:"art", r:0.1, parent:"gda", pts:[[-2.95,15.6,7.2],[-3.6,14.6,6.4],[-3.2,13.4,5.6]], info:"Forms the pancreaticoduodenal arcade with the inferior pancreaticoduodenal (SMA): the key coeliac–SMA collateral."});
 add({id:"rgea", name:"Right gastroepiploic artery", sys:"art", r:0.15, parent:"gda", pts:[[-3,14.6,7.4],[-1,13.4,8.4],[1.5,13.2,8.8],[3.5,14,8.4]], info:"From the GDA; meets the left gastroepiploic along the greater curvature."});
 add({id:"lgea", name:"Left gastroepiploic artery", sys:"art", r:0.13, parent:"splenic", pts:[[7.2,18.6,2.4],[6.5,16,5.5],[5,14.4,7.8],[3.6,14,8.4]], info:"From the splenic artery; anastomoses with the right gastroepiploic along the greater curvature."});
 add({id:"pha", name:"Proper hepatic artery", sys:"art", r:0.25, parent:"cha", pts:[[-2.6,18.4,6.2],[-3.4,19.8,5.8],[-4,21,5.4]], info:"Continuation of the CHA after the GDA (classic in ~75%). Divides into right and left hepatic arteries."});
-add({id:"rha", name:"Right hepatic artery", sys:"art", r:0.21, parent:"pha", hideIn:["rrha"], pts:[[-4,21,5.4],[-5.6,21.6,4.6],[-7.4,22,3.6]], info:"Gives the cystic artery. For hepatic aneurysm, embolize distal to the cystic artery (proximal → ischemic cholecystitis in up to 10%)."});
+add({id:"rha", name:"Right hepatic artery", sys:"art", r:0.21, parent:"pha", hideIn:["rrha"], pts:[[-4,21,5.4],[-5.6,21.6,4.6],[-7.4,22,3.6]], info:"Gives the cystic artery. For hepatic aneurysm, embolise distal to the cystic artery (proximal → ischaemic cholecystitis in up to 10%)."});
 add({id:"lha", name:"Left hepatic artery", sys:"art", r:0.18, parent:"pha", hideIn:["rlha"], pts:[[-4,21,5.4],[-3.4,22.4,5.6],[-1.8,23.4,5.4]], info:"From the proper hepatic artery in classic anatomy."});
 add({id:"cystic", name:"Cystic artery", sys:"art", r:0.1, parent:"rha", hideIn:["rrha"], pts:[[-5.4,21.5,4.7],[-5.8,20,6],[-6,18.8,6.6]], info:"From the right hepatic artery; supplies the gallbladder."});
 add({id:"rrha", name:"Replaced right hepatic artery (from SMA)", sys:"art", r:0.2, parent:"sma", variant:"rrha", pts:[[0.7,15.6,5.8],[-1.8,16.6,5.2],[-4,19,4.2],[-5.6,21.6,4.6],[-7.4,22,3.6]], info:"Variant in 10–18%. Surgeon must know before laparoscopic cholecystectomy. Good for a living right-lobe donor (longer, larger); more arterial complications in a recipient. Accessory right hepatic = extra SMA branch with a normal RHA present."});
 add({id:"cystic_r", name:"Cystic artery (from replaced RHA)", sys:"art", r:0.1, parent:"rrha", variant:"rrha", pts:[[-5.0,20.4,4.4],[-5.8,20,6],[-6,18.8,6.6]], info:"With a RRHA, the cystic artery arises from it."});
 add({id:"rlha", name:"Replaced left hepatic artery (from left gastric)", sys:"art", r:0.17, parent:"lga", variant:"rlha", pts:[[1.6,20.5,6.5],[0.6,22,6.6],[-1.8,23.4,5.4]], info:"Variant in 11–12%. Matters in gastrectomy: resecting it may injure the liver. Accessory left hepatic = extra branch of the left gastric with a normal LHA present."});
 // SMA
-add({id:"sma", level:"T12–L1 disc", name:"Superior mesenteric artery (SMA)", sys:"art", r:0.44, parent:"aorta_ab", pts:[[0.6,16.5,3.5],[0.7,15.8,5.6],[0.5,13,7],[0,9,7.6],[-1.2,5,7.6]], info:"Anterior aorta at T12–L1. Supplies distal duodenum, all small bowel, colon to mid-transverse. Acute mesenteric ischemia is most often an SMA embolus; worst when distal to the middle colic. Mesenteric run: 5 cc/s for 25 cc. Lateral aortogram best shows its origin.", cath:"C2 / SOS (or Simmons)"});
-add({id:"ipda", name:"Inferior pancreaticoduodenal artery", sys:"art", r:0.12, parent:"sma", pts:[[0.65,15.2,6.2],[-1.6,14.4,6.4],[-3.2,13.4,5.6]], info:"First SMA branch; collateral with the celiac via the superior pancreaticoduodenal."});
-add({id:"midcolic", name:"Middle colic artery", sys:"art", r:0.17, parent:"sma", pts:[[0.6,14.2,6.8],[0.4,13.3,9.2],[-2.5,13,10],[-5.5,13.2,9]], info:"Supplies the transverse colon. Anastomoses with the IMA through the marginal artery of Drummond and the arc of Riolan."});
+add({id:"sma", level:"T12–L1 disc", name:"Superior mesenteric artery (SMA)", sys:"art", r:0.44, parent:"aorta_ab", pts:[[0.6,16.5,3.5],[0.7,15.8,5.6],[0.5,13,7],[0,9,7.6],[-1.2,5,7.6]], info:"Anterior aorta at T12–L1. Supplies distal duodenum, all small bowel, colon to mid-transverse. Acute mesenteric ischaemia is most often an SMA embolus; worst when distal to the middle colic. Mesenteric run: 5 cc/s for 25 cc. Lateral aortogram best shows its origin.", cath:"C2 / SOS (or Simmons)"});
+add({id:"ipda", name:"Inferior pancreaticoduodenal artery", sys:"art", r:0.12, parent:"sma", pts:[[0.65,15.2,6.2],[-1.6,14.4,6.4],[-3.2,13.4,5.6]], info:"First SMA branch; collateral with the coeliac via the superior pancreaticoduodenal."});
+add({id:"midcolic", name:"Middle colic artery", sys:"art", r:0.17, parent:"sma", pts:[[0.6,14.2,6.8],[0.4,13.3,9.2],[-2.5,13,10],[-5.5,13.2,9]], info:"Supplies the transverse colon. Joins the IMA territory through the arc of Riolan and the marginal artery of Drummond."});
 add({id:"midcolicL", name:"Middle colic, left branch → marginal artery of Drummond", sys:"art", r:0.12, parent:"midcolic", pts:[[0.4,13.3,9.2],[3,13.2,10],[6,13.4,9],[8,11.6,7],[8.3,8,6],[7.8,4,5.8],[5.6,2.6,5.6]], info:"The marginal artery of Drummond runs along the colon, linking SMA and IMA territories."});
 add({id:"riolan", name:"Arc of Riolan", sys:"art", r:0.12, parent:"midcolic", collateral:true, pts:[[0.6,14,7.2],[2.5,12.8,5.8],[4.6,11.4,5.2],[5.6,10.6,5.1]], info:"Central SMA–IMA collateral (middle colic ↔ left colic). Enlarges when the IMA or SMA origin is occluded."});
 add({id:"rcolic", name:"Right colic artery", sys:"art", r:0.15, parent:"sma", pts:[[0.2,11.5,7.4],[-3,11,6.8],[-6.5,11.5,6]], info:"Retroperitoneal; supplies the right colon and hepatic flexure."});
-add({id:"ileocolic", name:"Ileocolic artery", sys:"art", r:0.2, parent:"sma", pts:[[-1.2,5,7.6],[-4,4,6.8],[-6,3,6]], info:"Terminal SMA branch: terminal ileum, cecum, appendix. Angiodysplasia favours cecum/ascending colon."});
+add({id:"ileocolic", name:"Ileocolic artery", sys:"art", r:0.2, parent:"sma", pts:[[-1.2,5,7.6],[-4,4,6.8],[-6,3,6]], info:"Terminal SMA branch: terminal ileum, caecum, appendix. Angiodysplasia favours caecum/ascending colon."});
 add({id:"jej1", name:"Jejunal branches", sys:"art", r:0.12, parent:"sma", pts:[[0.55,12.5,7.2],[3.5,11.5,8.5],[5,9.5,8.4]], info:"Small bowel branches arise from the left side of the SMA."});
 add({id:"jej2", name:"Ileal branches", sys:"art", r:0.12, parent:"sma", pts:[[0.2,9.8,7.5],[3,8,8.6],[4,5.5,8.6]], info:"Small bowel branches."});
 // renal, IMA
@@ -83,7 +83,7 @@ add({id:"lrenal", level:"L1–L2 disc", name:"Left renal artery", sys:"art", r:0
 add({id:"ima", level:"L3", name:"Inferior mesenteric artery (IMA)", sys:"art", r:0.22, parent:"aorta_ab", pts:[[1.2,9,3.4],[2.2,8.4,5],[3,7.6,5.6]], info:"Left anterior aorta at L3. Gives left colic, sigmoid arteries, ends as superior rectal. Common source of type II endoleak after EVAR.", cath:"C2 / SOS"});
 add({id:"lcolic", name:"Left colic artery", sys:"art", r:0.14, parent:"ima", pts:[[3,7.6,5.6],[5,9.5,5.2],[6.6,11.4,5]], info:"Supplies the descending colon."});
 add({id:"sigmoid", name:"Sigmoid arteries", sys:"art", r:0.13, parent:"ima", pts:[[3,7.6,5.6],[4,5,6],[4.6,2.4,5.6]], info:"Variable number, in the sigmoid mesocolon."});
-add({id:"suprectal", name:"Superior rectal (hemorrhoidal) artery", sys:"art", r:0.15, parent:"ima", pts:[[3,7.6,5.6],[2.2,4,5.2],[1,0,4.4],[0.3,-4,3.4]], info:"IMA termination; upper rectum. Hemorrhoid embolization: coil (or particle) its distal branches. Collateral with middle rectal via internal iliac arcades."});
+add({id:"suprectal", name:"Superior rectal (haemorrhoidal) artery", sys:"art", r:0.15, parent:"ima", pts:[[3,7.6,5.6],[2.2,4,5.2],[1,0,4.4],[0.3,-4,3.4]], info:"IMA termination; upper rectum. Haemorrhoid embolisation: coil (or particle) its distal branches. Collateral with middle rectal via internal iliac arcades."});
 [12,9].forEach((y,k)=>{ ["r","l"].forEach(s=>{ const sx = s==="r"?-1:1; add({id:s+"lumb"+k, name:(s==="r"?"Right":"Left")+" lumbar artery ("+(k?"L3":"L2")+")", sys:"art", r:0.1, parent:"aorta_ab", pts:[[0.45+sx*0.3,y,2.5],[sx*1.8,y,1.6],[sx*2.9,y,-0.2]], info:"Lumbar arteries arise posteriorly from the aorta. With the IMA, they are the usual source of type II endoleak."}); }); });
 // iliacs (right then left)
 add({id:"rcia", name:"Right common iliac artery", sys:"art", r:0.5, parent:"aorta_ab", pts:[[0.4,6,3.3],[-1.6,3.8,3.5],[-3.6,1.2,3.6]], info:"Crosses in front of the left common iliac vein near the confluence: May-Thurner compression."});
@@ -98,11 +98,11 @@ bi({id:"latsac", name:"lateral sacral artery", sys:"art", r:0.1, parent:"pdiv", 
 bi({id:"iglut", name:"inferior gluteal artery", sys:"art", r:0.17, parent:"adiv", pts:[[-4.6,-4,2],[-5.2,-6,0.4],[-6.2,-8,-1.2]], info:"Anterior division."});
 bi({id:"obt", name:"obturator artery", sys:"art", r:0.13, parent:"adiv", hideIn:["corona"], pts:[[-4.55,-3.4,1.9],[-5.6,-5,3],[-5.4,-8,3.6]], info:"Anterior division in standard anatomy; runs to the obturator foramen. Possible prostatic artery origin."});
 bi({id:"ipud", name:"internal pudendal artery", sys:"art", r:0.14, parent:"adiv", pts:[[-4.6,-4,2],[-4.2,-7,1],[-3.4,-10,1.8]], info:"Anterior division. A frequent bleeding source in pelvic trauma. Possible prostatic artery origin."});
-bi({id:"uterine", name:"uterine / prostatic artery", sys:"art", r:0.12, parent:"adiv", pts:[[-4.55,-3.6,2.1],[-3,-4.4,3.4],[-1.4,-4,3.8]], info:"Variable origin; identify by territory. UAE: particles for fibroids, Gelfoam for PPH; end-point near-stasis; risk ovarian nontarget embolization. PAE: prostatic artery may arise from superior vesical, internal pudendal, obturator or internal iliac.", cath:"Microcatheter (superselective)"});
+bi({id:"uterine", name:"uterine / prostatic artery", sys:"art", r:0.12, parent:"adiv", pts:[[-4.55,-3.6,2.1],[-3,-4.4,3.4],[-1.4,-4,3.8]], info:"Variable origin; identify by territory. UAE: particles for fibroids, Gelfoam for PPH; end-point near-stasis; risk ovarian nontarget embolisation. PAE: prostatic artery may arise from superior vesical, internal pudendal, obturator or internal iliac.", cath:"Microcatheter (superselective)"});
 bi({id:"corona", name:"obturator artery from external iliac (corona mortis)", sys:"art", r:0.13, parent:"eia", variant:"corona", pts:[[-6.8,-4.6,4.8],[-6.4,-5.8,4.2],[-5.4,-8,3.6]], lpts:[[6.8,-4.6,4.8],[6.4,-5.8,4.2],[5.4,-8,3.6]], info:"\"Crown of death\": obturator artery arising from the external iliac. Important in pelvic trauma and surgical/IR planning."});
 bi({id:"infepi", name:"inferior epigastric artery", sys:"art", r:0.13, parent:"eia", pts:[[-7.0,-4.9,4.9],[-6.2,-3,6.6],[-5.4,2,8.8],[-4.6,10,10]], lpts:[[7.0,-4.9,4.9],[6.2,-3,6.6],[5.4,2,8.8],[4.6,10,10]], info:"From the distal EIA; anastomoses with the superior epigastric (pathway of Winslow). Mark it on US before paracentesis."});
 bi({id:"dcia", name:"deep circumflex iliac artery", sys:"art", r:0.1, parent:"eia", pts:[[-6.9,-4.7,4.8],[-8.4,-4,4],[-9.4,-1.6,3]], lpts:[[6.9,-4.7,4.8],[8.4,-4,4],[9.4,-1.6,3]], info:"Anastomoses with the iliolumbar (internal iliac)."});
-bi({id:"cfa", name:"common femoral artery", sys:"art", r:0.4, parent:"eia", pts:[[-7.1,-5.2,5],[-7.4,-8,5.2],[-7.6,-11,5]], info:"Most common arterial access. Puncture over the inferomedial femoral head: a hard backstop for compression, and artery beside nerve. Too high → retroperitoneal hematoma; too low → AV fistula (vein runs deep to artery). NAVL lateral→medial.", cath:"Access site"});
+bi({id:"cfa", name:"common femoral artery", sys:"art", r:0.4, parent:"eia", pts:[[-7.1,-5.2,5],[-7.4,-8,5.2],[-7.6,-11,5]], info:"Most common arterial access. Puncture over the inferomedial femoral head: a hard backstop for compression, and less overlap of vein and artery than lower down. Too high → retroperitoneal haematoma; too low → AV fistula (vein runs deep to artery). NAVL lateral→medial.", cath:"Access site"});
 bi({id:"pfa", name:"profunda femoris artery", sys:"art", r:0.3, parent:"cfa", pts:[[-7.6,-11,5],[-8.3,-12.5,3.6],[-8.6,-17,2.4],[-8.4,-24,2]], info:"Posterior CFA branch; medial and posterior thigh and proximal femur via medial and lateral circumflex femoral arteries."});
 bi({id:"sfa", name:"superficial femoral artery", sys:"art", r:0.3, parent:"cfa", pts:[[-7.6,-11,5],[-7.4,-16,4.6],[-6.8,-24,3.4],[-6.2,-30,1.6],[-6,-33,0]], info:"Runs in the adductor canal (avoid balloon-expandable stents here: external compression), exits the adductor hiatus to become the popliteal. TASC-II femoropopliteal classes A–D."});
 bi({id:"pop", name:"popliteal artery", sys:"art", r:0.28, parent:"sfa", pts:[[-6,-33,0],[-6,-36,-1.2],[-6.1,-39,-1.2]], info:"Behind the knee (a joint: prefer self-expanding stents). Divides below popliteus into the anterior tibial and tibioperoneal trunk."});
@@ -115,9 +115,9 @@ bi({id:"pta", name:"posterior tibial artery", sys:"art", r:0.15, parent:"tpt", p
 /* Veins (central → peripheral) */
 add({id:"ivc", name:"Inferior vena cava", sys:"vein", r:0.9, parent:null, pts:[[-1.2,3,2],[-1.8,8,2.2],[-2.2,13.6,2.4],[-2.4,18,3],[-2.6,24,3.4],[-2.4,29,4]], info:"Cavogram (20 cc/s for 30 cc, pigtail) before any filter. Filter just below the lowest renal vein. Most filters fit <28–30 mm; megacava >30 mm → Bird's Nest (≤40 mm, permanent) or bilateral iliac filters.", cath:"Pigtail for cavogram"});
 add({id:"svc", name:"Superior vena cava (via right atrium)", sys:"vein", r:0.8, parent:"ivc", pts:[[-2.4,29,4],[-2.4,34,4.2],[-2.4,38,4.2],[-2.6,42,4.4],[-2.8,46,4.6]], info:"SVC syndrome: malignancy, catheter thrombosis, fibrosing mediastinitis. CT clue: hot segment IVa via vein of Sappey. Often stented, may need jugular + femoral access."});
-add({id:"azygos", name:"Azygos vein", sys:"vein", r:0.28, parent:"svc", pts:[[-2.6,43,4.4],[-1.6,43,3],[-1,40,1.4],[-0.9,30,1],[-0.8,16,0.6]], info:"Receives esophageal varices (coronary vein → azygos/hemiazygos) (gastric fundal varices are sometimes listed here, but they usually drain via a gastrorenal shunt to the left renal vein). IVC interruption with azygos continuation: polysplenia, congenital heart disease."});
+add({id:"azygos", name:"Azygos vein", sys:"vein", r:0.28, parent:"svc", pts:[[-2.6,43,4.4],[-1.6,43,3],[-1,40,1.4],[-0.9,30,1],[-0.8,16,0.6]], info:"Receives oesophageal varices (coronary vein → azygos/hemiazygos) (gastric fundal varices are sometimes listed here, but they usually drain via a gastrorenal shunt to the left renal vein). IVC interruption with azygos continuation: polysplenia, congenital heart disease."});
 bi({id:"brv", name:"brachiocephalic vein", sys:"vein", r:0.5, parent:"svc", parentBi:false, pts:[[-2.8,46,4.6],[-3.6,50,4.4],[-4.4,52.4,4.2]], lpts:[[-2.8,46,4.6],[0,48.8,5.4],[3,51,5],[4.4,52.4,4.2]], info:"Left brachiocephalic crosses in front of the arch branches. The subclavian/brachiocephalic confluence is the usual residual stenosis site in Paget-Schroetter."});
-bi({id:"ij", name:"internal jugular vein", sys:"vein", r:0.45, parent:"brv", pts:[[-4.4,52.4,4.2],[-3.6,57,4.4],[-3.4,63,4]], info:"Preferred vein for central lines, tunneled catheters and ports (IR), and the route for TIPS and transjugular liver biopsy. Right IJ also used for left varicocele embolization.", cath:"Access site"});
+bi({id:"ij", name:"internal jugular vein", sys:"vein", r:0.45, parent:"brv", pts:[[-4.4,52.4,4.2],[-3.6,57,4.4],[-3.4,63,4]], info:"Preferred vein for central lines, tunnelled catheters and ports (IR), and the route for TIPS and transjugular liver biopsy. Right IJ also used for left varicocele embolisation.", cath:"Access site"});
 bi({id:"subv", name:"subclavian vein", sys:"vein", r:0.4, parent:"brv", pts:[[-4.4,52.4,4.2],[-7,53.4,3.6],[-9.5,52.6,3]], info:"Paget-Schroetter: compression and effort thrombosis at the thoracic inlet in muscular young men. Thrombolysis, then surgical decompression; avoid stents. Surgeons often place ports via the subclavian."});
 bi({id:"axv", name:"axillary vein", sys:"vein", r:0.34, parent:"subv", pts:[[-9.5,52.6,3],[-12.4,50.6,2.6],[-13.6,48.2,2.4]], info:"Formed by the basilic vein joining the brachial veins at the lower border of teres major; becomes the subclavian vein at the outer border of the 1st rib."});
 bi({id:"basilic", name:"basilic vein", sys:"vein", r:0.22, parent:"axv", pts:[[-13.6,48.2,2.4],[-13.4,42,2.6],[-14,34,2.8]], info:"First choice for PICC: medial and superficial to the brachial veins. Brachial veins risk the median nerve. Avoid PICCs in CKD patients who may need a fistula.", cath:"PICC access"});
@@ -126,7 +126,7 @@ add({id:"rhv", name:"Right hepatic vein", sys:"vein", r:0.42, parent:"ivc", pts:
 add({id:"mhv", name:"Middle hepatic vein", sys:"vein", r:0.3, parent:"ivc", pts:[[-2.6,25,3.6],[-3.2,23.6,4.6],[-4,21,6]], info:"Hepatic venous outflow."});
 add({id:"lhv", name:"Left hepatic vein", sys:"vein", r:0.28, parent:"ivc", pts:[[-2.5,25.2,3.6],[-1,24.4,4.8],[0.5,22,6.5]], info:"Smaller and more variable than the right hepatic vein."});
 add({id:"rrv", name:"Right renal vein", sys:"vein", r:0.34, parent:"ivc", pts:[[-2.2,13.8,2.4],[-4,13.4,1.6],[-6,13,0.8]], info:"Short; drains directly into the IVC."});
-add({id:"lrv", name:"Left renal vein (pre-aortic)", sys:"vein", r:0.32, parent:"ivc", hideIn:["retro"], pts:[[-2.2,14,2.6],[-1,14.4,3.6],[0.4,14.7,5],[1.6,14.4,4.6],[3.6,13.8,2.6],[6.2,13.2,0.8]], info:"Crosses between the aorta (behind) and SMA (in front): nutcracker syndrome when compressed (hematuria, pain, orthostatic proteinuria, pelvic congestion, varicocele). Receives the left gonadal vein at an acute angle (left varicocele, pelvic congestion)."});
+add({id:"lrv", name:"Left renal vein (pre-aortic)", sys:"vein", r:0.32, parent:"ivc", hideIn:["retro"], pts:[[-2.2,14,2.6],[-1,14.4,3.6],[0.4,14.7,5],[1.6,14.4,4.6],[3.6,13.8,2.6],[6.2,13.2,0.8]], info:"Crosses between the aorta (behind) and SMA (in front): nutcracker syndrome when compressed (haematuria, pain, orthostatic proteinuria, pelvic congestion, varicocele). Receives the left gonadal vein at an acute angle (left varicocele, pelvic congestion)."});
 add({id:"lrv_retro", name:"Retroaortic left renal vein (variant)", sys:"vein", r:0.28, parent:"ivc", variant:"retro", variant2:"circum", pts:[[-2.2,10.2,2.2],[0.5,10.6,1.9],[3,11.4,1.6],[6.2,12.8,0.6]], info:"Retroaortic LRV (2–7%) passes behind the aorta and joins the IVC lower than the right renal vein. In a circumaortic LRV (2–10%) both this limb and the normal pre-aortic limb exist. Place the filter below the lowest renal vein."});
 add({id:"livc", name:"Left IVC (duplication variant)", sys:"vein", r:0.6, parent:"lrv", variant:"dup", pts:[[3.6,13.8,2.6],[2.8,10,2.2],[2.6,5,2.2],[3.6,0.6,2.4]], info:"Duplicated IVC: the left IVC drains into the left renal vein. Filter above the confluence or one in each IVC. Clue on cavography: no inflow from the contralateral iliac vein."});
 add({id:"rgonv", name:"Right gonadal vein", sys:"vein", r:0.13, parent:"ivc", pts:[[-1.9,10,2.3],[-3.4,4,3],[-5,-4,4]], info:"Drains directly into the IVC, entering obliquely (an acute angle), so reflux is less common than on the left."});
@@ -137,17 +137,17 @@ bi({id:"eiv", name:"external iliac vein", sys:"vein", r:0.45, parent:"civ", pts:
 bi({id:"cfv", name:"common femoral vein", sys:"vein", r:0.42, parent:"eiv", pts:[[-6,-6.4,4.6],[-6.2,-9,4.8],[-6.3,-11.5,4.6],[-6.6,-14,3.6]], info:"Medial to the CFA (NAVL). Below the standard puncture level the vein runs deep to the artery → risk of AV fistula with a low arterial stick. Access for IVC filters (right CFV), varicocele (right CFV for a left varicocele), BRTO.", cath:"Access site"});
 /* Portal (central → peripheral) */
 add({id:"pv", name:"Main portal vein", sys:"portal", r:0.55, parent:null, pts:[[-1.2,16,6],[-2.4,18.2,5.6],[-3.4,20,5]], info:"Formed by SMV + splenic vein. Normal liver gets most blood from the portal vein; HCC from the hepatic artery. Portal vein thrombosis contraindicates TACE (not TARE). Confirm patency before TIPS."});
-add({id:"rpv", name:"Right portal vein", sys:"portal", r:0.38, parent:"pv", pts:[[-3.4,20,5],[-5,20.6,4.4],[-6.8,20.8,3.6]], info:"TIPS target (from the right hepatic vein). Usual target for portal vein embolization before right hepatectomy (the future liver remnant hypertrophies)."});
+add({id:"rpv", name:"Right portal vein", sys:"portal", r:0.38, parent:"pv", pts:[[-3.4,20,5],[-5,20.6,4.4],[-6.8,20.8,3.6]], info:"TIPS target (from the right hepatic vein). Usual target for portal vein embolisation before right hepatectomy (the future liver remnant hypertrophies)."});
 add({id:"lpv", name:"Left portal vein", sys:"portal", r:0.3, parent:"pv", pts:[[-3.4,20,5],[-2.4,21.6,5.6],[-0.8,22.2,6]], info:"Gives the paraumbilical vein (caput medusae collateral)."});
 add({id:"smv", name:"Superior mesenteric vein", sys:"portal", r:0.4, parent:"pv", pts:[[-1.2,16,6],[-0.8,13.4,6.8],[-1.4,9,7.4],[-2.4,4,7.4]], info:"Lies to the right of the SMA. Mesenteric varices: SMV/IMV → iliac veins."});
 add({id:"splv", name:"Splenic vein", sys:"portal", r:0.35, parent:"pv", pts:[[-1.2,16,6],[0.4,16.4,5.6],[3.4,17,4.8],[6,18.4,3.2],[8.2,19.2,1.6]], info:"Gastric fundal varices are often misdrawn as splenic vein → azygos; they usually drain through a gastrorenal shunt to the left renal vein, which is why BRTO goes in from the left renal vein."});
-add({id:"imv", name:"Inferior mesenteric vein", sys:"portal", r:0.2, parent:"splv", pts:[[2.8,16.9,4.9],[3.4,12,5],[3.2,6,5],[1.4,-2,4.6]], info:"Hemorrhoids: IMV → inferior hemorrhoidal veins."});
-add({id:"coronary", name:"Coronary (left gastric) vein", sys:"portal", r:0.17, parent:"splv", collateral:true, pts:[[0.4,16.4,5.6],[1.4,19.4,5.6],[1.8,23,4],[1.4,26,2.4],[-0.9,28,1]], info:"Esophageal varices: coronary vein → azygos/hemiazygos. Most important portosystemic collateral to know."});
+add({id:"imv", name:"Inferior mesenteric vein", sys:"portal", r:0.2, parent:"splv", pts:[[2.8,16.9,4.9],[3.4,12,5],[3.2,6,5],[1.4,-2,4.6]], info:"Haemorrhoids: IMV → inferior haemorrhoidal veins."});
+add({id:"coronary", name:"Coronary (left gastric) vein", sys:"portal", r:0.17, parent:"splv", collateral:true, pts:[[0.4,16.4,5.6],[1.4,19.4,5.6],[1.8,23,4],[1.4,26,2.4],[-0.9,28,1]], info:"Oesophageal varices: coronary vein → azygos/hemiazygos. Most important portosystemic collateral to know."});
 add({id:"paraumb", name:"Paraumbilical vein", sys:"portal", r:0.11, parent:"lpv", collateral:true, pts:[[-0.8,22.2,6],[-0.6,16,9.2],[0,6,10.4]], info:"Caput medusae: umbilical vein → epigastric veins."});
 add({id:"grshunt", name:"Gastrorenal shunt", sys:"portal", r:0.2, parent:"splv", collateral:true, pts:[[5.6,18.2,3.4],[5.4,16.4,2.4],[4.6,14.2,2.4]], info:"Spontaneous shunt from gastric varices to the left renal vein. Required for BRTO: balloon in the shunt outflow (via LRV), sclerosant upstream, balloon left 4–24 h."});
 /* Lymphatics */
-add({id:"cchyli", name:"Cisterna chyli", sys:"lymph", r:0.55, parent:null, pts:[[-0.6,11,1.9],[-0.6,15,2]], info:"Seen at L1–L3 after intranodal lipiodol (5 mL per leg + 20 mL saline). Punctured directly with a long 21 G needle for thoracic duct embolization."});
-add({id:"tduct", name:"Thoracic duct", sys:"lymph", r:0.15, parent:"cchyli", pts:[[-0.6,15,2],[-0.4,22,1.4],[0,32,1.4],[1,42,1.8],[2,50,2.4],[3.2,54,3.4],[4.2,52.8,4]], info:"Carries 1–2 L/day; empties at the left venous angle (IJ/subclavian). TDE: coil the duct then glue 1:1 with lipiodol. If the IVC was crossed, glue may embolize to the pulmonary arteries."});
+add({id:"cchyli", name:"Cisterna chyli", sys:"lymph", r:0.55, parent:null, pts:[[-0.6,11,1.9],[-0.6,15,2]], info:"Seen at L1–L3 after intranodal lipiodol (5 mL per leg + 20 mL saline). Punctured directly with a long 21 G needle for thoracic duct embolisation."});
+add({id:"tduct", name:"Thoracic duct", sys:"lymph", r:0.15, parent:"cchyli", pts:[[-0.6,15,2],[-0.4,22,1.4],[0,32,1.4],[1,42,1.8],[2,50,2.4],[3.2,54,3.4],[4.2,52.8,4]], info:"Carries 1–2 L/day; empties at the left venous angle (IJ/subclavian). TDE: coil the duct then glue 1:1 with lipiodol. If the IVC was crossed, glue may embolise to the pulmonary arteries."});
 bi({id:"lumbtrunk", name:"lumbar lymphatic trunk", sys:"lymph", r:0.12, parent:"cchyli", parentBi:false, pts:[[-0.6,11,1.9],[-2,6,1.8],[-3.4,0,2.2]], info:"Drains the legs and pelvis into the cisterna chyli."});
 /* Nerves (for NAVL) */
 bi({id:"fnerve", name:"femoral nerve", sys:"nerve", r:0.14, parent:null, pts:[[-8.5,-4,4],[-8.7,-8,5],[-8.9,-12,4.6]], info:"Most lateral in NAVL. At the femoral head level the artery and nerve lie side by side."});
@@ -181,7 +181,7 @@ const BONES = [ // tubes
 /* ---------- tours ---------- */
 const TOURS = {
  landmarks:{t:"Aortic landmarks top to bottom", ids:["aorta_th","rbronch","celiac","sma","lrenal","ima","rcia"]},
- celiac:{t:"Celiac axis piece by piece", ids:["celiac","lga","splenic","dpanc","pmagna","lgea","cha","gda","spda","rgea","pha","rha","cystic","lha"]},
+ celiac:{t:"Coeliac axis piece by piece", ids:["celiac","lga","splenic","dpanc","pmagna","lgea","cha","gda","spda","rgea","pha","rha","cystic","lha"]},
  mesenteric:{t:"SMA, IMA and their collaterals", ids:["sma","ipda","midcolic","riolan","midcolicL","rcolic","ileocolic","ima","lcolic","sigmoid","suprectal"]},
  pelvis:{t:"Pelvis: internal and external iliac", ids:["rcia","riia","rpdiv","riliolumb","rlatsac","rsglut","radiv","riglut","robt","ripud","ruterine","reia","rinfepi","rdcia","rcfa"]},
  leg:{t:"Leg runoff", ids:["rcfa","rpfa","rsfa","rpop","rata","rdp","rtpt","rper","rpta"]},
@@ -212,7 +212,7 @@ window.IRAnat = { ready(){
   if (anatP) return anatP;
   anatP = new Promise((res, rej)=>{
     if (applyAnat()) return res(window.IR_ANAT);
-    const s = document.createElement("script"); s.src = "js/anatomy_meshes.js?v=17"; s.async = true;
+    const s = document.createElement("script"); s.src = "js/anatomy_meshes.js" + (document.documentElement.dataset.v ? "?v=" + document.documentElement.dataset.v : ""); s.async = true;
     s.onload = ()=> applyAnat() ? res(window.IR_ANAT) : (anatP = null, rej(new Error("3D mesh data missing")));
     s.onerror = ()=>{ s.remove(); anatP = null; rej(new Error("3D mesh data failed to load")); };
     document.head.appendChild(s);
@@ -270,7 +270,7 @@ function mount(host, opts){
   if (!window.THREE) { host.innerHTML = '<p class="warn">Three.js did not load (lib/three.min.js).</p>'; return; }
   if (R && R.host === host) { if (opts && opts.focus) focus(opts.focus); return; }
   if (R) destroy();
-  host.innerHTML = UI();
+  host.innerHTML = UI(); const walk = opts && opts.walk; if (walk) host.querySelector(".x3").classList.add("walk");
   const stage = host.querySelector(".x3-stage");
   const W = () => stage.clientWidth, H = () => stage.clientHeight;
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
@@ -281,7 +281,7 @@ function mount(host, opts){
   const scene = new THREE.Scene(); scene.environment = studioEnv(renderer);
   const camera = new THREE.PerspectiveCamera(36, W()/H(), 0.1, 2000);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.rotateSpeed = 0.7; controls.minDistance = 8; controls.maxDistance = 260;
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.rotateSpeed = 0.7; controls.minDistance = 8; controls.maxDistance = 900;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3240, 0.55));
   const key = new THREE.DirectionalLight(0xfff4e6, 1.1); key.position.set(30, 60, 80); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.6); rim.position.set(-40, 10, -60); scene.add(rim);
@@ -329,7 +329,7 @@ function mount(host, opts){
   // BoxGeometry face order: +x, -x, +y, -y, +z, -z  →  patient Left, Right, Superior, Inferior, Anterior, Posterior
   gScene.add(cube);
 
-  R = {host, stage, renderer, scene, camera, controls, groups, byId, pickables, sel:null, hover:null, variants:new Set(), raf:0, anim:null, quiz:null, tour:null, route:null, dsa:false, gScene, gCam, clip:null, labels:true};
+  R = {host, stage, renderer, scene, camera, controls, groups, byId, pickables, sel:null, hover:null, variants:new Set(), raf:0, anim:null, quiz:null, tour:null, route:null, dsa:false, gScene, gCam, clip:null, labels:true, apart:0, pad:0};
   applyVariants(); wireUI(host);
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); const tip = host.querySelector(".x3-tip");
   function pick(ev){
@@ -355,17 +355,32 @@ function mount(host, opts){
     if (p && !R.quiz) { tip.style.display="block"; tip.textContent = v ? v.name : p.ctx; tip.style.left = (e.clientX-r.left+14)+"px"; tip.style.top = (e.clientY-r.top+10)+"px"; renderer.domElement.style.cursor = v ? "pointer" : "default"; }
     else { tip.style.display="none"; renderer.domElement.style.cursor="grab"; }
   });
-  const ro = new ResizeObserver(()=>{ renderer.setSize(W(), H()); camera.aspect = W()/H(); camera.updateProjectionMatrix(); });
-  ro.observe(stage); R.ro = ro;
-  view("ap", true);
+  const frame = ()=>{ renderer.setSize(W(), H()); camera.aspect = W()/H(); R.pad = walk || W() < 760 ? 0 : 374; if (R.pad) camera.setViewOffset(W(), H(), R.pad/2, 0, W(), H()); else camera.clearViewOffset(); camera.updateProjectionMatrix(); if (R.apart) setApart(R.apart); };
+  const ro = new ResizeObserver(frame); ro.observe(stage); R.ro = ro; frame();
+  if (walk) { R.walk = {t:walk.t, ids:walk.ids.filter(id=>byId[id])}; const gh = host.querySelector("[data-bghost]"); gh.checked = true; gh.dispatchEvent(new Event("change")); const sb = document.createElement("button"); sb.textContent = "Solid bones"; sb.setAttribute("aria-pressed", "false"); sb.onclick = ()=>{ gh.checked = !gh.checked; gh.dispatchEvent(new Event("change")); sb.setAttribute("aria-pressed", String(!gh.checked)); sb.classList.toggle("on", !gh.checked); }; host.querySelector(".x3-views").append(sb); overview(true); } else view("ap", true);
   (function loop(){ R.raf = requestAnimationFrame(loop); step(); controls.update(); render(); })();
   if (opts && opts.focus) setTimeout(()=>focus(opts.focus), 60);
+}
+/* ----- inside a lesson: all vessels of the topic at once, then one after the other ----- */
+function overview(instant){
+  const w = R.walk, box = new THREE.Box3(); R.sel = null; R.at = -1; w.ids.forEach(id=>{ const v = R.byId[id]; if (v.hidden && v.variant) { R.variants.add(v.variant); applyVariants(); } box.expandByPoint(v.pts3[0]); v.pts3.forEach(p=>box.expandByPoint(p)); });
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), f = Math.tan(R.camera.fov*Math.PI/360), d = w.plain ? Math.max(s.y/2/f*.74, s.x/2/f/R.camera.aspect*.95, 9)*1.12 + s.z/2 : Math.max(s.y/2/f, s.x/2/f/Math.max(.5, R.camera.aspect), 11)*1.3 + s.z/2, dir = new THREE.Vector3(.16,.07,1).normalize();
+  /* the card covers the lower left: look a little lower and to the left, so the vessels stand clear of it */
+  if (!w.plain) { c.x -= Math.min(.16, 150/R.stage.clientWidth)*d*f*R.camera.aspect; c.y -= .10*d*f; } const P = [[c.x+dir.x*d, c.y+dir.y*d, c.z+dir.z*d],[c.x,c.y,c.z]]; if (instant){ R.camera.position.set(...P[0]); R.controls.target.set(...P[1]); } else fly(P[0], P[1]);
+  refreshHighlight(); card();
+}
+function card(){
+  const w = R.walk, v = R.sel, i = R.at, el = R.host.querySelector(".x3-info"); tab("info");
+  if (!v) { el.innerHTML = `<h3>${w.t}</h3><p class="muted">${w.ids.length} vessels. Press one, or walk through them.</p>`; }
+  const nav = document.createElement("div"); nav.className = "row walkrow"; nav.innerHTML = `<button class="rbtn small" data-w="-1"${i<0?" disabled":""}>${i===0?"All of them":"Back"}</button><button class="rbtn small primary" data-w="1">${i<0?"Start":i>=w.ids.length-1?"All of them":"Next"}</button><span>${i<0?"":i+1+" of "+w.ids.length}</span>`;
+  nav.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{ const n = i + +b.dataset.w; if (n<0 || n>=w.ids.length) overview(); else select(w.ids[n], true); const f = R.host.querySelector('.walkrow [data-w="'+b.dataset.w+'"]'); if (f && !f.disabled) f.focus({preventScroll:true}); });
+  el.append(nav);
 }
 function render(){
   const r = R.renderer, w = R.stage.clientWidth, h = R.stage.clientHeight;
   r.setViewport(0,0,w,h); r.setScissorTest(false); r.clear(); r.render(R.scene, R.camera);
   // gizmo
-  const s = 86; r.clearDepth(); r.setScissorTest(true); r.setScissor(14, 14, s, s); r.setViewport(14, 14, s, s);
+  if (R.plain || R.walk && R.walk.plain) return; const s = R.walk ? 70 : 86, gx = R.walk ? w - s - 12 : 14, gy = R.walk ? h - s - 10 : 14; r.clearDepth(); r.setScissorTest(true); r.setScissor(gx, gy, s, s); r.setViewport(gx, gy, s, s);
   const dir = new THREE.Vector3().subVectors(R.camera.position, R.controls.target).normalize().multiplyScalar(5.2);
   R.gCam.position.copy(dir); R.gCam.up.copy(R.camera.up); R.gCam.lookAt(0,0,0); r.render(R.gScene, R.gCam); r.setScissorTest(false);
   updateLabels();
@@ -392,17 +407,17 @@ const ICON = {
   info:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg>',
   search:'<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>'
 };
-const CREDIT = "Bones, organs and major vessels: BodyParts3D © DBCLS, CC BY-SA 2.1 JP. Branches: schematic models built for this atlas.";
+const CREDIT = "Bones, organs and major vessels: BodyParts3D © DBCLS, CC BY-SA 2.1 JP. Branches: schematic, drawn for this course. For education only, not clinical advice.", credit = () => window.IRReport ? `${CREDIT} <a class="report" href="${window.IRReport("explorer", "3D vascular anatomy")}">Report an error</a>` : CREDIT;
 function UI(){
   const tours = Object.entries(TOURS).map(([k,t])=>`<option value="${k}">${t.t}</option>`).join("");
   const targ = V.filter(v=>["art","vein","portal"].includes(v.sys)).sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<option value="${v.id}">${v.name}</option>`).join("");
   const sw = (attr, label, on) => `<label class="sw"><span>${label}</span><input type="checkbox" ${attr} ${on?"checked":""}><i></i></label>`;
   return `<div class="x3">
   <div class="x3-stage"><div class="x3-tip"></div><svg class="x3-lab"></svg>
-    <div class="x3-views seg" role="group" aria-label="View">${[["ap","Front"],["lat","Side"],["obl","Oblique"],["chest","Chest"],["abd","Abdomen"],["pelvis","Pelvis"],["leg","Legs"]].map(([k,l])=>`<button data-view="${k}">${l}</button>`).join("")}</div>
+    <div class="x3-views seg" role="group" aria-label="View" data-sideways>${[["ap","Front"],["lat","Side"],["obl","Oblique"],["chest","Chest"],["abd","Abdomen"],["pelvis","Pelvis"],["leg","Legs"]].map(([k,l])=>`<button data-view="${k}">${l}</button>`).join("")}</div>
     <div class="x3-quizbar" hidden></div>
     <div class="x3-legend"><span class="dot art"></span>Artery<span class="dot vein"></span>Vein<span class="dot portal"></span>Portal<span class="dot lymph"></span>Lymph</div>
-    <div class="x3-credit">${CREDIT}</div>
+    <div class="x3-foot"><div class="x3-apart"><button type="button" data-pull="0">Together</button><input type="range" min="0" max="100" value="0" data-apart aria-label="Take the body apart: skeleton, veins, arteries, portal veins and organs side by side"><button type="button" data-pull="1">Apart</button></div><p class="x3-credit">${credit()}</p></div>
   </div>
   <aside class="x3-side glass" aria-label="Explorer panel">
     <button class="x3-grip" type="button" aria-expanded="false" aria-controls="x3-scroll"><i class="bar"></i><span class="gname">Tap a vessel to inspect it</span><span class="gact">Details</span></button>
@@ -437,7 +452,7 @@ function UI(){
       <div class="row"><button class="btn sm" data-act="route">Trace route</button><button class="btn sm ghost" data-act="clearroute">Clear</button></div>
       <div class="x3-routeinfo"></div>
     </section>
-    <p class="x3-credit-sheet">${CREDIT}</p>
+    <p class="x3-credit-sheet">${credit()}</p>
     </div>
   </aside></div>`;
 }
@@ -464,6 +479,9 @@ function wireUI(host){
   host.querySelector("[data-bghost]").addEventListener("change", e=>{ R.groups.bone.children.forEach(m=>{ if (m.userData.ghost) m.material = e.target.checked ? m.userData.ghost : m.userData.solid; }); applyClip(); });
   host.querySelectorAll("[data-var]").forEach(cb=>cb.addEventListener("change", ()=>{ cb.checked ? R.variants.add(cb.dataset.var) : R.variants.delete(cb.dataset.var); applyVariants(); }));
   host.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click", ()=>view(b.dataset.view)));
+  host.querySelectorAll("[data-pull]").forEach(b=>b.addEventListener("click", ()=>{ goApart(+b.dataset.pull, true); host.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("on", x.dataset.view==="ap")); }));
+  host.querySelector("[data-apart]").addEventListener("input", e=>{ R.move = null; const t = e.target.value/100; setApart(t); fly(...apartView(t), 260); host.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("on", x.dataset.view==="ap")); });
+  if (window.RadyTheme) RadyTheme.ranges(host);
   host.querySelectorAll("[data-cut]").forEach(b=>b.addEventListener("click", ()=>{ host.querySelectorAll("[data-cut]").forEach(x=>x.classList.toggle("on", x===b)); host.querySelector("[data-cutpos]").disabled = b.dataset.cut==="none"; applyClip(); }));
   host.querySelector("[data-cutpos]").addEventListener("input", applyClip);
   host.querySelector('[data-act="tour"]').addEventListener("click", ()=>startTour(host.querySelector(".x3-tours").value));
@@ -500,48 +518,63 @@ function setDSA(on){
   ["bone","organ","label"].forEach(k=>{ R.groups[k].visible = !on && R.host.querySelector(`[data-layer="${k}"]`).checked; });
   refreshHighlight();
 }
+/* ----- taking the body apart: every system moves to its own place (cm from where it belongs), in one row or, in a narrow window, in two ----- */
+const SYSTEMS = [["Skeleton",["bone","label"]],["Veins",["vein"]],["Arteries",["art"]],["Organs",["organ"]],["Portal veins, lymph",["portal","lymph","nerve"]]];
+const ROW = {at:[[-85,0],[-20,0],[45,0],[101,0],[101,-92]], y:-24, w:244, h:226}, ROWS = {at:[[-35,0],[-35,-190],[35,0],[35,-190],[35,-268]], y:-104, w:146, h:440};
+const freeAspect = () => Math.max(200, R.stage.clientWidth - R.pad)/Math.max(200, R.stage.clientHeight), layout = () => freeAspect() < .8 ? ROWS : ROW, place = sys => layout().at[SYSTEMS.findIndex(S=>S[1].includes(sys))];
+function setApart(t){ R.apart = t; const L = layout(); SYSTEMS.forEach((S,i)=>S[1].forEach(k=>R.groups[k].position.set(L.at[i][0]*t, L.at[i][1]*t, 0))); const s = R.host.querySelector("[data-apart]"); if (s && +s.value !== Math.round(t*100)) { s.value = Math.round(t*100); s.style.setProperty("--p", t*100+"%"); } }
+function apartView(t){ const L = layout(), P = regionView("ap"), f = 2*Math.tan(R.camera.fov*Math.PI/360), mix = (a, b) => a + (b-a)*t, d = Math.max(mix(150, 0), mix(66, L.w)/(f*freeAspect()), mix(97, L.h)/f), y = mix(P[1][1], L.y); return [[0, y, d], [0, y, P[1][2]]]; }
+/* moves smoothly to t; with look the camera follows, so that everything stays in sight */
+function goApart(t, look){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) setApart(t); else R.move = {t0:performance.now(), a:R.apart, b:t}; if (look) fly(...apartView(t), 1100); }
+const spot = (v, u) => v.curve.getPointAt(u).clone().add(R.groups[v.sys].position);
 function regionView(k){
   const T = yOf("T4"), L1 = yOf("L1"), L5 = yOf("L5");
   return {ap:[[0,(T+L5)/2-12,150],[0,(T+L5)/2-12,2]], lat:[[150,(T+L5)/2-8,2],[0,(T+L5)/2-8,2]], obl:[[95,(T+L5)/2,110],[0,(T+L5)/2-6,2]],
     chest:[[0,T,60],[0,T,2]], abd:[[0,L1+1,56],[0,L1+1,3]], pelvis:[[0,L5-8,58],[0,L5-8,2]], leg:[[0,-55,120],[0,-55,1]]}[k];
 }
-function view(k, instant){ const P = regionView(k); if (instant){ R.camera.position.set(...P[0]); R.controls.target.set(...P[1]); } else fly(P[0], P[1]); R.host.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===k)); }
+function view(k, instant){ const P = regionView(k); if (R.apart > 0 || R.move) { if (k === "ap") P.splice(0, 2, ...apartView(R.move ? R.move.b : R.apart)); else goApart(0); } if (instant){ R.camera.position.set(...P[0]); R.controls.target.set(...P[1]); } else fly(P[0], P[1]); R.host.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===k)); }
 function fly(pos, tgt, ms){
   const c = R.camera, t = R.controls.target;
   R.anim = {t0:performance.now(), ms:ms||900, p0:c.position.clone(), p1:new THREE.Vector3(...pos), q0:t.clone(), q1:new THREE.Vector3(...tgt)};
 }
 function step(){
-  const a = R.anim;
+  const a = R.anim, mv = R.move; if (mv) { const k = Math.min(1, (performance.now()-mv.t0)/1100), e = k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; if (k>=1) R.move = null; setApart(mv.a + (mv.b-mv.a)*e); }
   if (a) { const k = Math.min(1,(performance.now()-a.t0)/a.ms), e = k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     R.camera.position.lerpVectors(a.p0,a.p1,e); R.controls.target.lerpVectors(a.q0,a.q1,e); if (k>=1) R.anim = null; }
   if (R.route && R.route.k < 1) { R.route.k = Math.min(1, (performance.now()-R.route.t0)/2800); const n = Math.floor(R.route.count*R.route.k); R.route.mesh.geometry.setDrawRange(0, n*6*8); R.route.tip.position.copy(R.route.curve.getPointAt(R.route.k)); }
   const pulse = 0.5+0.5*Math.sin(performance.now()/260);
   if (R.sel && !R.dsa) R.sel.mats.forEach(m=>m.emissive.setRGB(0.32*pulse+0.18, 0.26*pulse+0.14, 0.04));
 }
-function short(v){ const twin = /^[rl]/.test(v.id) && R && R.byId[(v.id[0]==='r'?'l':'r')+v.id.slice(1)]; return twin ? v.name.replace(/^(Right|Left) /,"") : v.name; }
+const shortName = v => v.name.replace(/ \((ascending|via|variant|haemorrhoidal).*?\)/, "").replace(/ →.*$/, "");
+const sided = v => !!v && /^[rl]/.test(v.id) && !!R.byId[(v.id[0]==='r'?'l':'r')+v.id.slice(1)];
+function short(v){ if (!sided(v) || !sided(R.byId[v.parent])) return v.name; const n = v.name.replace(/^(Right|Left) /,""); return n[0].toUpperCase()+n.slice(1); }
 function lineage(id){ const out = new Set(); let v = R.byId[id]; while (v){ out.add(v.id); v = R.byId[v.parent]; } return out; }
 function descendants(id, out){ out = out || new Set(); out.add(id); (R.byId[id].kids||[]).forEach(k=>descendants(k,out)); return out; }
 function refreshHighlight(){
   const iso = R.host.querySelector("[data-isolate]").checked && R.sel;
-  const keep = iso ? new Set([...lineage(R.sel.id), ...descendants(R.sel.id)]) : null;
-  V.forEach(v=>v.mats.forEach(m=>{ m.emissive.setRGB(0,0,0); m.opacity = keep ? (keep.has(v.id)?1:0.07) : 1; m.depthWrite = m.opacity === 1; }));
+  const keep = iso ? new Set([...lineage(R.sel.id), ...descendants(R.sel.id)]) : R.walk && !R.dsa ? new Set(R.sel ? [...R.walk.ids, R.sel.id] : R.walk.ids) : null, low = R.walk ? 0.2 : 0.07;
+  V.forEach(v=>v.mats.forEach(m=>{ m.emissive.setRGB(0,0,0); m.opacity = keep ? (keep.has(v.id)?1:low) : 1; m.depthWrite = m.opacity === 1; }));
   if (R.hover && R.hover !== R.sel && !R.dsa) R.hover.mats.forEach(m=>m.emissive.setRGB(0.12,0.12,0.12));
 }
 /* pinned labels: selected structure + its branches, with leader lines */
 function updateLabels(){
   const svg = R.host.querySelector(".x3-lab"); if (!svg) return;
-  if (!R.labels || !R.sel || R.quiz) { if (svg.childElementCount) svg.innerHTML = ""; return; }
+  let sys = ""; if (R.apart > .76) { const w = R.stage.clientWidth, h = R.stage.clientHeight; const at = layout().at; SYSTEMS.forEach(([name, L], i)=>{ if (!L.some(k=>R.groups[k].visible)) return; const p = new THREE.Vector3(at[i][0]*R.apart, at[i][1]*R.apart + (i===4 ? 40 : 65), 0).project(R.camera); if (p.z < 1) sys += `<text class="sys" x="${(p.x*.5+.5)*w}" y="${(-p.y*.5+.5)*h}" text-anchor="middle" opacity="${Math.min(1, R.apart*4-3).toFixed(2)}">${name}</text>`; }); }
+  if (!R.labels || !R.sel && !R.walk || R.quiz) { if (sys || svg.childElementCount) svg.innerHTML = sys; return; }
   const w = R.stage.clientWidth, h = R.stage.clientHeight, cam = R.camera;
-  const ids = [R.sel.id, ...R.sel.kids.filter(k=>!R.byId[k].hidden)].slice(0, 9);
-  const used = []; let out = "";
+  const ids = R.sel ? [R.sel.id, ...R.sel.kids.filter(k=>!R.byId[k].hidden)].slice(0, 9) : R.walk.ids;
+  const used = [], free = (a,b,c,d)=>!used.some(u=>a<u[2]&&c>u[0]&&b<u[3]&&d>u[1]); let out = "", big = R.walk && R.host.querySelector(".x3-side").getBoundingClientRect(), box = big && R.stage.getBoundingClientRect(); const taken = (x, y) => big && x < big.right - box.left + 8 && y > big.top - box.top - 12;
   ids.forEach((id,i)=>{
-    const v = R.byId[id]; const p = v.curve.getPointAt(i===0 ? 0.5 : 0.75).clone().project(cam);
+    const v = R.byId[id]; const p = spot(v, i===0 ? 0.5 : 0.75).project(cam);
     if (p.z > 1) return; const x = (p.x*0.5+0.5)*w, y = (-p.y*0.5+0.5)*h;
-    const right = x > w*0.45; let ly = y - 28; while (used.some(u=>Math.abs(u-ly) < 22)) ly -= 22; used.push(ly);
-    const lx = right ? x + 46 : x - 46; const name = i===0 ? v.name : short(v);
-    out += `<g class="${i===0?"main":""}"><circle cx="${x}" cy="${y}" r="3.5"/><polyline points="${x},${y} ${lx},${ly} ${lx+(right?8:-8)},${ly}"/><text x="${lx+(right?12:-12)}" y="${ly+4}" text-anchor="${right?"start":"end"}">${name}</text></g>`;
+    const name = i===0 || R.walk && !R.sel ? shortName(v) : short(v), tw = name.length*7.4, wide = tw + 66; if (x < 0 || x > w || y > h || taken(x, y)) return;
+    const pref = (x > w*0.45 || x < wide) && x + wide < w; let right = pref, ly = 0, lx = 0, ok = false;
+    /* the nearest free place: up, down, then the other side */
+    for (const side of [pref, !pref]) { if (side ? x + wide > w : x - wide < 0) continue; for (let k=0; k<15 && !ok; k++) { const yy = y - 28 + (k%2 ? 1 : -1)*Math.ceil(k/2)*16, xx = side ? x + 46 : x - 46, a = side ? xx + 8 : xx - 12 - tw, b = side ? xx + 12 + tw : xx - 8; if (yy > 14 && yy < h - 8 && free(a, yy-9, b, yy+9) && !taken(side ? a : a + 4, yy)) { ok = true; right = side; ly = yy; lx = xx; used.push([a, yy-9, b, yy+9]); } } if (ok) break; }
+    if (!ok) return;
+    out += `<g class="${i===0 && R.sel?"main":""}"><circle cx="${x}" cy="${y}" r="3.5"/><polyline points="${x},${y} ${lx},${ly} ${lx+(right?8:-8)},${ly}"/><text x="${lx+(right?12:-12)}" y="${ly+4}" text-anchor="${right?"start":"end"}">${name}</text></g>`;
   });
-  svg.innerHTML = out;
+  svg.innerHTML = sys + out;
 }
 function showCtx(n){
   tab("info"); gripName(n.charAt(0).toUpperCase()+n.slice(1));
@@ -566,7 +599,8 @@ function select(id, flyTo){
    <div class="row">${srcLink}<button class="btn sm ghost" data-routeto="${v.id}">Route here</button>${simC?`<a class="btn sm ghost" href="#/dsa?m=sim&c=${simC.k}" title="Inject from: ${simC.n}">Simulate a DSA run</a>`:""}</div>`;
   box.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click", e=>{ e.preventDefault(); select(a.dataset.go, true); }));
   const rt = box.querySelector("[data-routeto]"); if (rt) rt.addEventListener("click", ()=>{ R.host.querySelector(".x3-target").value = v.id; const acc = v.sys==="art" ? "rcfa" : (v.sys==="portal"||["rhv","mhv","lhv","svc","azygos"].includes(v.id) ? "rij" : "rcfv"); R.host.querySelector(".x3-access").value = acc; tab("route"); sheet(true); traceRoute(acc, v.id); });
-  if (flyTo) { const c = v.curve.getPointAt(0.5); const d = Math.max(34, v.curve.getLength()*1.6); fly([c.x+d*0.15, c.y+d*0.1, c.z+d], [c.x,c.y,c.z]); }
+  if (R.walk) { R.at = R.walk.ids.indexOf(id); card(); }
+  if (flyTo) { const c = spot(v, 0.5); if (R.move) { const at = place(v.sys), k = R.move.b - R.apart; c.x += at[0]*k; c.y += at[1]*k; } const d = Math.max(34, v.curve.getLength()*1.6); fly([c.x+d*0.15, c.y+d*0.1, c.z+d], [c.x,c.y,c.z]); }
   if (window.IRStudy) IRStudy.mark("v3d:"+id);
 }
 function focus(id){ if (R) select(id, true); }
@@ -594,7 +628,7 @@ function nextQ(){
   while (opts.length<4 && same.length){ const o = same.splice(Math.floor(Math.random()*same.length),1)[0]; if (!opts.some(x=>x.name.replace(/^(Right|Left) /,"")===o.name.replace(/^(Right|Left) /,""))) opts.push(o); }
   opts.sort(()=>Math.random()-.5);
   R.quiz.ans = ans; R.sel = ans; refreshHighlight();
-  const c = ans.curve.getPointAt(0.5); fly([c.x+6, c.y+5, c.z+40], [c.x,c.y,c.z], 700);
+  if (R.apart) goApart(0); const c = ans.curve.getPointAt(0.5); fly([c.x+6, c.y+5, c.z+40], [c.x,c.y,c.z], 700);
   const bar = R.host.querySelector(".x3-quizbar"); bar.hidden = false;
   bar.innerHTML = `<b>Which vessel is pulsing?</b><span class="muted">${R.quiz.score} of ${R.quiz.n}</span><span class="sp"></span>` + opts.map(o=>`<button class="btn sm ghost" data-q="${o.id}">${o.name}</button>`).join("") + `<button class="btn sm ghost" data-q="__end">Close</button>`;
   bar.querySelectorAll("[data-q]").forEach(b=>b.onclick = ()=>{
@@ -635,7 +669,7 @@ function catheterAdvice(acc, t, names){
   return s;
 }
 function traceRoute(acc, t){
-  clearRoute();
+  clearRoute(); if (R.apart) goApart(0);
   const A = R.byId[acc], T = R.byId[t]; if (!A || !T) return;
   const info = R.host.querySelector(".x3-routeinfo");
   const art = A.sys==="art";
@@ -671,5 +705,5 @@ function traceRoute(acc, t){
 function accIdx(acc){ return {rcfa:60, lradial:20, rcfv:60, rij:100, rbasilic:110}[acc] || 120; }
 function clearRoute(){ if (!R) return; R.groups.route.children.slice().forEach(c=>R.groups.route.remove(c)); R.route = null; const i = R.host.querySelector(".x3-routeinfo"); if (i) i.innerHTML = ""; }
 
-window.IR3D = {mount, focus, destroy, vessels:V, levelAt:levelAt2, decodeMesh, _state:()=>R};
+window.IR3D = {ghost: ghostMat, _overview: plain => { R.walk.plain = plain; overview(true); }, mount, focus, destroy, vessels:V, levelAt:levelAt2, decodeMesh, _state:()=>R};
 })();

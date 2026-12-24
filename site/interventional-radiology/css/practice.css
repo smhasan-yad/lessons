@@ -4,7 +4,7 @@
 .pq h1{font-size:2.6rem;margin:.1em 0 .2em}
 .pq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pq-panel{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:24px;margin:0 0 16px}
-.pq-readout,.pq-big{font-family:var(--font-d);font-weight:600;font-variant-numeric:tabular-nums}
+.pq-readout,.pq-big{font-family:var(--font-d);font-weight:600;--num: lining-nums tabular-nums}
 .pq-big{font-size:4.2rem;line-height:1} .pq-big small{font-size:1.9rem;color:var(--muted);font-weight:500}
 .pq-fs{border:0;margin:0 0 22px;padding:0;min-width:0}
 .pq-fs legend{font:600 1.35rem var(--font-d);padding:0;margin-bottom:10px}
@@ -32,7 +32,7 @@
 /* question */
 .pq-qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;color:var(--muted);font-size:.9rem}
 .pq-qhead .pq-readout{font-size:1.4rem;color:var(--ink)}
-.pq-timer{font:600 1.4rem var(--font-d);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pq-timer{font:600 1.4rem var(--font-d);--num: lining-nums tabular-nums;color:var(--ink)}
 .pq-bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .pq-bar>i{display:block;height:100%;background:var(--rdy-ttp);background-size:var(--full,100%) 100%;transition:width .25s}
 .pq-qmod{margin:18px 0 6px;color:var(--muted);font-size:.9rem}
@@ -54,7 +54,7 @@
 .pq-hint{margin:12px 0 0}
 .pq-fb:empty{display:none}
 .pq-fb{margin-top:20px}
-.pq-box{border-left:4px solid var(--line);padding:4px 0 4px 16px}
+.pq-box{border:1px solid var(--line);border-radius:5px;padding:15px 18px 14px}
 .pq-box.ok{border-color:var(--good)} .pq-box.no{border-color:var(--bad)}
 .pq-box h3{margin:0 0 6px;font-size:1.5rem} .pq-box.ok h3{color:var(--good)} .pq-box.no h3{color:var(--bad)}
 .pq-box p{max-width:68ch}

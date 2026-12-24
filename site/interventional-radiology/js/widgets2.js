@@ -5,26 +5,26 @@ const W = window.IRW, {frame, stepper, drill, $, $$} = W._h;
 /* ---------------- ARTERIAL ---------------- */
 W.giflow = host=>{
   host.innerHTML = frame("GI bleed pathway", `<div class="grid3"><label>Site<select data-s><option value="u">Upper (above ligament of Treitz)</option><option value="l">Lower</option></select></label>
-   <label>Hemodynamics<select data-h><option value="s">Stable</option><option value="u">Unstable, actively bleeding</option></select></label>
-   <label>Endoscopy result<select data-e><option value="fail">Failed / not possible</option><option value="ok">Hemostasis achieved</option></select></label></div>
+   <label>Haemodynamics<select data-h><option value="s">Stable</option><option value="u">Unstable, actively bleeding</option></select></label>
+   <label>Endoscopy result<select data-e><option value="fail">Failed / not possible</option><option value="ok">Haemostasis achieved</option></select></label></div>
    <ol class="flow" data-f></ol>
    <h5>Smallest bleeding rate each test can detect</h5><div class="rates">${[["Tagged RBC scan",0.1,0.4,"about 0.1–0.4 mL/min"],["CT angiography (older figures)",0.3,0.4,"about 0.3–0.4 mL/min"],["Catheter angiography",0.5,1.0,"0.5–1.0 mL/min"]].map(r=>`<div class="rate"><span>${r[0]}</span><div class="bar" role="img" aria-label="${r[0]}: ${r[3]}"><i style="margin-left:${r[1]*100}%;width:${Math.max(r[2]-r[1],0.02)*100}%"></i></div><b>${r[3]}</b></div>`).join("")}</div><p class="muted">Bars show the range on a 0 to 1 mL/min scale. A bar further left means a more sensitive test; sources differ on the exact figures.</p>`);
   const up = ()=>{ const s = $(host,"[data-s]").value, h = $(host,"[data-h]").value, e = $(host,"[data-e]").value; let st = [];
     $(host,"[data-e]").parentElement.style.display = s==="u" ? "" : "none";
     if (s==="u") { st.push("Endoscopy first: diagnostic and therapeutic.");
       if (e==="ok") st.push("Done: no IR needed unless rebleeding.");
-      else st.push("Embolize if a bleed is seen on CTA or endoscopy.", "Negative angiogram? Empiric embolization of the left gastric or GDA is acceptable (rich celiac–SMA collaterals)."); }
-    else { if (h==="s") st.push("Localize first: mesenteric CTA (rapid, available) or tagged RBC scan; both more sensitive than angiography.", "Positive → angiography and superselective coil embolization of the bleeding branch.");
+      else st.push("Embolise if a bleed is seen on CTA or endoscopy.", "Negative angiogram? Empiric embolisation of the left gastric or GDA is acceptable (rich coeliac–SMA collaterals)."); }
+    else { if (h==="s") st.push("Localise first: mesenteric CTA (rapid, available) or tagged RBC scan; both more sensitive than angiography.", "Positive → angiography and superselective coil embolisation of the bleeding branch.");
       else st.push("Unstable with active bleeding → straight to angiography.");
-      st.push("Do not embolize empirically in the lower GI tract: poor collaterals, bowel infarction.", "Bleeder unreachable (e.g., antimesenteric)? Intra-arterial vasopressin 0.2–0.4 U/min ≤24 h (rebleeds after stopping; complications up to 20%).", "Diverticulosis is the commonest cause in older adults; angiodysplasia (cecum/ascending colon; Heyde syndrome)."); }
+      st.push("Do not embolise empirically in the lower GI tract: poor collaterals, bowel infarction.", "Bleeder unreachable (e.g., antimesenteric)? Intra-arterial vasopressin 0.2–0.4 U/min ≤24 h (rebleeds after stopping; complications up to 20%).", "Diverticulosis is the commonest cause in older adults; angiodysplasia (caecum/ascending colon; Heyde syndrome)."); }
     $(host,"[data-f]").innerHTML = st.map(x=>`<li>${x}</li>`).join(""); };
   $$(host,"select").forEach(x=>x.onchange=up); up();
 };
 
 W.endoleak = host=>{
-  const T = {IA:["Type IA","Proximal attachment seal failure.","Prompt treatment recommended (SVS 2018): balloon the attachment site, extra bare-metal stent, or embolize.","bad"],
+  const T = {IA:["Type IA","Proximal attachment seal failure.","Prompt treatment recommended (SVS 2018): balloon the attachment site, extra bare-metal stent, or embolise.","bad"],
    IB:["Type IB","Distal (iliac) attachment seal failure.","Prompt treatment, as for IA.","bad"],
-   II:["Type II","Retrograde sac filling from branch vessels (IMA, lumbars). The most common type.","Often slow and self-thromboses. SVS 2018 advises surveillance if the sac is stable and intervention if it expands (a growth of >5 mm is a commonly used trigger): transarterial or direct sac puncture, embolize the feeder.","warn"],
+   II:["Type II","Retrograde sac filling from branch vessels (IMA, lumbars). The most common type.","Often slow and self-thromboses. SVS 2018 advises surveillance if the sac is stable and intervention if it expands (a growth of >5 mm is a commonly used trigger): transarterial or direct sac puncture, embolise the feeder.","warn"],
    III:["Type III","Loss of device integrity (fabric tear or junction separation).","Prompt: new stent-graft over the defect, then angioplasty.","bad"],
    IV:["Type IV","Graft porosity (usually seen on early post-implant imaging).","Usually managed by surveillance rather than intervention.","muted"], V:["Type V","Endotension: sac grows without a visible leak.","Managed by surveillance; reintervention is individualized.","muted"]};
   host.innerHTML = frame("Endoleak explorer", `<div class="row">${Object.keys(T).map(k=>`<button class="btn sm ghost" data-k="${k}">${k}</button>`).join("")}</div>
@@ -53,19 +53,19 @@ W.tasc = host=>{
 
 W.tpa = host=>{
   host.innerHTML = frame("Intra-arterial tPA infusion monitor", `<div class="grid3"><label>Fibrinogen (mg/dL) <input type="range" min="60" max="400" value="250" data-f><output data-fo></output></label>
-   <label>Hours infused <input type="range" min="0" max="72" value="24" data-h><output data-ho></output></label><div></div></div><div class="verdict" data-v></div>`, "Illustrative low-dose alteplase protocol: about 0.5 mg/h via a multi-sidehole catheter, ICU monitoring, serial hematocrit and fibrinogen. Published regimens vary widely and fibrinogen action thresholds are institutional, not standardized.");
+   <label>Hours infused <input type="range" min="0" max="48" value="12" data-h><output data-ho></output></label><div></div></div><div class="verdict" data-v></div>`, "Illustrative low-dose alteplase protocol: 0.5 mg/h via a multi-sidehole catheter, ICU monitoring, serial haematocrit and fibrinogen. CIRSE 2026 gives 0.25 to 1 mg/h, usually over 12 to 24 hours and not beyond 48; it calls fibrinogen monitoring debated. The action thresholds here are those of a common protocol, not a standard.");
   const up = ()=>{ const f = +$(host,"[data-f]").value, h = +$(host,"[data-h]").value; $(host,"[data-fo]").textContent = f; $(host,"[data-ho]").textContent = h+" h";
     const v = $(host,"[data-v]"); const dose = `Cumulative dose ${(h*0.5).toFixed(1)} mg.`;
     if (f<100) { v.className="verdict bad"; v.textContent = "Fibrinogen <100 mg/dL: STOP the infusion. "+dose; }
     else if (f<150) { v.className="verdict warn"; v.textContent = "Fibrinogen <150 mg/dL: SLOW the infusion. "+dose; }
-    else { v.className="verdict ok"; v.textContent = "Continue at 0.5 mg/h with ICU monitoring. "+dose+(h>48?" Prolonged infusion: reassess for response and bleeding.":""); } };
+    else { v.className="verdict ok"; v.textContent = "Continue at 0.5 mg/h with ICU monitoring. "+dose+(h>24?" Beyond 24 h: reassess response and bleeding; 48 h is the usual limit.":""); } };
   $$(host,"input").forEach(x=>x.oninput=up); up();
 };
 
 /* ---------------- VENOUS ---------------- */
 W.compress = host=>{
   const S = {
-   nut:{t:"Nutcracker", svg:(sq)=>`<rect x="80" y="40" width="40" height="250" rx="18" class="aorta"/><text x="62" y="30">aorta</text><path class="art" d="M118 80 C${sq?150:170} 110 ${sq?150:190} 160 200 300" style="stroke-width:16"/><text x="200" y="300">SMA</text><path class="vein" d="M330 150 C260 150 ${sq?160:180} ${sq?150:150} 130 150 C110 150 70 150 30 150" style="stroke-width:${sq?6:16}"/><path class="vein" d="M330 150 C${sq?300:330} 150 300 150 280 150" style="stroke-width:24"/><text x="250" y="130">left renal vein</text><text x="10" y="140">IVC→</text>`, d:"Left renal vein compressed between the aorta and SMA. Hematuria, pain, orthostatic proteinuria, pelvic congestion, varicocele. Usually observe (hematuria often resolves within 2 years); else renal vein stent or LRV transposition.", v:"lrv"},
+   nut:{t:"Nutcracker", svg:(sq)=>`<rect x="80" y="40" width="40" height="250" rx="18" class="aorta"/><text x="62" y="30">aorta</text><path class="art" d="M118 80 C${sq?150:170} 110 ${sq?150:190} 160 200 300" style="stroke-width:16"/><text x="200" y="300">SMA</text><path class="vein" d="M330 150 C260 150 ${sq?160:180} ${sq?150:150} 130 150 C110 150 70 150 30 150" style="stroke-width:${sq?6:16}"/><path class="vein" d="M330 150 C${sq?300:330} 150 300 150 280 150" style="stroke-width:24"/><text x="250" y="130">left renal vein</text><text x="10" y="140">IVC→</text>`, d:"Left renal vein compressed between the aorta and SMA. Haematuria, pain, orthostatic proteinuria, pelvic congestion, varicocele. Usually observe (haematuria often resolves within 2 years); else renal vein stent or LRV transposition.", v:"lrv"},
    mt:{t:"May-Thurner", svg:(sq)=>`<path class="art" d="M200 20 L130 300" style="stroke-width:20"/><text x="140" y="40">right common iliac artery</text><path class="vein" d="M330 230 C250 200 ${sq?200:200} 170 120 150 L60 140" style="stroke-width:${sq?8:20}"/><text x="230" y="250">left common iliac vein</text><path class="vein" d="M60 140 L40 20" style="stroke-width:26"/><text x="10" y="16">IVC</text>${sq?`<g class="clot"><ellipse cx="270" cy="212" rx="40" ry="10"/></g><text x="270" y="190" class="badtxt">DVT</text>`:""}`, d:"Left common iliac vein compressed by the crossing right common iliac artery → spur, intimal proliferation, DVT. Both sexes. Venography + IVUS. Lysis then self-expanding stent. Up to half of DVT patients get post-thrombotic syndrome.", v:"lciv"},
    ps:{t:"Paget-Schroetter", svg:(sq)=>`<path class="bonep" d="M20 ${sq?120:80} C120 ${sq?130:70} 220 ${sq?130:70} 330 ${sq?110:60}" style="stroke-width:22"/><text x="20" y="${sq?105:62}">clavicle</text><path class="bonep" d="M60 230 C150 170 250 170 330 220" style="stroke-width:18"/><text x="40" y="260">first rib</text><path class="vein" d="M10 160 C120 160 ${sq?200:200} ${sq?160:160} 330 165" style="stroke-width:${sq?6:16}"/><text x="230" y="150">subclavian vein</text>${sq?`<ellipse cx="170" cy="160" rx="50" ry="8" class="clot"/>`:""}`, d:"Muscular young men; arm swelling worse with effort. Venography neutral AND abducted, both sides. Thrombolysis, then surgical thoracic outlet decompression. Angioplasty only after decompression (or if no mechanical cause). Avoid stents.", v:"rsubv"}};
   host.innerHTML = frame("Venous compression syndromes", `<div class="row">${Object.entries(S).map(([k,s])=>`<button class="btn sm ghost" data-k="${k}">${s.t}</button>`).join("")}<span class="sp"></span><button class="btn sm" data-sq>Compress</button></div><svg viewBox="0 0 350 320" class="cmpsvg" data-s></svg><div class="verdict" data-v></div><div class="row"><a class="btn sm ghost" data-3d href="#">See it in 3D</a></div>`);
@@ -85,7 +85,7 @@ W.ivcfilter = host=>{
    dup:{t:"Duplicated IVC", d:22, lrv:150, rrv:140, dup:true, ok:[95,135], note:"Place one filter above the confluence (left IVC joins at the left renal vein) or a filter in each IVC. Clue on cavography: no inflow from the contralateral iliac."}};
   host.innerHTML = frame("IVC filter placement", `<select data-c>${Object.entries(CASES).map(([k,c])=>`<option value="${k}">${c.t}</option>`).join("")}</select>
    <div class="ivcwrap"><svg viewBox="0 0 300 380" class="ivcsvg" data-s></svg><div><label>Filter tip position<input type="range" min="80" max="300" value="250" data-p orient="vertical" class="vrange"></label></div></div>
-   <div class="row"><button class="btn sm" data-chk>Deploy</button><span class="muted">Cavogram first: pigtail, 20 cc/s for 30 cc.</span></div><div class="verdict" data-v></div>`);
+   <div class="row"><button class="btn sm" data-chk>Deploy</button><span class="muted">Cavogram first: pigtail, 20 mL/s for 30 mL.</span></div><div class="verdict" data-v></div>`);
   const draw = ()=>{ const c = CASES[$(host,"[data-c]").value], y = +$(host,"[data-p]").value, w = c.d*2.2;
     let s = `<rect x="${130-w/2}" y="20" width="${w}" height="${c.dup?240:300}" rx="${w/2}" class="ivc"/><rect x="165" y="20" width="22" height="320" rx="11" class="aorta"/><text x="190" y="14" class="muted">aorta</text><text x="${105-w/2}" y="14" class="muted">IVC ${c.d} mm</text>`;
     s += `<path class="vein" d="M${130-w/2} ${c.rrv} H20" style="stroke-width:12"/><text x="18" y="${c.rrv-10}">R renal v.</text>`;
@@ -111,13 +111,13 @@ W.lymph = host=>{
   $$(host,".ly").forEach(g=>g.onclick = g.onmouseenter = ()=>{ const p = P[+g.dataset.i]; $(host,"[data-v]").innerHTML = `<b>${p[0]}:</b> ${p[1]} High hepatic sinusoidal pressure (cirrhosis, right heart failure) raises duct flow a lot.`; });
 };
 const mini = (body)=>`<svg viewBox="0 0 260 200" class="minisvg">${body}</svg>`;
-W.tdesteps = host=>stepper(host, "Thoracic duct embolization, step by step", [
- {t:"Conservative first", d:"Non-fat diet for 2–3 days. Consent for pancreatitis, nontarget embolization, and rare long-term edema, diarrhea, ascites.", svg:mini(`<rect x="70" y="40" width="120" height="120" rx="20" class="organ"/><text x="130" y="105" text-anchor="middle">No fat 2–3 d</text>`)},
+W.tdesteps = host=>stepper(host, "Thoracic duct embolisation, step by step", [
+ {t:"Conservative first", d:"Non-fat diet for 2–3 days. Consent for pancreatitis, nontarget embolisation, and rare long-term oedema, diarrhoea, ascites.", svg:mini(`<rect x="70" y="40" width="120" height="120" rx="20" class="organ"/><text x="130" y="105" text-anchor="middle">No fat 2–3 d</text>`)},
  {t:"Intranodal lymphangiography", d:"5 mL lipiodol into an inguinal node in each leg, then a 20 mL saline push. Follow the lipiodol up the pelvis.", svg:mini(`<circle cx="80" cy="170" r="10" class="node"/><circle cx="180" cy="170" r="10" class="node"/><path class="lyp" d="M80 170 C90 120 120 110 130 80 M180 170 C170 120 140 110 130 80"/>`)},
  {t:"Find the cisterna chyli", d:"Opacifies at L1–L3.", svg:mini(`<ellipse cx="130" cy="110" rx="14" ry="30" class="cist"/><path class="lyp" d="M130 80 V10"/><text x="160" y="115">L1–L3</text>`)},
  {t:"Direct puncture", d:"Long 21 G trocar (spinal) needle transabdominally into the cisterna; wire (e.g., V18) up into the thoracic duct; inner cannula over the wire.", svg:mini(`<ellipse cx="130" cy="110" rx="14" ry="30" class="cist"/><line x1="40" y1="190" x2="125" y2="115" class="needle"/><path class="wireln" d="M128 110 V10"/>`)},
  {t:"Find the leak", d:"Lymphangiogram of the chest shows pooling at the leak (for example around T8–9).", svg:mini(`<path class="lyp" d="M130 190 V20"/><ellipse cx="150" cy="80" rx="22" ry="14" class="leakfill"/><text x="176" y="84">leak</text>`)},
- {t:"Coil and glue", d:"Coil the duct along its length as a scaffold, then n-BCA glue 1:1 with lipiodol. Watch the glue: if the IVC was crossed it can embolize to the pulmonary arteries.", svg:mini(`<path class="lyp" d="M130 190 V20"/><path class="coilp" d="M120 70 q5 -6 10 0 q5 6 10 0 q-5 -6 -10 0 q-5 6 -10 0 M120 100 q5 -6 10 0 q5 6 10 0"/><rect x="124" y="110" width="12" height="60" class="glue"/>`)}]);
+ {t:"Coil and glue", d:"Coil the duct along its length as a scaffold, then n-BCA glue 1:1 with lipiodol. Watch the glue: if the IVC was crossed it can embolise to the pulmonary arteries.", svg:mini(`<path class="lyp" d="M130 190 V20"/><path class="coilp" d="M120 70 q5 -6 10 0 q5 6 10 0 q-5 -6 -10 0 q-5 6 -10 0 M120 100 q5 -6 10 0 q5 6 10 0"/><rect x="124" y="110" width="12" height="60" class="glue"/>`)}]);
 
 /* ---------------- HEPATOBILIARY ---------------- */
 W.ptcsteps = host=>stepper(host, "Right-sided biliary drainage (PTC → drain)", [
@@ -143,13 +143,13 @@ W.hvpg = host=>{
   const up = ()=>{ const w = +$(host,"[data-w]").value, f = +$(host,"[data-f]").value, g = w-f, t = $(host,"[data-t]").value;
     $(host,"[data-g]").innerHTML = `<div class="gbar"><i style="left:${Math.min(100,g/30*100)}%"></i><span style="left:${5/30*100}%">5</span><span style="left:${10/30*100}%">10</span><span style="left:${12/30*100}%">12</span></div>`;
     const v = $(host,"[data-v]"); let s = `Corrected sinusoidal gradient = ${w} − ${f} = <b>${g} mmHg</b>. ` + (g>=10 ? "Clinically significant portal hypertension (≥10 mmHg; Baveno VII)." : g>5 ? "Portal hypertension (>5 mmHg), not yet clinically significant (<10)." : "Normal (≤5 mmHg).");
-    if (t!=="") s += (+t<12 || +t<=g/2) ? ` Post-TIPS gradient ${t} mmHg: target reached (<12 mmHg, or a fall of at least 50%).` : ` Post-TIPS gradient ${t} mmHg: target not reached (<12 mmHg, or a fall of at least 50%); consider dilating the stent-graft further.`;
+    if (t!=="") s += (+t<12 || +t<=g/2) ? ` Post-TIPS gradient ${t} mmHg (target for variceal bleeding): target reached (<12 mmHg, or a fall of at least 50%).` : ` Post-TIPS gradient ${t} mmHg (target for variceal bleeding): target not reached (<12 mmHg, or a fall of at least 50%); consider dilating the stent-graft further.`;
     v.className = "verdict "+(g>5?"warn":"ok"); v.innerHTML = s; };
   $$(host,"input").forEach(x=>x.oninput=up); up();
 };
 
 W.collaterals = host=>{
-  const C = [["Esophageal varices","coronary (left gastric) vein → azygos / hemiazygos",[150,150,150,40]],["Gastric fundal varices","usually drain via a gastrorenal shunt to the left renal vein (often misdrawn as splenic vein → azygos)",[220,160,200,60]],["Splenorenal / gastrorenal shunt","splenic or short gastric → left adrenal / inferior phrenic → left renal vein (BRTO route)",[260,170,270,250]],["Caput medusae","paraumbilical (umbilical) vein → epigastric veins",[110,190,60,270]],["Mesenteric varices","SMV / IMV → iliac veins",[150,230,190,330]],["Hemorrhoids","IMV → inferior hemorrhoidal veins",[180,250,180,370]]];
+  const C = [["Oesophageal varices","coronary (left gastric) vein → azygos / hemiazygos",[150,150,150,40]],["Gastric fundal varices","usually drain via a gastrorenal shunt to the left renal vein (often misdrawn as splenic vein → azygos)",[220,160,200,60]],["Splenorenal / gastrorenal shunt","splenic or short gastric → left adrenal / inferior phrenic → left renal vein (BRTO route)",[260,170,270,250]],["Caput medusae","paraumbilical (umbilical) vein → epigastric veins",[110,190,60,270]],["Mesenteric varices","SMV / IMV → iliac veins",[150,230,190,330]],["Haemorrhoids","IMV → inferior haemorrhoidal veins",[180,250,180,370]]];
   host.innerHTML = frame("Portosystemic collaterals", `<svg viewBox="0 0 340 390" class="colsvg"><path class="portalv" d="M80 160 L150 170 L260 170 M150 170 L150 260 M180 170 L180 270"/><text x="40" y="150">liver</text><ellipse cx="70" cy="140" rx="55" ry="35" class="organ"/><text x="270" y="160">spleen</text><circle cx="290" cy="170" r="18" class="organ"/>
    ${C.map((c,i)=>`<g class="col" data-i="${i}"><path d="M${c[2][0]} ${c[2][1]} C${c[2][0]+20} ${(c[2][1]+c[2][3])/2} ${c[2][2]-20} ${(c[2][1]+c[2][3])/2} ${c[2][2]} ${c[2][3]}"/><circle cx="${c[2][2]}" cy="${c[2][3]}" r="6"/></g>`).join("")}
    <text x="10" y="380" class="muted">purple: portal, blue: systemic</text></svg><div class="verdict" data-v>Tap a collateral.</div>`);
@@ -163,22 +163,22 @@ W.tips = host=>stepper(host, "TIPS, step by step", [
  {t:"Wedged CO₂ portography", d:"Wedge an occlusion balloon in a distal hepatic vein and inject CO₂: 400× less viscous than iodinated contrast, so it crosses the sinusoids and outlines the portal vein. Measure wedged and free pressures.", svg:mini(liv+hv+pvp+`<circle cx="186" cy="68" r="7" class="bal"/><path class="co2" d="M186 72 C180 95 170 105 168 115 M186 72 C160 100 130 130 122 150"/>`)},
  {t:"Puncture the portal vein", d:"The hardest step: a curved needle from the right hepatic vein through liver parenchyma into the right portal vein, guided by the CO₂ map.", svg:mini(liv+hv+pvp+`<path class="needle" d="M175 62 C175 90 170 105 165 117"/>`)},
  {t:"Dilate the tract", d:"Wire into the main portal vein; dilate the parenchymal tract with an 8 mm × 3–4 cm balloon.", svg:mini(liv+hv+pvp+`<rect x="160" y="78" width="14" height="36" rx="6" class="bal"/>`)},
- {t:"Covered stent-graft", d:"Deploy a covered (usually self-expanding) stent-graft from portal vein to hepatic vein. Dilate until the portosystemic gradient is <12 mmHg (or has fallen by at least 50%).", svg:mini(liv+hv+pvp+`<path class="stentg" d="M140 140 C150 120 165 95 182 66" />`)},
- {t:"Completion portogram", d:"Contrast flows portal vein → shunt → hepatic vein → IVC. Embolize any varices that still fill. Follow patency with Doppler US. Risks: hepatic failure, encephalopathy, death.", svg:mini(liv+hv+pvp+`<path class="stentg" d="M140 140 C150 120 165 95 182 66"/><path class="flow" d="M120 160 C140 130 160 100 185 66 L135 30"/>`)}]);
+ {t:"Covered stent-graft", d:"Deploy a covered (usually self-expanding) stent-graft from portal vein to hepatic vein. For variceal bleeding, dilate until the gradient is <12 mmHg (or has fallen by at least 50%).", svg:mini(liv+hv+pvp+`<path class="stentg" d="M140 140 C150 120 165 95 182 66" />`)},
+ {t:"Completion portogram", d:"Contrast flows portal vein → shunt → hepatic vein → IVC. Embolise any varices that still fill. Follow patency with Doppler US. Risks: hepatic failure, encephalopathy, death.", svg:mini(liv+hv+pvp+`<path class="stentg" d="M140 140 C150 120 165 95 182 66"/><path class="flow" d="M120 160 C140 130 160 100 185 66 L135 30"/>`)}]);
 
 W.brto = host=>stepper(host, "BRTO, step by step", [
  {t:"Is there a shunt?", d:"BRTO needs a spontaneous gastrorenal (or gastrocaval) shunt. No shunt, no BRTO. It is an alternative to TIPS for gastric varices with a suitable shunt, especially when TIPS is unsuitable (for example encephalopathy or poor liver reserve).", svg:mini(`<ellipse cx="80" cy="60" rx="50" ry="35" class="organ"/><text x="50" y="64">stomach</text><circle cx="95" cy="80" r="10" class="varix"/><path class="vein" d="M100 88 C130 120 160 140 200 150" style="stroke-width:8"/><path class="vein" d="M200 150 H260 M200 150 H140" style="stroke-width:14"/><text x="190" y="175">left renal vein</text>`)},
- {t:"Catheterize the shunt", d:"Femoral (usual) or jugular venous access → IVC → left renal vein → into the gastrorenal shunt.", svg:mini(`<circle cx="95" cy="80" r="10" class="varix"/><path class="vein" d="M100 88 C130 120 160 140 200 150" style="stroke-width:8"/><path class="vein" d="M140 150 H260" style="stroke-width:14"/><path class="wireln" d="M260 150 H205 C170 140 135 118 108 92"/>`)},
+ {t:"Catheterise the shunt", d:"Femoral (usual) or jugular venous access → IVC → left renal vein → into the gastrorenal shunt.", svg:mini(`<circle cx="95" cy="80" r="10" class="varix"/><path class="vein" d="M100 88 C130 120 160 140 200 150" style="stroke-width:8"/><path class="vein" d="M140 150 H260" style="stroke-width:14"/><path class="wireln" d="M260 150 H205 C170 140 135 118 108 92"/>`)},
  {t:"Balloon occlusion + venogram", d:"Inflate a balloon at the shunt outflow and map the varices with a shunt venogram.", svg:mini(`<circle cx="95" cy="80" r="10" class="varix"/><path class="vein" d="M100 88 C130 120 160 140 200 150" style="stroke-width:8"/><path class="vein" d="M140 150 H260" style="stroke-width:14"/><ellipse cx="170" cy="134" rx="12" ry="8" class="bal"/>`)},
  {t:"Sclerosant, dwell 4–24 h", d:"Inject sclerosant upstream into the varices; leave the balloon 4–24 h until stasis. Variants use coils or plugs (e.g., PARTO) to shorten this.", svg:mini(`<circle cx="95" cy="80" r="12" class="varix scl"/><path class="vein scl" d="M100 88 C130 120 150 130 160 130" style="stroke-width:8"/><ellipse cx="170" cy="134" rx="12" ry="8" class="bal"/>`)},
- {t:"Physiology and complications", d:"Closing the shunt raises portal pressure: liver function and encephalopathy improve, but ascites and esophageal varices can worsen. Also hematuria, hydrothorax, SBP, portal vein thrombosis. Compared with TIPS for gastric varices, pooled studies suggest less rebleeding and better survival, but patient selection differs between the groups.", svg:mini(`<text x="20" y="60">Portal pressure ↑</text><text x="20" y="100" class="good">✓ liver function, encephalopathy</text><text x="20" y="140" class="badtxt">✗ ascites, esophageal varices</text>`)}]);
+ {t:"Physiology and complications", d:"Closing the shunt raises portal pressure: liver function and encephalopathy improve, but ascites and oesophageal varices can worsen. Also haematuria, hydrothorax, SBP, portal vein thrombosis. Compared with TIPS for gastric varices, pooled studies suggest less rebleeding and better survival, but patient selection differs between the groups.", svg:mini(`<text x="20" y="60">Portal pressure ↑</text><text x="20" y="100" class="good">✓ liver function, encephalopathy</text><text x="20" y="140" class="badtxt">✗ ascites, oesophageal varices</text>`)}]);
 
 /* ---------------- ONCOLOGY ---------------- */
 W.ablation = host=>{
   host.innerHTML = frame("Ablation zone simulator", `<div class="grid3">
    <label>Modality<select data-m><option value="rfa">Radiofrequency</option><option value="mwa">Microwave</option><option value="cryo">Cryoablation</option></select></label>
-   <label>Tumor diameter (cm) <input type="range" min="1" max="6" step="0.5" value="2.5" data-t><output data-to></output></label>
-   <label>Vessel distance from tumor edge (mm) <input type="range" min="0" max="20" value="4" data-vd><output data-vo></output></label>
+   <label>Tumour diameter (cm) <input type="range" min="1" max="6" step="0.5" value="2.5" data-t><output data-to></output></label>
+   <label>Vessel distance from tumour edge (mm) <input type="range" min="0" max="20" value="4" data-vd><output data-vo></output></label>
    <label>Energy / time <input type="range" min="20" max="100" value="60" data-e><output data-eo></output></label>
    <label>Probes <input type="range" min="1" max="4" value="1" data-n><output data-no></output></label>
    <label class="chk"><input type="checkbox" data-live checked> Intra-procedural CT view</label></div>
@@ -199,19 +199,19 @@ W.ablation = host=>{
     for (let a=0;a<Math.PI*2;a+=0.05){ const toward = Math.max(0, Math.cos(a)); let r = R*(1 - sinkK*toward*toward); const x = cx+Math.cos(a)*r; zone.push([Math.min(x, vx-9), cy+Math.sin(a)*r*0.92]); }
     const showZone = !live || m==="cryo";
     if (showZone){ g.fillStyle = m==="cryo" ? "rgba(20,20,20,0.85)" : "rgba(240,240,240,0.25)"; g.beginPath(); zone.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p)); g.closePath(); g.fill(); g.strokeStyle = m==="cryo" ? "#7dd3fc" : "#fbbf24"; g.lineWidth = 2; g.stroke(); }
-    // tumor
+    // tumour
     g.fillStyle = "#8a8a8a"; g.beginPath(); g.arc(cx,cy,t/2*px,0,Math.PI*2); g.fill(); g.strokeStyle="#f87171"; g.setLineDash([4,4]); g.stroke(); g.setLineDash([]);
     // probes
     g.strokeStyle = "#fff"; g.lineWidth = m==="mwa"?4:2.5; for (let i=0;i<n;i++){ const off = (i-(n-1)/2)*px*1.4; g.beginPath(); g.moveTo(40, 30+off*0.2); g.lineTo(cx+off*0.3, cy+off); g.stroke(); }
     if (m==="rfa"){ g.fillStyle="#fbbf24"; g.fillRect(470,280,40,20); g.fillStyle="#000"; g.font="10px system-ui"; g.fillText("pad",478,294); }
     g.fillStyle="#ddd"; g.font="12px system-ui"; g.fillText("vessel", vx+12, 20); g.fillText(live && m!=="cryo" ? "Zone NOT visible during heating — imagine post-contrast CT" : (m==="cryo"?"Iceball visible in real time":"Post-ablation zone"), 12, 312);
-    // margin check: min distance zone - tumor edge
+    // margin check: min distance zone - tumour edge
     const minR = Math.min(...zone.map(p=>Math.hypot(p[0]-cx,(p[1]-cy)/0.92))); const marginMm = (minR - t/2*px)/px*10;
     const v = $(host,"[data-v]"); const need = 5; /* 5 mm margin: common target for both heat and cryo ablation */ const msgs = [];
-    if (marginMm < 0) msgs.push(`<b class="badtxt">Residual tumor</b> on the vessel side (zone falls ${(-marginMm).toFixed(0)} mm short)${sinkK>0.2?": heat sink.":"."}`);
-    else if (marginMm < need) msgs.push(`Covered, but the thinnest margin is only ${marginMm.toFixed(0)} mm${m==="cryo"?" (the iceball should extend at least 5 mm beyond the tumor)":" (5 mm is a common minimum ablative margin for heat ablation)"}.`);
+    if (marginMm < 0) msgs.push(`<b class="badtxt">Residual tumour</b> on the vessel side (zone falls ${(-marginMm).toFixed(0)} mm short)${sinkK>0.2?": heat sink.":"."}`);
+    else if (marginMm < need) msgs.push(`Covered, but the thinnest margin is only ${marginMm.toFixed(0)} mm${m==="cryo"?" (the iceball should extend at least 5 mm beyond the tumour)":" (5 mm is a common minimum ablative margin for heat ablation)"}.`);
     else msgs.push(`Complete coverage with ≥${marginMm.toFixed(0)} mm margin.`);
-    if (t>5) msgs.push("Tumor >5 cm: local control outcomes fall; consider debulking/palliation goals.");
+    if (t>5) msgs.push("Tumour >5 cm: local control outcomes fall; consider debulking/palliation goals.");
     if (m==="cryo" && n>1) msgs.push("Cryo probes 1–2 cm apart, frozen simultaneously. Large liver cryo volumes risk cryoshock.");
     if (m==="rfa" && e>85) msgs.push("Heating too fast chars tissue and makes microbubbles → impedance rises and the zone shrinks.");
     v.className = "verdict "+(marginMm<0?"bad":marginMm<need?"warn":"ok"); v.innerHTML = msgs.join(" ");
@@ -220,12 +220,12 @@ W.ablation = host=>{
 };
 
 W.tace = host=>{
-  const C = [["pvt","Portal vein thrombosis","tace"],["burden","Tumor burden >50%","tace"],["ehm","Extrahepatic metastases","tace"],["decomp","Decompensated cirrhosis (encephalopathy, tense ascites, Child-Pugh C)","tace"],["bili","Bilirubin >3 mg/dL","tace"],["preg","Pregnancy or breastfeeding","tare"],["gi","Uncorrectable GI reflux / shunt on MAA","tare"],["lung","Uncorrectable hepatopulmonary shunting","tare"]];
+  const C = [["pvt","Portal vein thrombosis","tace"],["burden","Tumour burden >50%","tace"],["ehm","Extrahepatic metastases","tace"],["decomp","Decompensated cirrhosis (encephalopathy, tense ascites, Child-Pugh C)","tace"],["bili","Bilirubin >3 mg/dL","tace"],["preg","Pregnancy or breastfeeding","tare"],["gi","Uncorrectable GI reflux / shunt on MAA","tare"],["lung","Uncorrectable hepatopulmonary shunting","tare"]];
   host.innerHTML = frame("TACE or TARE? Eligibility checker", `<div class="cklist">${C.map(c=>`<label class="chk"><input type="checkbox" data-k="${c[0]}"> ${c[1]}</label>`).join("")}</div><div class="grid2"><div class="verdict" data-a></div><div class="verdict" data-b></div></div>`, "Common contraindications to TACE and to TARE; real selection also depends on BCLC stage, liver function and local practice.");
   const up = ()=>{ const on = C.filter(c=>$(host,`[data-k="${c[0]}"]`).checked); const ta = on.filter(c=>c[2]==="tace"), tr = on.filter(c=>c[2]==="tare");
     const a = $(host,"[data-a]"), b = $(host,"[data-b]");
-    a.className = "verdict "+(ta.length?"bad":"ok"); a.innerHTML = `<b>TACE</b> (cTACE or DEB-TACE): ${ta.length?"contraindicated — "+ta.map(c=>c[1]).join("; "):"no listed contraindication. Expect post-embolization syndrome."}`;
-    b.className = "verdict "+(tr.length?"bad":"ok"); b.innerHTML = `<b>TARE / Y-90</b>: ${tr.length?"contraindicated — "+tr.map(c=>c[1]).join("; "):"possible"+(on.some(c=>c[0]==="pvt")?" — works despite portal vein thrombosis (no macro-embolization).":".")+" Needs MAA mapping; no significant post-embolization syndrome."}`; };
+    a.className = "verdict "+(ta.length?"bad":"ok"); a.innerHTML = `<b>TACE</b> (cTACE or DEB-TACE): ${ta.length?"contraindicated — "+ta.map(c=>c[1]).join("; "):"no listed contraindication. Expect post-embolisation syndrome."}`;
+    b.className = "verdict "+(tr.length?"bad":"ok"); b.innerHTML = `<b>TARE / Y-90</b>: ${tr.length?"contraindicated — "+tr.map(c=>c[1]).join("; "):"possible"+(on.some(c=>c[0]==="pvt")?" — works despite portal vein thrombosis (no macro-embolisation).":".")+" Needs MAA mapping; no significant post-embolisation syndrome."}`; };
   $$(host,"input").forEach(x=>x.onchange=up); up();
 };
 
@@ -246,7 +246,7 @@ W.brodel = host=>{
     const v = $(host,"[data-v]"); let cls, msg;
     if (p.x > 330) { cls="bad"; msg = "Too medial/vertical: you cross the renal sinus and hilar vessels near the spine."; }
     else if (p.x < 60) { cls="bad"; msg = "Too lateral: risk of colon (retrorenal) and you enter anterior to Brödel's plane through ventral branches."; }
-    else if (p.x <= 200) { cls="ok"; msg = "Posterolateral approach toward a posterior calyx along Brödel's relatively avascular plane, between ventral and dorsal arterial branches. 22 G needle, prone. Transient hematuria is expected; serious bleeding is rare."; }
+    else if (p.x <= 200) { cls="ok"; msg = "Posterolateral approach toward a posterior calyx along Brödel's relatively avascular plane, between ventral and dorsal arterial branches. 22 G needle, prone. Transient haematuria is expected; serious bleeding is rare."; }
     else { cls="warn"; msg = "Acceptable but steep: aim a little more lateral (posterolateral) so the tract runs along Brödel's plane into the calyx tip."; }
     v.className="verdict "+cls; v.textContent = msg; });
 };
@@ -260,16 +260,16 @@ W.dialysis = host=>{
 };
 W.linechooser = host=>{
   host.innerHTML = frame("Which venous access device?", `<div class="grid3"><label>Duration<select data-d><option value="d">Days</option><option value="w">Weeks–months</option><option value="y">Months–years, intermittent</option></select></label>
-   <label>Setting / use<select data-u><option value="icu">ICU resuscitation, pressure monitoring</option><option value="chemo">Chemotherapy / TPN</option><option value="hd">Hemodialysis / plasmapheresis</option><option value="abx">IV antibiotics</option></select></label>
-   <label>Patient<select data-p><option value="n">No special factors</option><option value="ckd">Chronic kidney disease (future fistula)</option><option value="inf">Bacteremia / positive cultures</option></select></label></div><div class="verdict" data-v></div>`);
+   <label>Setting / use<select data-u><option value="icu">ICU resuscitation, pressure monitoring</option><option value="chemo">Chemotherapy / TPN</option><option value="hd">Haemodialysis / plasmapheresis</option><option value="abx">IV antibiotics</option></select></label>
+   <label>Patient<select data-p><option value="n">No special factors</option><option value="ckd">Chronic kidney disease (future fistula)</option><option value="inf">Bacteraemia / positive cultures</option></select></label></div><div class="verdict" data-v></div>`);
   const up = ()=>{ const d = $(host,"[data-d]").value, u = $(host,"[data-u]").value, p = $(host,"[data-p]").value; let r;
-    if (u==="icu" || d==="d") r = "<b>Nontunneled central catheter</b> (bedside, local anesthesia, up to 5 lumens). Avoid leaving it for weeks–months (infection).";
+    if (u==="icu" || d==="d") r = "<b>Nontunnelled central catheter</b> (bedside, local anaesthesia, up to 5 lumens). Avoid leaving it for weeks–months (infection).";
     else if (d==="y" && u!=="hd") r = "<b>Subcutaneous port</b> via the internal jugular (IR). Sedation + antibiotic prophylaxis, snug pocket, access only with a Huber needle.";
-    else if (u==="hd" || d==="w") r = "<b>Tunneled catheter</b> (IR suite, sedation). Cuff ~1 cm from the skin exit. Lasts weeks–months (sometimes years).";
+    else if (u==="hd" || d==="w") r = "<b>Tunnelled catheter</b> (IR suite, sedation). Cuff ~1 cm from the skin exit. Lasts weeks–months (sometimes years).";
     if (u==="abx" && d==="w" && p!=="ckd") r += " A <b>PICC</b> (basilic vein first) is also reasonable.";
     if (p==="ckd") r += " <b class='badtxt'>No PICC</b>: preserve arm veins for a fistula; use neck veins.";
-    if (p==="inf" && !/Nontunneled/.test(r)) r = "<b class='badtxt'>Do not place a tunneled line or port</b> with ongoing infection or positive blood cultures. Use a temporary nontunneled catheter until cultures clear.";
-    $(host,"[data-v]").className="verdict"; $(host,"[data-v]").innerHTML = r + " Preferred vein: internal jugular, under US; aspirate to confirm, flush with heparinized saline."; };
+    if (p==="inf" && !/Nontunnell?ed/.test(r)) r = "<b class='badtxt'>Do not place a tunnelled line or port</b> with ongoing infection or positive blood cultures. Use a temporary nontunnelled catheter until cultures clear.";
+    $(host,"[data-v]").className="verdict"; $(host,"[data-v]").innerHTML = r + " Preferred vein: internal jugular, under US; aspirate to confirm, flush with heparinised saline."; };
   $$(host,"select").forEach(x=>x.onchange=up); up();
 };
 W.picc = host=>{

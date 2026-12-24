@@ -1,0 +1,4 @@
+/* Pages that are read: about, progress, page not found, the doors of the simulator cases. Tokens and controls: radyssey.css */
+.page { max-width: 46rem; margin: 0 auto; padding: clamp(34px, 6vw, 64px) 24px 80px; font: 17px/1.62 var(--rdy-serif); } .page.wide { max-width: 68rem; }
+.page h1 { font: 400 clamp(34px, 5vw, 48px)/1.08 var(--rdy-big); letter-spacing: -.012em; margin-bottom: 14px; } .page h2 { font-size: 26px; margin: 42px 0 10px; scroll-margin-top: 80px; } .page h3 { font-size: 20px; margin: 26px 0 6px; } .page p { margin: 0 0 14px; } .page ul { margin: 0 0 14px; padding-left: 20px; } .page li { margin: 0 0 9px; } .page b { font-weight: 600; }
+.page .lede { font-size: 19.6px; line-height: 1.5; color: var(--rdy-slate); } .page .go { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--rdy-font); margin: 22px 0; } .page .fine { color: var(--rdy-mute); font-size: 15px; margin-top: 34px; }

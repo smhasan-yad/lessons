@@ -1,4 +1,5 @@
-# Builds the Quarto site in site/ and deploys it to GitHub Pages on every push to main.
+# Builds the site in site/ and puts it on GitHub Pages on every push to main.
+# Needs only Node: no packages, no Quarto, no Python. The same command builds it on your own computer.
 # One-time setup on GitHub: Settings > Pages > Build and deployment > Source: "GitHub Actions".
 name: Publish site
 
@@ -21,15 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.10.19
-      - uses: actions/setup-python@v5
+          fetch-depth: 0          # the sitemap takes each page's date from its last commit
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.x"
-      # Render also runs the post-render steps in site/_quarto.yml (sitemap_extra.py, move_header.py)
-      - name: Render
-        run: quarto render site
+          node-version: 22
+      # Stops here, before anything is published, if a page links to a missing file or an old address is lost
+      - name: Build
+        run: node lessons-src/site-tools/build.mjs
+      - name: Check the simulator's physics
+        run: node lessons-src/interventional-radiology/tools/test_dsa_core.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/_site

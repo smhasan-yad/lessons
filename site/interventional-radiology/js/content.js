@@ -4,7 +4,7 @@
    <span class="v3d" data-v="id">text</span> links to a vessel in the 3D explorer. */
 window.IR_TRACKS = [
   {key:"foundations", title:"Foundations", sub:"Start here: safety, the kit, access, reading a run and the anatomy you catheterise."},
-  {key:"vascular", title:"Vascular problems", sub:"Bleeding, ischemia, veins and portal hypertension, worked as clinical problems."},
+  {key:"vascular", title:"Vascular problems", sub:"Bleeding, ischaemia, veins and portal hypertension, worked as clinical problems."},
   {key:"organ", title:"Oncology and non-vascular", sub:"Tumour therapies, bile ducts, kidney and pelvis, lines, drains and tubes."}
 ];
 window.IR_SECTIONS = []; window.IR_MCQ = []; window.IR_CARDS = []; window.IR_NUMBERS = [];

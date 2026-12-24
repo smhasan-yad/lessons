@@ -32,18 +32,18 @@ W._h = {frame, stepper, drill, $, $$};
 /* ---------------- INTRO ---------------- */
 W.npo = host=>{
   host.innerHTML = frame("Fasting check (ASA)", `<div class="grid3">
-   <label>Anesthesia<select data-a><option value="local">Local only</option><option value="sed" selected>Moderate sedation / MAC / GA</option></select></label>
+   <label>Anaesthesia<select data-a><option value="local">Local only</option><option value="sed" selected>Moderate sedation / MAC / GA</option></select></label>
    <label>Last intake<select data-f><option value="8">Full meal (meat, fried, fatty)</option><option value="6">Light meal (toast + clear liquids)</option><option value="2">Clear liquids (water, black coffee)</option></select></label>
    <label>Hours since <input type="range" min="0" max="12" step="0.5" value="4" data-h><output data-o>4 h</output></label></div><div class="verdict" data-v></div>`);
   const up = ()=>{ const a = $(host,"[data-a]").value, f = +$(host,"[data-f]").value, h = +$(host,"[data-h]").value; $(host,"[data-o]").textContent = h+" h";
     const v = $(host,"[data-v]");
-    if (a==="local") { v.className="verdict ok"; v.textContent="No fasting needed for local anesthesia."; return; }
+    if (a==="local") { v.className="verdict ok"; v.textContent="No fasting needed for local anaesthesia."; return; }
     v.className = "verdict "+(h>=f?"ok":"bad"); v.textContent = h>=f ? `Fasted enough (needs ${f} h).` : `Wait ${f-h} more hour${f-h===1?"":"s"}: this intake needs ${f} h before sedation.`; };
   $$(host,"select,input").forEach(x=>x.oninput=up); up();
 };
 
 const PROCS = [
- ["Port or tunneled line placement","low","clean",["all","sedation"]],
+ ["Port or tunnelled line placement","low","clean",["all","sedation"]],
  ["Diagnostic angiography / angioplasty (<6 Fr)","low","clean",["all","sedation","angio"]],
  ["Arterial intervention with >7 Fr sheath","high","clean",["all","sedation","angio"]],
  ["IVC filter placement","low","clean",["all","sedation","angio","ivc"]],
@@ -57,15 +57,15 @@ const PROCS = [
  ["Catheter-directed thrombolysis","high","clean",["all","sedation","angio","lysis"]],
  ["TIPS","high","cc",["all","sedation","angio","tips"]],
  ["TACE","low","cc",["all","sedation","angio","embo","tace"]],
- ["Uterine fibroid embolization","low","cc",["all","sedation","angio","embo","pelvic","ufe"]],
- ["GI bleed embolization","low","cc",["all","sedation","angio","embo","gi"]],
+ ["Uterine fibroid embolisation","low","cc",["all","sedation","angio","embo","pelvic","ufe"]],
+ ["GI bleed embolisation","low","cc",["all","sedation","angio","embo","gi"]],
  ["Biliary drainage (PTC)","high","dirty",["all","sedation","biliary"]],
  ["Cholecystostomy","high","dirty",["all","sedation","biliary"]],
  ["Nephrostomy","high","dirty",["all","sedation","gu"]],
  ["Gastrostomy","high","dirty",["all","sedation","gtube"]],
- ["Tumor ablation","high","cc",["all","sedation","ablation"]]
+ ["Tumour ablation","high","cc",["all","sedation","ablation"]]
 ];
-const RISK = {all:"Infection, bleeding, target organ damage", sedation:"Respiratory/cardiac depression, allergy", angio:"Contrast risks; hematoma, pseudoaneurysm, thrombosis, dissection", lung:"Pneumothorax, systemic air embolism", embo:"Nontarget embolization, post-embolization syndrome", biopsy:"Nondiagnostic sample", tace:"Hepatic failure, biloma/abscess", gi:"Bowel infarction", pelvic:"Buttock claudication, rectal/bladder ischemia, impotence", biliary:"Biliary sepsis, bile leak", gu:"Urosepsis", ivc:"Migration, perforation, IVC thrombosis", lysis:"Severe bleeding incl. cerebral hemorrhage, reperfusion syndrome, distal embolization", gtube:"Malposition (peritoneum/colon), bowel damage", tips:"Hepatic failure, encephalopathy, death", tjlb:"Capsular perforation (severe bleeding)", ufe:"Premature menopause, reduced fertility, fibroid expulsion (submucosal)", ablation:"Collateral damage (esp. bowel), biliary stricture, abscess"};
+const RISK = {all:"Infection, bleeding, target organ damage", sedation:"Respiratory/cardiac depression, allergy", angio:"Contrast risks; haematoma, pseudoaneurysm, thrombosis, dissection", lung:"Pneumothorax, systemic air embolism", embo:"Nontarget embolisation, post-embolisation syndrome", biopsy:"Nondiagnostic sample", tace:"Hepatic failure, biloma/abscess", gi:"Bowel infarction", pelvic:"Buttock claudication, rectal/bladder ischaemia, impotence", biliary:"Biliary sepsis, bile leak", gu:"Urosepsis", ivc:"Migration, perforation, IVC thrombosis", lysis:"Severe bleeding incl. cerebral haemorrhage, reperfusion syndrome, distal embolisation", gtube:"Malposition (peritoneum/colon), bowel damage", tips:"Hepatic failure, encephalopathy, death", tjlb:"Capsular perforation (severe bleeding)", ufe:"Fibroid expulsion (submucosal), early menopause, reduced fertility", ablation:"Injury to neighbouring organs (esp. bowel), biliary stricture, abscess"};
 const ABX = {clean:["Clean","Antibiotics generally not needed"], cc:["Clean-contaminated","Consider antibiotics"], dirty:["Dirty","Antibiotics recommended"]};
 W.checklist = host=>{
   host.innerHTML = frame("Pre-procedure checklist builder", `<select data-p>${PROCS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select><div data-out class="ckout"></div>`, "Pick a procedure to assemble its bleeding-risk class, antibiotic class and consent risks.");
@@ -127,20 +127,20 @@ W.wires = host=>{
 
 const CATH = {
  pigtail:{n:"Pigtail / OmniFlush (flush)", p:"M20 140 V40 C20 10 60 10 60 35 C60 55 35 55 35 40", d:"Many sideholes, high flow. Aorta, IVC, pulmonary artery; up-and-over to the contralateral iliac."},
- c2:{n:"C2 (Cobra)", p:"M20 140 V60 C20 30 40 25 55 35 L65 45", d:"C2 (Cobra) and SOS are both commonly used for basic visceral selection (celiac, SMA, renal); SOS is a reverse-curve design."},
+ c2:{n:"C2 (Cobra)", p:"M20 140 V60 C20 30 40 25 55 35 L65 45", d:"C2 (Cobra) and SOS are both commonly used for basic visceral selection (coeliac, SMA, renal); SOS is a reverse-curve design."},
  sos:{n:"SOS Omni", p:"M20 140 V40 C20 10 55 10 55 40 L55 75", d:"Reverse curve; basic visceral selection; formed in the aorta and pulled down into the origin."},
- mick:{n:"Mickelson", p:"M20 140 V40 C20 5 70 5 70 40 C70 60 55 70 48 62", d:"For difficult selections: bronchial, intercostal, lumbar arteries. Must be reformed in a large artery."},
+ mick:{n:"Mickelson", p:"M20 140 V40 C20 5 70 5 70 40 C70 60 55 70 48 62", d:"For difficult origins: bronchial, intercostal, lumbar arteries. It has to regain its shape in a wide artery first."},
  sim:{n:"Simmons (Sidewinder)", p:"M20 140 V30 C20 5 60 5 60 30 L60 95 L72 105", d:"Very stable for difficult selections (acute downward origins). Must be reformed."},
  bern:{n:"Berenstein / Kumpe / MPA", p:"M20 140 V45 L38 25", d:"Angled tip; general purpose, venous work, crossing lesions."}
 };
 W.catheters = host=>{
   const items = [
-   {q:"Selective bronchial artery angiography for hemoptysis.", a:"mick", why:"A Mickelson-type catheter is a commonly used shape for bronchial, intercostal and lumbar arteries."},
-   {q:"Abdominal aortogram, 15 cc/s for 30 cc.", a:"pigtail", why:"Large-vessel runs need a multi-sidehole high-flow (flush) catheter."},
+   {q:"Selective bronchial artery angiography for haemoptysis.", a:"mick", why:"A Mickelson-type catheter is a commonly used shape for bronchial, intercostal and lumbar arteries."},
+   {q:"Abdominal aortogram, 15 mL/s for 30 mL.", a:"pigtail", why:"Large-vessel runs need a multi-sidehole high-flow (flush) catheter."},
    {q:"Selecting the SMA for a GI bleed workup.", a:"c2", why:"C2 or SOS reverse-curve catheters for basic visceral selection."},
    {q:"From the right groin, enter the left common iliac artery.", a:"pigtail", why:"Up-and-over with a flush catheter (pigtail/OmniFlush) selects the contralateral iliac."},
    {q:"A steeply downward-angled visceral origin where the C2 keeps falling out.", a:"sim", why:"Simmons catheters give excellent stability for difficult selections (must be reformed)."},
-   {q:"Inferior vena cavogram before IVC filter placement.", a:"pigtail", why:"Cavogram is done with a high-flow (pigtail) catheter, 20 cc/s for 30 cc."}];
+   {q:"Inferior vena cavogram before IVC filter placement.", a:"pigtail", why:"Cavogram is done with a high-flow (pigtail) catheter, 20 mL/s for 30 mL."}];
   host.innerHTML = frame("Catheter shapes", `<div class="cathrow">${Object.entries(CATH).map(([k,c])=>`<button class="cathbtn" data-k="${k}"><svg viewBox="0 0 90 150"><path d="${c.p}"/></svg><span>${c.n.split(" (")[0]}</span></button>`).join("")}</div><div class="winfo muted">Click a catheter.</div><div data-drill></div>`);
   $$(host,".cathbtn").forEach(b=>b.onclick=()=>{ $$(host,".cathbtn").forEach(x=>x.classList.remove("on")); b.classList.add("on"); const c = CATH[b.dataset.k]; $(host,".winfo").innerHTML = `<b>${c.n}:</b> ${c.d}`; });
   drill($(host,"[data-drill]"), "Pick the catheter", items, Object.entries(CATH).map(([k,c])=>({k,l:c.n.split(" (")[0]})));
@@ -197,13 +197,13 @@ W.embolic = host=>{
   const ch = [{k:"coil",l:"Coils"},{k:"plug",l:"Plug"},{k:"particles",l:"Particles"},{k:"glue",l:"Glue"},{k:"scler",l:"Sclerosant"},{k:"gel",l:"Gelfoam"}];
   const items = [
    {q:"Unstable pelvic fracture with bleeding from several internal iliac branches.", a:"gel", why:"Rapid nonselective Gelfoam of the whole division: temporary (2–6 weeks), quick, collaterals protect the pelvis."},
-   {q:"Massive hemoptysis from hypertrophied bronchial arteries in cystic fibrosis.", a:"particles", why:"Particles to near-stasis; coils are avoided because rebleeding is common and coils block re-access."},
+   {q:"Massive haemoptysis from hypertrophied bronchial arteries in cystic fibrosis.", a:"particles", why:"Particles to near-stasis; coils are avoided because rebleeding is common and coils block re-access."},
    {q:"Pulmonary AVM with a 5 mm feeding artery in a patient with HHT.", a:"coil", why:"Coils are mandatory; particles would cross the right-to-left shunt to the brain."},
    {q:"Splenic artery aneurysm, 3 cm, in a woman planning pregnancy.", a:"coil", why:"Coils: distal to the neck first, then proximal."},
    {q:"Symptomatic uterine fibroids.", a:"particles", why:"Particles (trisacryl gelatin microspheres, PVA) are the US standard for fibroid UAE."},
-   {q:"Postpartum hemorrhage from the uterine artery.", a:"gel", why:"Gelatin foam is usually used for postpartum hemorrhage."},
+   {q:"Postpartum haemorrhage from the uterine artery.", a:"gel", why:"Gelatin foam is usually used for postpartum haemorrhage."},
    {q:"High-flow splenic artery injury in a trauma patient; large vessel.", a:"plug", why:"Plugs act like coils in larger, high-flow vessels (splenic trauma, PARTO)."},
-   {q:"Thoracic duct leak after esophagectomy, duct already coiled as scaffold.", a:"glue", why:"n-BCA glue mixed 1:1 with lipiodol polymerizes on the coil matrix."},
+   {q:"Thoracic duct leak after oesophagectomy, duct already coiled as scaffold.", a:"glue", why:"n-BCA glue mixed 1:1 with lipiodol polymerizes on the coil matrix."},
    {q:"Low-flow venous malformation of the forearm.", a:"scler", why:"Sclerosants (STS, polidocanol, ethanol) damage endothelium; used for lymphovascular malformations and varices."},
    {q:"Pelvic venous congestion: after coils in the inferior ovarian vein, what goes above?", a:"scler", why:"Liquid embolic or foam sclerotherapy above the coils; coils alone recur often."}];
   // coil animation
@@ -251,9 +251,9 @@ W.femoral = host=>{
     const ax = 222 + (p.y-40)*0.045; const off = p.x - ax; const ligY = 70 + (ax-80)*0.32;
     let cls="bad", msg="";
     if (Math.abs(off) > 14) msg = off<0 ? "Too lateral: that is the femoral nerve territory (N of NAVL)." : "Too medial: you are in the femoral vein (V).";
-    else if (p.y < ligY) msg = "Above the inguinal ligament (external iliac). No bony backstop for compression and high risk of RETROPERITONEAL hematoma, which can be fatal.";
+    else if (p.y < ligY) msg = "Above the inguinal ligament (external iliac). No bony backstop for compression and high risk of RETROPERITONEAL haematoma, which can be fatal.";
     else if (p.y < 205) msg = "Over the upper femoral head: acceptable, but you are close to the ligament. Aim a little lower, at the inferomedial margin.";
-    else if (p.y <= 250) { cls = "ok"; msg = `Inferomedial femoral head: ideal. Hard surface to compress against, artery beside the nerve. Angle the needle 45° ${dir==="retro"?"cranially":"caudally"} for ${dir==="retro"?"retrograde":"antegrade"} access. Hold ≥15 min, ~1 cm above the skin nick.`; }
+    else if (p.y <= 250) { cls = "ok"; msg = `Inferomedial femoral head: ideal. Hard surface to compress against, vein less likely to lie behind the artery. Angle the needle 45° ${dir==="retro"?"cranially":"caudally"} for ${dir==="retro"?"retrograde":"antegrade"} access. Hold ≥15 min, ~1 cm above the skin nick.`; }
     else msg = "Below the femoral head: near the bifurcation, no backstop, and the femoral vein lies DEEP to the artery here → risk of AV fistula (and SFA/profunda puncture).";
     $(host,"[data-mark]").innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="7" class="mark ${cls}"/><line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${p.y+(dir==="retro"?30:-30)}" class="needle"/>`;
     const v = $(host,"[data-v]"); v.className = "verdict "+cls; v.textContent = msg; if (window.IRStudy && cls==="ok") IRStudy.mark("femoral-ok");
@@ -272,9 +272,9 @@ W.barbeau = host=>{
 };
 
 W.rates = host=>{
-  const R = [["Aortic arch (aortogram)",25,50],["Abdominal aorta",15,30],["Inferior vena cavogram",20,30],["Mesenteric artery",5,25],["Renal artery",5,15],["Distal artery",3,12]];
-  host.innerHTML = frame("Injection rates: \"cc/s for total cc\"", `<div class="rates">${R.map(r=>`<div class="rate"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]*4}%"></i></div><b>${r[1]} for ${r[2]}</b></div>`).join("")}</div>
-   <div class="drillmini"><b>Recall drill:</b> <span data-q></span> <input data-a placeholder="e.g. 15 for 30" size="10"> <button class="btn sm" data-c>Check</button> <span data-f></span></div>`, "Vessel diameter in mm ≈ rate in cc/s; total volume reflects the size of the vascular bed.");
+  const R = [["Aortic arch (aortogram)",25,50],["Abdominal aorta",15,30],["Inferior vena cavogram",20,30],["Mesenteric artery",5,25],["Renal artery",5,10],["Distal artery",3,12]];
+  host.innerHTML = frame("Injection rates: \"mL/s for total mL\"", `<div class="rates">${R.map(r=>`<div class="rate"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]*4}%"></i></div><b>${r[1]} for ${r[2]}</b></div>`).join("")}</div>
+   <div class="drillmini"><b>Recall drill:</b> <span data-q></span> <input data-a placeholder="e.g. 15 for 30" size="10"> <button class="btn sm" data-c>Check</button> <span data-f></span></div>`, "Vessel diameter in mm ≈ rate in mL/s; total volume reflects the size of the vascular bed.");
   let cur; const nq = ()=>{ cur = R[Math.floor(Math.random()*R.length)]; $(host,"[data-q]").textContent = cur[0]+"?"; $(host,"[data-a]").value=""; $(host,"[data-f]").textContent=""; };
   $(host,"[data-c]").onclick = ()=>{ const n = ($(host,"[data-a]").value.match(/\d+/g)||[]).map(Number); const ok = n[0]===cur[1] && n[1]===cur[2];
     $(host,"[data-f]").innerHTML = ok?'<span class="good">✓</span>':`<span class="badtxt">✗ ${cur[1]} for ${cur[2]}</span>`; if (window.IRStudy) IRStudy.logQuiz("rates", ok); setTimeout(nq, ok?800:2200); };
@@ -319,12 +319,12 @@ W.dsa = host=>{
 };
 
 W.landmarks = host=>{
-  const LV = ["T10","T11","T12","L1","L2","L3","L4","L5"]; const Q = [["Celiac trunk","T12","body"],["SMA","T12–L1","disc"],["Renal arteries","L1–L2","disc"],["IMA","L3","body"],["Bronchial arteries (thoracic)","T5–T6",null],["Cisterna chyli","L1–L3",null]];
+  const LV = ["T10","T11","T12","L1","L2","L3","L4","L5"]; const Q = [["Coeliac trunk","T12","body"],["SMA","T12–L1","disc"],["Renal arteries","L1–L2","disc"],["IMA","L3","body"],["Bronchial arteries (thoracic)","T5–T6",null],["Cisterna chyli","L1–L3",null]];
   host.innerHTML = frame("Where does it arise? Click the level", `<div class="lmwrap"><svg viewBox="0 0 260 420" data-s class="lmsvg"></svg><div><div data-q class="lmq"></div><div data-f></div><button class="btn sm" data-n>Next</button><button class="btn sm ghost" data-sh>Show all</button></div></div>`);
   const svg = $(host,"[data-s]"); let s = ""; LV.forEach((n,i)=>{ const y = 20+i*50; s += `<rect x="40" y="${y}" width="70" height="38" rx="8" class="vb" data-lv="${n}"/><text x="30" y="${y+24}" text-anchor="end">${n}</text>`; if(i<LV.length-1) s+=`<rect x="44" y="${y+39}" width="62" height="10" rx="3" class="disc" data-lv="${n}–${LV[i+1]}"/>`; });
   s += `<rect x="135" y="10" width="26" height="340" rx="12" class="aorta"/><g data-br></g>`; svg.innerHTML = s;
   const yOf = lv => { const m = lv.split("–"); const i = LV.indexOf(m[0]); return m.length>1 ? 20+i*50+44 : 20+i*50+19; };
-  const branches = [["Celiac","T12"],["SMA","T12–L1"],["Renals","L1–L2"],["IMA","L3"]];
+  const branches = [["Coeliac","T12"],["SMA","T12–L1"],["Renals","L1–L2"],["IMA","L3"]];
   let cur;
   const next = ()=>{ const pool = Q.filter(q=>q[2]); cur = pool[Math.floor(Math.random()*pool.length)]; $(host,"[data-q]").innerHTML = `Where does the <b>${cur[0]}</b> arise?`; $(host,"[data-f]").innerHTML=""; $$(svg,".vb,.disc").forEach(r=>r.classList.remove("ok","bad")); };
   $$(svg,"[data-lv]").forEach(r=>r.onclick=()=>{ const ok = r.dataset.lv===cur[1]; r.classList.add(ok?"ok":"bad"); if(!ok) $$(svg,`[data-lv="${cur[1]}"]`).forEach(x=>x.classList.add("ok"));
@@ -336,10 +336,10 @@ W.landmarks = host=>{
 
 W.celiac = host=>{
   const base = {celiac:[200,60,200,110], lga:[200,110,150,40], splenic:[200,110,380,110], cha:[200,110,110,130], gda:[110,130,105,215], pha:[110,130,80,80], rha:[80,80,25,60], lha:[80,80,120,35], cystic:[45,68,40,120], rgea:[105,215,250,250], lgea:[380,110,300,248]};
-  const lab = {celiac:"celiac trunk", lga:"left gastric", splenic:"splenic", cha:"common hepatic", gda:"GDA", pha:"proper hepatic", rha:"right hepatic", lha:"left hepatic", cystic:"cystic", rgea:"R gastroepiploic", lgea:"L gastroepiploic"};
-  host.innerHTML = frame("Celiac axis and hepatic arterial variants", `<div class="row">${[["normal","Classic (75%)"],["rrha","Replaced RHA (10–18%)"],["rlha","Replaced LHA (11–12%)"],["arha","Accessory RHA"],["alha","Accessory LHA"]].map(([k,l])=>`<button class="btn sm ghost" data-k="${k}">${l}</button>`).join("")}</div>
+  const lab = {celiac:"coeliac trunk", lga:"left gastric", splenic:"splenic", cha:"common hepatic", gda:"GDA", pha:"proper hepatic", rha:"right hepatic", lha:"left hepatic", cystic:"cystic", rgea:"R gastroepiploic", lgea:"L gastroepiploic"};
+  host.innerHTML = frame("Coeliac axis and hepatic arterial variants", `<div class="row">${[["normal","Classic (75%)"],["rrha","Replaced RHA (10–18%)"],["rlha","Replaced LHA (11–12%)"],["arha","Accessory RHA"],["alha","Accessory LHA"]].map(([k,l])=>`<button class="btn sm ghost" data-k="${k}">${l}</button>`).join("")}</div>
    <svg viewBox="0 0 420 330" class="celsvg" data-s></svg><div class="verdict" data-v></div><div class="row"><a class="btn sm ghost" href="#/explorer?v=celiac">Open in 3D</a></div>`);
-  const T = {normal:"Celiac → left gastric, common hepatic, splenic. CHA → GDA → proper hepatic → right + left hepatic; cystic from the RHA.", rrha:"Right hepatic arises from the SMA (no RHA from the proper hepatic). Cystic arises from the RRHA. Know it before lap chole; good for a living right-lobe donor; worse for a recipient.", rlha:"Left hepatic arises from the left gastric. Clinically important in gastrectomy.", arha:"Extra artery from the SMA to the right lobe, with a normal RHA also present.", alha:"Extra artery from the left gastric to the left lobe, with a normal LHA also present."};
+  const T = {normal:"Coeliac → left gastric, common hepatic, splenic. CHA → GDA → proper hepatic → right + left hepatic; cystic from the RHA.", rrha:"Right hepatic arises from the SMA (no RHA from the proper hepatic). Cystic arises from the RRHA. Know it before lap chole; good for a living right-lobe donor; worse for a recipient.", rlha:"Left hepatic arises from the left gastric. Clinically important in gastrectomy.", arha:"Extra artery from the SMA to the right lobe, with a normal RHA also present.", alha:"Extra artery from the left gastric to the left lobe, with a normal LHA also present."};
   const show = k=>{ $$(host,"[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===k)); let s = `<rect x="185" y="20" width="30" height="300" rx="14" class="aorta"/><text x="200" y="14" text-anchor="middle" class="muted">aorta</text>`;
     const line = (id,c,cls)=>`<g class="cl ${cls||""}"><line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}"/><text x="${(c[0]+c[2])/2+4}" y="${(c[1]+c[3])/2-4}">${lab[id]||id}</text></g>`;
     Object.entries(base).forEach(([id,c])=>{ if (k==="rrha" && (id==="rha"||id==="cystic")) return; if (k==="rlha" && id==="lha") return; s += line(id,c); });

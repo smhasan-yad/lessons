@@ -25,8 +25,8 @@
 .oncall .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
 .oncall .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
 .oc-tag{font-weight:600}
-.oc-fb{max-width:68ch;margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--line);background:var(--field);border-radius:0 4px 4px 0}
-.oc-fb.ok{border-left-color:var(--good)} .oc-fb.no{border-left-color:var(--bad)}
+.oc-fb{max-width:68ch;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);background:var(--field);border-radius:5px}
+.oc-fb.ok{border-color:var(--good)} .oc-fb.no{border-color:var(--bad)}
 .oc-fb strong{display:block;margin-bottom:2px}
 .oc-fb p{margin:6px 0 0}
 .oc-why .chip{min-height:32px}

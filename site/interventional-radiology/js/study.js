@@ -70,7 +70,7 @@ IRStudy.renderNumbers = function(host){
   const rowsOf = sec => IR_CARDS.filter(c=>c.section===sec.key && has(c)).map(c=>[c.front, c.back, window.IRCite(c.refs, {kind:"c", id:c.id})]).concat((window.IR_NUMBERS||[]).filter(x=>x.section===sec.key).map(x=>[x.label, x.value, window.IRCite(x.refs)]));
   const total = secs.reduce((a,s)=>a+rowsOf(s).length, 0);
   host.innerHTML = `<div class="page pq numbers"><h1>Numbers to know</h1><p class="lead">Thresholds, doses, rates, sizes and levels from every module: each flashcard with a number, plus figures from the lessons that have no card, with their sources. Filter it, or print it as a one-page review.</p>
-   <div class="row pq-tools"><label class="pq-find"><span class="pq-sr">Filter numbers</span><input type="search" placeholder="Filter, for example INR, cc/s or mm" data-f></label><button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+   <div class="row pq-tools"><label class="pq-find"><span class="pq-sr">Filter numbers</span><input type="search" placeholder="Filter, for example INR, mL/s or mm" data-f></label><button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
    <p class="muted small" data-count role="status" aria-live="polite">${total} figures</p>
    ${secs.map(sec=>{ const cs = rowsOf(sec); if (!cs.length) return ""; return `<section class="pq-panel" data-sec><h2>${sec.num}. ${esc(sec.title)}</h2><table class="t pq-nt"><tbody>${cs.map(([f,b,src])=>`<tr data-row><td class="pq-nq">${esc(f)}</td><td class="pq-na"><b>${esc(b)}</b></td><td class="muted small pq-ns">${src}</td></tr>`).join("")}</tbody></table></section>`; }).join("")}</div>`;
   const cnt = q$(host, "[data-count]");
@@ -204,9 +204,9 @@ function runQuiz(box, qs, opts){
   }
   show(true);
 }
-IRStudy.miniQuiz = function(host, sec, n){
-  const draw = ()=>{ const qs = shuffle(IR_MCQ.filter(q=>q.section===sec)).slice(0, n||3);
-    host.innerHTML = `<div class="miniq pq"><h4>Quick check</h4><div></div></div>`;
+IRStudy.miniQuiz = function(host, sec, n, topic){
+  const draw = ()=>{ const qs = shuffle(IR_MCQ.filter(q=>q.section===sec && (!topic || q.t===topic))).slice(0, n||3); if (topic && !qs.length) { host.innerHTML = ""; return; }
+    host.innerHTML = `<div class="miniq pq">${topic ? "<h2>Quick check</h2>" : ""}<div></div></div>`;
     if (!qs.length) { q$(host, ".miniq > div").innerHTML = `<p class="muted">No questions for this module yet.</p>`; return; }
     runQuiz(q$(host, ".miniq > div"), qs, {mini:true, restart:draw}); };
   draw();

@@ -1,8 +1,9 @@
 Inside the magnet: MRI hardware and physics
 
-The 3D models, drawings and the digital brain phantom on this page are original and generated in the browser; no patient images are used.
+The 3D models, the simulations, the drawings and the virtual patient of this lesson are original. The patient is made of equations; no patient images are used.
+Texts, physics and labs come from the author's own atlas "One Patient, Six Machines". Tissue values and facts: see the sources at the end of each chapter.
 
-atlas.js includes three.js (https://threejs.org), used under the MIT License:
+The 3D views use three.js (https://threejs.org), file ../assets/bench/three.min.js, and its OrbitControls (orbit.js), under the MIT License:
 
 The MIT License
 
