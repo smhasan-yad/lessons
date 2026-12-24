@@ -10,7 +10,7 @@
   --rdy-beam: #ffe14d; --rdy-beam-ink: #ffe14d; --rdy-beam-wash: #ffe14d1f; --rdy-on-beam: #1b2430; --rdy-line: #ffe14d;
   --rdy-on: #e6eff7; --rdy-on-ink: #10202f; --rdy-veil: #ffffff0d;
   --rdy-good: #7fd495; --rdy-good-wash: #5fbf7726; --rdy-bad: #ff9f94; --rdy-bad-wash: #f0736a26;
-  --rdy-ir: #e2932f; --rdy-us: #27b09f; --rdy-mr: #a28cf2; --rdy-room: var(--rdy-ir);
+  --rdy-ir: #e2932f; --rdy-us: #27b09f; --rdy-mr: #a28cf2; --rdy-xr: #dca23f; --rdy-ct: #ee7f9f; --rdy-nm: #94bd3f; --rdy-safe: #ee8560; --rdy-ph: #57b6cf; --rdy-room: var(--rdy-ir);
   --rdy-ttp-1: #D6334A; --rdy-ttp-2: #EE8F2F; --rdy-ttp-3: #E8C547; --rdy-ttp-4: #3BAA6E; --rdy-ttp-5: #3f97dd;
   --rdy-ttp: linear-gradient(90deg, var(--rdy-ttp-1), var(--rdy-ttp-2) 25%, var(--rdy-ttp-3) 50%, var(--rdy-ttp-4) 75%, var(--rdy-ttp-5));
   /* pictures and 3D scenes: the same in both lights */
@@ -31,11 +31,11 @@
   --rdy-beam: #ffd83a; --rdy-beam-ink: #6b5000; --rdy-beam-wash: #ffe89a80; --rdy-on-beam: #1b2430; --rdy-line: #cda000;
   --rdy-on: #1c3049; --rdy-on-ink: #ffffff; --rdy-veil: #16242f0d;
   --rdy-good: #17713a; --rdy-good-wash: #17713a1c; --rdy-bad: #a92f25; --rdy-bad-wash: #a92f251a;
-  --rdy-ir: #a9610a; --rdy-us: #0f7567; --rdy-mr: #6246c9;
+  --rdy-ir: #a9610a; --rdy-us: #0f7567; --rdy-mr: #6246c9; --rdy-xr: #8a5b00; --rdy-ct: #b32a57; --rdy-nm: #52700f; --rdy-safe: #ab421c; --rdy-ph: #176c84;
   --logo-brand: #415bea; --logo-ink: #191d20;
   color-scheme: light;
 }
-.room-ir { --rdy-room: var(--rdy-ir); } .room-us { --rdy-room: var(--rdy-us); } .room-mr { --rdy-room: var(--rdy-mr); }
+.room-ir { --rdy-room: var(--rdy-ir); } .room-us { --rdy-room: var(--rdy-us); } .room-mr { --rdy-room: var(--rdy-mr); } .room-xr { --rdy-room: var(--rdy-xr); } .room-ct { --rdy-room: var(--rdy-ct); } .room-nm { --rdy-room: var(--rdy-nm); } .room-safe { --rdy-room: var(--rdy-safe); } .room-ph { --rdy-room: var(--rdy-ph); }
 
 *, *::before, *::after { box-sizing: border-box; font-variant-numeric: var(--num, lining-nums) !important; }   /* figures of one height; --num: lining-nums tabular-nums for columns */
 [hidden] { display: none !important; }

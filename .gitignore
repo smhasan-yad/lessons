@@ -9,6 +9,7 @@ _site/
 
 # Private planning notes: not for the public repository
 /lessons-src/atlas-path.txt
+/lessons-src/private-words.txt
 /PLAN.md
 /LAUNCH_PROMPT.md
 /handoff_journal.md

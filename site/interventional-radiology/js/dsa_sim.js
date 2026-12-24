@@ -118,6 +118,7 @@ function mount2(body, opts){
     <div class="sx-panel sx-case on" id="sxp-case" data-panel="case" role="tabpanel" aria-labelledby="sxt-case" tabindex="0">
       <label class="sx-field">Case <select data-case><option value="">Free practice</option>${CASES.map(c=>`<option value="${c.k}">${casesDone()[c.k]?"✓ ":""}${c.n}</option>`).join("")}</select></label>
       <div class="sx-casecard" data-casecard></div>
+      <p class="phy">How subtraction makes this picture: <a href="../physics/#carm?mode=dsa&inj=1">Fluoroscopy and angiography</a>, in the physics course.</p>
     </div>
 
     <div class="sx-panel" id="sxp-inj" data-panel="inj" role="tabpanel" aria-labelledby="sxt-inj" tabindex="0" hidden>

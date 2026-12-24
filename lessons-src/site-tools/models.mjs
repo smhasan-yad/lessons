@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), dir = join(root, 'site/assets/bench/models');
 /** Rooms of the gallery, in this order. A model names its room (g) and its place in it (o) in its words. */
-export const GROUPS = [['in', 'Get in'], ['open', 'Open a vessel'], ['close', 'Stop the flow'], ['divert', 'Filter and divert'], ['organ', 'Reach an organ'], ['stay', 'Leave something in'], ['room', 'The room'], ['us', 'Ultrasound'], ['mr', 'MRI']];
+export const GROUPS = [['in', 'Get in'], ['open', 'Open a vessel'], ['close', 'Stop the flow'], ['divert', 'Filter and divert'], ['organ', 'Reach an organ'], ['stay', 'Leave something in'], ['room', 'The room'], ['xr', 'X-ray'], ['ct', 'CT'], ['us', 'Ultrasound'], ['mr', 'MRI'], ['nm', 'Nuclear medicine'], ['safe', 'Measuring radiation']];
 export function models(quiet) {
   const box = { WORDS: {} }; box.window = box; vm.createContext(box); const list = {};
   for (const f of readdirSync(dir).filter(f => f.endsWith('.words.js')).sort()) {

@@ -1,14 +1,16 @@
 // Presses buttons, links, sliders and menus at random, much faster than a person, and leaves pages while they are still loading.
 // Finds what orderly tests miss: a picture that arrives after its setting has changed, a model that is closed while it is being fetched.
-//   node lessons-src/site-tools/check-hammer.mjs [mri] [ir] [rest] [--seed 7] [--only text] [--for 5000]
+//   node lessons-src/site-tools/check-hammer.mjs [mri] [physics] [ir] [rest] [--seed 7] [--only text] [--for 5000]
 // The same seed presses the same things in the same order. An error is reported with the presses that led to it.
 import { launch } from './browser.mjs';
 import { serve } from './serve.mjs';
 import { mri } from './mri-index.mjs';
+import { physics } from './physics-index.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; }, seed = +arg('seed', 1 + Date.now() % 9973), only = arg('only', ''), ms = +arg('for', 5000);
 const values = new Set(['seed', 'only', 'for'].map(k => arg(k)).filter(Boolean)), what = process.argv.slice(2).filter(a => !a.startsWith('--') && !values.has(a));
 const PAGES = {
+  physics: ['', '#syllabus', '#quiz', '#reference', ...physics().order.filter(i => i !== 'mri').map(l => '#' + l)].map(p => 'physics/' + p),
   mri: ['', '#scanner', '#quiz', '#reference', ...mri().labs.map(([id]) => '#' + id)].map(p => 'mri-physics/' + p),
   ir: ['', '#/learn/kit/stents', '#/learn/kit/check', '#/learn/bleeding', '#/learn/venous/ivc', '#/learn/portal/tips', '#/learn/onc/ablation', '#/dsa?m=sim', '#/dsa?m=sim&case=bleed', '#/explorer', '#/quiz', '#/cards', '#/numbers', '#/tools', '#/sources'].map(p => 'interventional-radiology/' + p),
   rest: ['', 'progress/', 'take-apart/', 'take-apart/#stent', 'take-apart/#balloon', 'take-apart/#us', 'take-apart/#hip?use=2', 'graf-hip-ultrasound/#open', 'graf-hip-ultrasound/#scan', 'graf-hip-ultrasound/#scan?baby', 'graf-hip-ultrasound/#read?step=4', 'graf-hip-ultrasound/#test', 'dsa-simulator/', '3d-vascular-anatomy/'],

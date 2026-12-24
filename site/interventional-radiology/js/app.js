@@ -205,6 +205,9 @@ function learn(key, topicId, params){
   const s = SECS.find(x=>x.key===key); if (!s) return notFound();
   const t = s.topics.find(x=>x.id===topicId); return t ? topicPage(s, t, params) : opening(s, topicId);
 }
+/* How the machine makes the picture, and dose, are taught in the physics course. Topics link there and do not repeat it. */
+const PHYSICS = { "safe/prep": [["carm", "How a C-arm works, and where to stand"], ["protect:mode=room;src=carm;sh=apron;mx=100", "Protect yourself and others"]], "safe/consent": [["cells:mode=burn;where=skin;sk=20;wk=6;play=false", "Skin dose and skin injury"], ["dose", "Dose and its many names"]], "access/reading": [["carm:mode=dsa;inj=1", "How subtraction works"], ["carm:mode=dsa;move=2", "What motion does to it"]], "onc/tare": [["isotopes", "Where tracers come from"], ["protect:mode=shield;b=y;mat=Pb;mm=5;two=true", "Shielding the rays of Y-90"]] };
+const physicsLinks = (key, t) => { const L = PHYSICS[key+"/"+t.id]; return L ? `<p class="phy">The physics behind it: ${L.map(([a, n]) => `<a href="../physics/#${a.replace(":", "?").replace(/;/g, "&")}">${n}</a>`).join(", ")}.</p>` : ""; };
 function remember(s, t){ try { localStorage.setItem("ir-last", JSON.stringify({key:s.key, t: t ? t.id : null, title: `${s.title}${t ? ", " + t.title.charAt(0).toLowerCase() + t.title.slice(1) : ""}`})); } catch(e){} }
 const lowFirst = x => /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase()+x.slice(1) : x;
 function opening(s, at){
@@ -228,7 +231,7 @@ function topicPage(s, t, P){
   const before = a && a[0]===s ? [`#/learn/${key}/${a[1].id}`, "Previous topic", a[1].title] : [`#/learn/${key}`, "Module", s.title], after = b ? b[0]===s ? [`#/learn/${key}/${b[1].id}`, "Next topic", b[1].title] : [`#/learn/${b[0].key}`, "Next module", b[0].title] : ["#/quiz", "At the end", "Questions from all modules"];
   main.innerHTML = `<div class="lab"><section class="lab-stage" aria-label="On the stage" hidden></section>
    <section class="lab-text"><div class="lab-tabs" role="tablist" aria-label="Beside the stage" hidden><button type="button" role="tab" aria-selected="true" data-p="read">Read</button><button type="button" role="tab" aria-selected="false" data-p="words">Steps and parts</button></div>
-    <article class="read"><p class="crumb"><a href="#/learn/${key}">${s.title}</a></p><h1>${t.title}</h1><div class="lab-cards"></div><div class="tb">${tight(t.html)}</div>${practiceRow(key, t)}${figStrip(key, t)}
+    <article class="read"><p class="crumb"><a href="#/learn/${key}">${s.title}</a></p><h1>${t.title}</h1><div class="lab-cards"></div><div class="tb">${tight(t.html)}</div>${physicsLinks(key, t)}${practiceRow(key, t)}${figStrip(key, t)}
      <div class="tsrc"><span>Sources</span> ${window.IRCite(t.refs, {kind:"t", id:t.id})}${s.reviewed?`<span>Reviewed ${fmtRev(s.reviewed)}.</span>`:""} ${report(id, t.title)} <span>${EDU}</span></div>
      <label class="learned"><input type="checkbox" data-l="${id}" ${IRStudy.isLearned(id)?"checked":""}><span>I've learned this</span></label>
      <div data-mq></div>

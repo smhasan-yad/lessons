@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { course } from './course.mjs';
 import { models } from './models.mjs';
 import { mri } from './mri-index.mjs';
+import { physics } from './physics-index.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), SITE = join(ROOT, 'site'), OUT = join(SITE, '_site'), PARTS = join(ROOT, 'lessons-src', 'parts'), BASE = 'https://www.radyssey.com/lessons/';
 const SKIP = new Set(['_site']);
@@ -21,7 +22,7 @@ const rel = p => relative(SITE, p).split('\\').join('/'), read = p => readFileSy
 // ---------- 1. one header, one footer ----------
 const logo = read(join(PARTS, 'logo.html')).trim(), header = read(join(PARTS, 'header.html')).trim().replace('{logo}', logo), footer = read(join(PARTS, 'footer.html')).trim();
 /** The section a page belongs to, for the mark in the menu. */
-const SECTION = p => /^take-apart\//.test(p) ? 'take-apart/' : /^(dsa-simulator|3d-vascular-anatomy)\//.test(p) ? 'dsa-simulator/' : /^progress\//.test(p) ? 'progress/' : p === 'about.html' ? 'about.html' : p === 'index.html' ? '' : null;
+const SECTION = p => /^(physics|mri-physics)\//.test(p) ? 'physics/' : /^interventional-radiology\//.test(p) ? 'interventional-radiology/' : /^take-apart\//.test(p) ? 'take-apart/' : /^(dsa-simulator|3d-vascular-anatomy)\//.test(p) ? 'dsa-simulator/' : /^progress\//.test(p) ? 'progress/' : p === 'about.html' ? 'about.html' : p === 'index.html' ? '' : null;
 export function frame(html, path) {
   const up = path === '404.html' ? '/lessons/' : /<base href="[^"]+">/.test(html) ? '../' : '../'.repeat(path.split('/').length - 1) || './', sec = SECTION(path), put = (part, name) => part.replaceAll('{up}', up) && html.replace(new RegExp(`<!--rdy-${name}-->[\\s\\S]*?<!--/rdy-${name}-->`), () => `<!--rdy-${name}-->\n${part.replaceAll('{up}', up)}\n<!--/rdy-${name}-->`);
   html = put(sec === null ? header : header.replace(`<a href="{up}${sec}">`, `<a aria-current="page" href="{up}${sec}">`), 'hdr'); html = put(footer, 'ftr'); return html;
@@ -29,11 +30,11 @@ export function frame(html, path) {
 
 /** Numbers and lists that pages quote, counted from the lessons: <!--=mcq-->243<!--/=--> */
 function numbers() {
-  const C = course(), M = models(true), all = [...C.modules.flatMap(m => m.topics), ...C.mcq, ...C.cards], firm = all.filter(x => (x.refs || []).some(r => C.sources[r] && C.sources[r].type !== 'book')).length;
-  return { models: Object.keys(M.list).length, parts: Object.values(M.list).reduce((a, m) => a + m.parts, 0), mcq: C.mcq.length, cards: C.cards.length, topics: C.modules.flatMap(m => m.topics).length, sources: Object.keys(C.sources).length, checked: `${firm} of ${all.length}`, gallery: up => gallery(M, up),
-    facts: JSON.stringify({ modules: C.modules.map(m => ({ key: m.key, title: m.title, topics: m.topics.map(t => t.id), q: C.mcq.filter(q => q.section === m.key).map(q => q.id) })), cases: C.cases.map(c => [c.k, c.n]), models: Object.entries(M.list).map(([id, m]) => [id, m.t]), mri: [['scanner', 'Inside the scanner', 0], ...mri().labs.map(([id, l]) => [id, l.t, l.n])] }).replace(/</g, '\\u003c') };
+  const C = course(), M = models(true), Y = physics(), all = [...C.modules.flatMap(m => m.topics), ...C.mcq, ...C.cards], firm = all.filter(x => (x.refs || []).some(r => C.sources[r] && C.sources[r].type !== 'book')).length;
+  return { models: Object.keys(M.list).length, parts: Object.values(M.list).reduce((a, m) => a + m.parts, 0), mcq: C.mcq.length, cards: C.cards.length, topics: C.modules.flatMap(m => m.topics).length, sources: Object.keys(C.sources).length, checked: `${firm} of ${all.length}`, gallery: up => gallery(M, up), labs: Y.labs.length + mri().labs.length, phyq: Y.count.q,
+    facts: JSON.stringify({ modules: C.modules.map(m => ({ key: m.key, title: m.title, topics: m.topics.map(t => t.id), q: C.mcq.filter(q => q.section === m.key).map(q => q.id) })), cases: C.cases.map(c => [c.k, c.n]), models: Object.entries(M.list).map(([id, m]) => [id, m.t]), physics: Y.order.filter(i => Y.machines[i] || Y.labs.some(l => l[0] === i)).map(i => { const l = Y.labs.find(l => l[0] === i); return l ? [i, l[1].t, l[1].n] : [i, Y.machines[i].t, 0]; }), mri: [['scanner', 'Inside the scanner', 0], ...mri().labs.map(([id, l]) => [id, l.t, l.n])] }).replace(/</g, '\\u003c') };
 }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), ROOM = { us: 'us', mr: 'mr' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), ROOM = { us: 'us', mr: 'mr', xr: 'xr', ct: 'ct', nm: 'nm', safe: 'safe' };
 const gallery = (M, up) => M.groups.filter(([g]) => Object.values(M.list).some(m => m.g === g)).map(([g, name]) => `<section class="room-${ROOM[g] || 'ir'}" id="room-${g}"><h2>${esc(name)}</h2><ul class="tiles">\n${Object.entries(M.list).filter(([, m]) => m.g === g).map(([id, m]) => `<li><a class="tile" href="#${id}" data-id="${id}"><span class="pic"><img src="${up}assets/posters/${id}.webp" alt="" loading="lazy" width="800" height="600"><img class="open" src="${up}assets/posters/${id}-open.webp" alt="" loading="lazy" width="800" height="600"></span><b>${esc(m.t)}</b><span>${esc(m.w)}</span><small>${m.parts} parts${m.use ? `, and how to ${esc(m.use)}` : ''}</small></a></li>`).join('\n')}\n</ul></section>`).join('\n');
 const fill = (html, n, path) => html.replace(/<!--=(\w+)-->[\s\S]*?<!--\/=-->/g, (all, k) => n[k] === undefined ? all : `<!--=${k}-->${typeof n[k] === 'function' ? '\n' + n[k]('../'.repeat(path.split('/').length - 1)) + '\n' : n[k]}<!--/=-->`);
 

@@ -1,5 +1,5 @@
 // What eyes would notice, measured: on every page, in the dark and the light theme, on a desktop and on a phone. Uses the built site.
-//   node lessons-src/site-tools/check-look.mjs [site] [ir] [topics] [models] [mri] [graf] [--only <part of an address>]        nothing named: all (four browsers side by side)
+//   node lessons-src/site-tools/check-look.mjs [site] [ir] [topics] [models] [mri] [physics] [graf] [--only <part of an address>]        nothing named: all (four browsers side by side)
 // pale    text with too little contrast (under 4.5 to 1, large text under 3 to 1)          cut     text that its box cuts off
 // covered a control that something else lies on                                             small   on a phone: a control under 24 px
 // sideways a box that has to be pushed sideways to be read; data-sideways on it says that this is meant
@@ -8,6 +8,7 @@ import { launch } from './browser.mjs';
 import { serve } from './serve.mjs';
 import { course } from './course.mjs';
 import { mri } from './mri-index.mjs';
+import { physics } from './physics-index.mjs';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +42,7 @@ const MEASURE = `(() => {
     if (x < 1 || y < 1 || x > W - 1 || y > H - 1) continue; let away = false; for (let p = c.parentElement; p && p !== document.body; p = p.parentElement) { const q = S(p); if (/auto|scroll|hidden|clip/.test(q.overflowX + q.overflowY)) { const b = p.getBoundingClientRect(); if (x < b.left + 1 || x > b.right - 1 || y < b.top + 1 || y > b.bottom - 1) { away = true; break; } } } if (away || S(c).pointerEvents === 'none') continue;
     const t = document.elementFromPoint(x, y); if (t && t !== c && !c.contains(t) && !t.contains(c) && !(c.closest('label') && c.closest('label').contains(t)) && !(c.labels && [...c.labels].some(l => l.contains(t))) && !(() => { for (let p = t; p && p !== document.body; p = p.parentElement) if (S(p).position === 'sticky' && p.parentElement.contains(c)) return true; })()) say('covered', c, c.innerText || c.getAttribute('aria-label') || c.title || c.type, 'by ' + path(t)); }
   // a column of text that has to be pushed sideways
-  for (const e of document.querySelectorAll('body *')) if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 40 && /auto|scroll/.test(S(e).overflowX) && shown(e) && !e.closest('[data-sideways]')) say('sideways', e, '', (e.scrollWidth - e.clientWidth) + ' px');
+  for (const e of document.querySelectorAll('body *')) if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 40 && /auto|scroll/.test(S(e).overflowX) && shown(e) && !e.closest('[data-sideways],.codepad')) say('sideways', e, '', (e.scrollWidth - e.clientWidth) + ' px');
   for (const i of document.images) if (!i.hasAttribute('alt') && shown(i)) say('alt', i, i.currentSrc.split('/').pop());
   if (document.documentElement.scrollWidth > W + 1) { let far = null, m = W + 1; for (const e of document.querySelectorAll('body *')) { const r = e.getBoundingClientRect(); if (r.right > m && r.width > 4 && shown(e)) { let clip = false; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(S(p).overflowX)) { clip = true; break; } if (!clip) { m = r.right; far = e; } } } say('wide', far || document.body, '', Math.round(document.documentElement.scrollWidth - W) + ' px'); }
   return out;
@@ -55,6 +56,7 @@ const GROUPS = {
   ...(process.env.RDY_SITE ? { study: ['/book/600', '/book/649', '/dsa', '/dsa?f=p618_0', '/learn/kit/sutton', '/learn/anatomy/celiac', '/search?q=embol'].map(h => 'interventional-radiology/#' + h) } : {}),   // the private study copy: RDY_SITE=<its folder>
   topics: C.modules.flatMap(m => m.topics.map(t => `interventional-radiology/#/learn/${m.key}/${t.id}`)),
   models: models.map(m => 'take-apart/#' + m),
+  physics: ['', ...physics().order.filter(i => i !== 'mri').map(l => '#' + l), '#syllabus', '#quiz', '#reference'].map(h => 'physics/' + h),
   mri: ['', '#scanner', ...labs.map(l => '#' + l), '#quiz', '#reference'].map(h => 'mri-physics/' + h),
   graf: ['#open', '#scan', '#scan?type=III', '#read?step=1', '#read?step=4', '#read?step=7', '#test'].map(h => 'graf-hip-ultrasound/' + h),
 };

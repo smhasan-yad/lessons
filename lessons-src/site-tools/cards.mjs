@@ -16,6 +16,7 @@ const model = (id, q, pad = { l: 470, r: 20, t: 20, b: 20 }) => ({ id, q, pad })
 const CARDS = [
   ['.', 'Radiology you can take apart', 'Devices, scanners and vessels in 3D, for residents. Free.', 'ir', model('carm', 'open=.9', { l: 500, r: 10, t: 20, b: 10 })],
   ['take-apart', 'Take it apart', `${n} devices and scanners in 3D. Open them, cut them, press any part.`, 'us', model('probe', 'open=1')],
+  ['physics', 'Radiology physics', 'One virtual patient, six machines. Take each apart, then run it.', 'ct', model('ct', 'open=.6')],
   ['interventional-radiology', 'Interventional radiology', 'Twelve modules with devices and vessels in 3D, runs to acquire and calls at night.', 'ir', model('bile', 'open=1')],
   ['graf-hip-ultrasound', 'Graf hip ultrasound', 'Find the standard plane on an infant hip, measure it, type it.', 'us', model('hip', 'open=0&cut=half')],
   ['mri-physics', 'Inside the magnet', 'Take the MRI scanner apart, then run its physics.', 'mr', model('mr', 'open=1')],

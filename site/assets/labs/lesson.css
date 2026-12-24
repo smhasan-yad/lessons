@@ -50,3 +50,4 @@ body.course { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr);
 @media (max-width: 480px) { .mstart .mods.two { grid-template-columns: minmax(0, 1fr); } .live .set { gap: 4px 16px; } .tf li { grid-template-columns: minmax(0, 1fr); } .tf .tfb { justify-self: start; } }
 @media print { body.course { display: block; height: auto; overflow: visible; } #nav, .cbar, .lab-stage, .totext { display: none !important; } #main { overflow: visible; height: auto; } }
 .q .from { display: block; margin-top: 7px; font-size: 13.4px; color: var(--rdy-slate); }
+.sets a { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; border-top: 1px solid var(--rdy-hair); padding: 11px 6px 12px; text-decoration: none; color: inherit; } .sets a:hover b { text-decoration: underline; }

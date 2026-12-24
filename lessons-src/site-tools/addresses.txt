@@ -22,3 +22,7 @@ dsa-simulator/card.png
 assets/radyssey.css
 assets/theme.js
 assets/analytics.js
+take-apart/
+progress/
+physics/
+physics/card.png
