@@ -113,7 +113,7 @@ window.PHY_GUIDE = {
   spectral: { first: ['show', 'keV', 'phase', 'src'], look: 0, tasks: [
     { keys: ['show', 'keV', 'phase'], start: 'show=mono;keV=70;phase=port', hint: 'Iodine gets brighter as the virtual energy falls. Keep contrast in the patient and go low.', show: 'show=mono;keV=40;phase=art', why: 'Pictures you get' },
     { keys: ['show', 'phase'], start: 'show=mono;phase=port', hint: 'Two energies tell how much iodine is in each pixel, so it can be taken away. Choose the picture without it.', show: 'show=vnc;phase=port', why: 'Two unknowns, two equations' },
-    { keys: ['phase', 'show', 'z'], watch: ['iod'], start: 'show=iodine;phase=port;x=70;y=30', hint: 'The circle does not lie in a vessel yet. Show the iodine map and click inside a kidney or a large vessel.', show: 'show=iodine;phase=port;x=6;y=-14', why: 'What a second energy adds' },
+    { keys: ['phase', 'show', 'z'], watch: ['iod'], start: 'show=iodine;phase=port;x=-84;y=10', hint: 'The circle lies in the liver. Show the iodine map and click inside a kidney or a large vessel.', show: 'show=iodine;phase=port;x=6;y=-14', why: 'What a second energy adds' },
     { keys: ['src', 'th', 'plot'], start: 'src=dual', hint: 'Choose the scanner whose detector counts single photons, and watch the picture of the detector.', show: 'src=pcd', why: 'Photon counting in one paragraph' },
   ] },
   bolus: { first: ['ml', 'rate', 't', 'lev'], look: 0, tasks: [

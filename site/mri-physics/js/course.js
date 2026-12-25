@@ -23,7 +23,7 @@
 
 
   window.LAB_COURSE = {
-    up: ['../physics/', 'Physics'], t: 'MRI', long: 'Inside the magnet: MRI hardware and physics', pre: 'MRI', dir: 'mri-physics/', item: 'mri', key: 'radyssey:mri-labs', best: 'radyssey:mri-physics',
+    up: ['../physics/', 'Radiology physics'], t: 'MRI', long: 'Inside the magnet: MRI hardware and physics', pre: 'MRI', dir: 'mri-physics/', item: 'mri', key: 'radyssey:mri-labs', best: 'radyssey:mri-physics',
     old: { machine: ['scanner'], suite: ['scanner', 'm=mrroom'], echo: ['spins'], encoding: ['place'], sequences: ['sequence'], artefacts: ['mrartifacts'], artifacts: ['mrartifacts'], glossary: ['reference'] },      // chapters of the first edition
     files: id => ({ flat: ['kspace', 'mrartifacts', 'mrs'].includes(id), work: id === 'magnet', machines: ['mr', 'mrgrad'], gpu: id === 'flow' }),
     tables: (W, { table, inline, esc, f }) => [
@@ -33,7 +33,7 @@
     ],
     home({ rows, main, $, esc, pic, store, name, prog, report, LABS, GROUPS, LINE, order, wait, still }, q) {
     const last = store.get('last', null), seen = order.filter(i => prog(i).seen).length, on = last && LABS[last] ? `<a class="rbtn primary" href="#${last}">Carry on: ${esc(name(last))}</a>` : '<a class="rbtn primary" href="#scanner">Start: open the scanner</a>';
-    main.innerHTML = `<div class="page mstart"><header class="chead"><div><h1>Inside the magnet</h1><p class="lead">MRI from the coil in liquid helium to the picture on the screen. Take the scanner apart, then run it: every picture here is computed while you watch.</p><p class="go">${on}</p><p class="fine">Each lab goes in small steps: look, predict, try, check.</p></div>
+    main.innerHTML = `<div class="page mstart"><header class="chead"><div><h1>MRI, inside the magnet</h1><p class="lead">MRI from the coil in liquid helium to the picture on the screen. Take the scanner apart, then run it: every picture here is computed while you watch.</p><p class="go">${on}</p><p class="fine">Each lab goes in small steps: look, predict, try, check.</p></div>
       <figure class="live" aria-label="One slice of the head, computed for the two times you choose"><div class="pad"><canvas width="384" height="384" role="img" aria-label="Section through a head with a tumour"></canvas><p class="ov a"><b>T1 weighted</b><span></span></p><p class="ov b"></p><p class="ov c">Drag across the picture</p></div><div class="set"><label><span>Repetition time</span><output></output><input type="range" min="0" max="1000" value="300"></label><label><span>Echo time</span><output></output><input type="range" min="0" max="1000" value="80"></label></div></figure></header>
       <section aria-labelledby="g-ch"><h2 id="g-ch" class="vh">Parts</h2>${rows(q)}</section>
       <section aria-labelledby="g-rev"><div class="head"><h2 id="g-rev">Revise</h2><p>${seen ? `${seen} of ${order.length} labs opened so far` : 'When you have been through it once'}</p></div><p class="go"><a class="rbtn" href="#quiz">${MRI_COUNT.q} questions with reasons</a><a class="rbtn" href="#reference">Equations, relaxation times, names of sequences, ${MRI_COUNT.w} terms</a></p></section>
