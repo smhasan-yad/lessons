@@ -27,13 +27,14 @@
       root.querySelector("[data-replay]").onclick = () => { save(m.key, null); play(); const f = root.querySelector(".opt"); if (f) f.focus(); };
     }
 
-    function play(){
+    function play(waiting){
       const answers = [];            // index of chosen option per answered step
       root.innerHTML = `<div class="oc-case">
         <span class="oc-live"><i aria-hidden="true"></i>On-call case</span>
         <h2 id="${uid}-h">${esc(o.title)}</h2>
         <div class="oc-patient">${o.patient || ""}</div>
         ${o.vitals && o.vitals.length ? `<dl class="oc-vitals">${o.vitals.map(v => `<div><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join("")}</dl>` : ""}
+        ${waiting ? `<button type="button" class="rbtn oc-take">Take the call</button>` : ""}
       </div><ol class="oc-steps"></ol><div class="oc-debrief-host"></div><div class="oc-live-msg" role="status" aria-live="polite"></div>`;
       const list = root.querySelector(".oc-steps"), msg = root.querySelector(".oc-live-msg");
 
@@ -78,11 +79,12 @@
           <div class="oc-actions"><button type="button" class="btn ghost" data-again>Try again</button>${sim ? `<a class="btn" href="${sim}">Practise on the simulator</a>` : ""}</div></div>`;
         root.querySelector("[data-again]").onclick = () => { save(m.key, null); play(); const f = root.querySelector(".opt"); if (f) f.focus(); };
       }
-      addStep(0);
+      if (waiting) root.querySelector(".oc-take").onclick = e => { e.currentTarget.remove(); addStep(0); const f = root.querySelector(".opt"); if (f) f.focus(); };
+      else addStep(0);
     }
 
     const prev = load()[m.key];
-    if (prev && prev.total === total) summary(prev); else play();
+    if (prev && prev.total === total) summary(prev); else play(true);
   }
   window.IROnCall = { render };
 })();

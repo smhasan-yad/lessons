@@ -1,0 +1,139 @@
+/* The layout of the course (lessons-src/LAYOUT.md): a bar that says where you are, a quiet menu, and one yellow button for the next step.
+   Loaded last. Sizes of text: the five --t-* variables. Distances: 4 8 12 16 24 32 48. */
+
+/* ---------- bar and menu ---------- */
+.cbar .crumbs { margin-left: 4px; } .cbar .crumbs a, .cbar #where { font-size: var(--t-m); }
+body.labbed.simpage #main { overflow: auto; }
+.course .navtop { padding: 16px 16px 12px; }
+.course .navsecs { padding: 4px 8px 24px; }
+.course .navsecs > a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 4px; color: var(--rdy-slate); font: 400 var(--t-m)/1.35 var(--rdy-font); text-decoration: none; }
+.course .navsecs > a:hover { background: var(--rdy-veil); color: var(--rdy-strong); }
+.course .navsecs > a.on { background: var(--rdy-plate); color: var(--rdy-strong); font-weight: 600; }
+.course .navhead { padding: 16px 12px 4px; font-size: var(--t-s); }
+.course .ns summary { padding: 8px 12px; }
+.course .ns a { padding: 8px 8px 8px 28px; }
+.course .np { flex: none; white-space: nowrap; } .course .np.all { color: var(--rdy-good); }
+
+/* ---------- rows that open: more, the five-day plan, numbers to know ---------- */
+.course .page .folds { margin-top: 32px; }
+.folds { border-bottom: 1px solid var(--rdy-hair); }
+.fold { border-top: 1px solid var(--rdy-hair); }
+.fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 8px; min-height: 44px; list-style: none; cursor: pointer; border-radius: 4px; font-family: var(--rdy-font); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: var(--rdy-veil); }
+.fold > summary::before { content: ""; flex: none; align-self: center; width: 7px; height: 7px; border: solid var(--rdy-mute); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.fold[open] > summary::before { transform: rotate(135deg); }
+.fold > summary b { font-size: var(--t-l); font-weight: 600; }
+.fold > summary small { font-size: var(--t-m); color: var(--rdy-mute); }
+.fold > .fin { padding: 8px 8px 24px; }
+
+/* ---------- topics as numbered rows ---------- */
+.tlist { list-style: none; margin: 0; padding: 0; }
+.tlist li { border-top: 1px solid var(--rdy-hair); }
+.course .tlist a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px; border-radius: 4px; text-decoration: none; font: 400 var(--t-m)/1.35 var(--rdy-font); }
+.course .tlist a:hover { background: var(--rdy-veil); }
+.tlist .tn { color: var(--rdy-mute); --num: lining-nums tabular-nums; }
+.tlist b { display: block; font-weight: 600; color: var(--rdy-ink); }
+.tlist small { display: block; font-size: var(--t-s); color: var(--rdy-mute); }
+.tlist .tk { align-self: center; }
+
+/* ---------- course start page ---------- */
+.course .page.chome { max-width: 960px; padding: 24px 32px 48px; }
+.chome .chead { grid-template-columns: minmax(0, 1fr) 288px; gap: 32px; margin-bottom: 0; }
+.chome .chead .lead { margin-top: 8px; }
+.course .chome .go { margin-top: 16px; }
+.course .page.chome section { margin-top: 32px; }
+.course .page.chome h2 { font-size: var(--t-xl); margin: 0 0 8px; }
+.chome .chaps { margin: 0; }
+.chome .chap summary { padding: 8px; min-height: 48px; }
+.chome .chin { padding: 8px 8px 16px 46px; }
+.chome .chin p { margin: 12px 0 0; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.course .tiles a { display: block; height: 100%; padding: 12px 16px; border-radius: 4px; background: var(--rdy-plate); text-decoration: none; }
+.course .tiles a:hover { background: var(--rdy-raise); }
+.tiles b { display: block; font-size: var(--t-l); font-weight: 600; }
+.tiles span { display: block; font-size: var(--t-s); line-height: 1.35; color: var(--rdy-slate); margin-top: 4px; }
+.course .chome .week { border-top: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.course .chome .week h3 { font-size: var(--t-m); }
+.chome .week ul span { font-size: var(--t-s); }
+.chome .monitor { max-width: 520px; }
+.chome .rec { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+.find { display: flex; gap: 8px; margin: 24px 0; max-width: 520px; }
+.find input { flex: 1; min-width: 0; min-height: 42px; }
+@media (max-width: 1180px) { .course .chome .week { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .course .page.chome { padding: 24px 16px 48px; } .chome .chead { grid-template-columns: minmax(0, 1fr); gap: 16px; } .chome .chin { padding-left: 8px; } .chome .rec { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- module page ---------- */
+.course .page.opening { max-width: 1120px; padding: 24px 32px 48px; }
+.opening .mhead { display: block; margin: 0 0 24px; }
+.opening .mhead .lead { margin-top: 4px; }
+.opening .mhead .count { margin: 8px 0 0; font-size: var(--t-m); color: var(--rdy-mute); }
+.course .opening .go { margin-top: 12px; }
+.mcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.course .page .mcols .mtopics { margin: 0; }
+.course .page.opening h2 { font-size: var(--t-xl); margin: 0 0 8px; }
+.opening .oncall { margin: 0; }
+.course .page .mcols .oncall { margin-top: 0; }
+.opening .oc-case, .opening .oc-done { border: 0; border-radius: 5px; padding: 16px 24px; background: var(--rdy-plate); }
+.opening .oncall h2 { font-size: var(--t-l); margin: 0 0 8px; }
+.opening .oc-patient { font-size: var(--t-m); line-height: 1.5; } .opening .oc-patient p { margin: 0; }
+.opening .oc-vitals { margin-top: 12px; padding-top: 8px; gap: 8px 24px; } .opening .oc-vitals dd { font-size: var(--t-l); } .opening .oc-vitals dt { font-size: var(--t-s); }
+.oc-take { margin-top: 16px; }
+.oncall .oc-steps { margin-top: 16px; }
+.oncall .oc-n { width: 24px; height: 24px; font-size: var(--t-s); border-width: 1.5px; }
+.oncall .oc-step { grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .oncall .oc-step::before { left: 11px; top: 24px; }
+.oncall .oc-body { padding-bottom: 16px; } .oncall .oc-ask { margin: 0 0 8px; font-size: var(--t-m); }
+.oncall .opt { font-size: var(--t-m); }
+.course .page.opening .folds { margin-top: 32px; }
+.course .page.opening section#t-check { margin-top: 32px; }
+.opening > .fine { margin: 24px 0 0; font-size: var(--t-s); }
+@media (max-width: 1100px) { .mcols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .course .page.opening { padding: 24px 16px 48px; } .opening .oc-case, .opening .oc-done { padding: 16px; } }
+
+/* yellow is for the one next step: the buttons of a quick check or a night call stay quiet */
+.miniq .btn, .oncall .btn { background: var(--rdy-plate); color: var(--rdy-ink); border-color: var(--rdy-hair2); }
+.miniq .btn.ghost, .oncall .btn.ghost { background: transparent; }
+
+/* ---------- topic: stage, text, and the foot that stays ---------- */
+.st-n { display: inline-block; margin-right: 4px; color: var(--rdy-mute); --num: lining-nums tabular-nums; }
+.st-tabs button[aria-selected=true] .st-n { color: inherit; }
+.irlab .lab-text { grid-template-rows: auto minmax(0, 1fr) auto; }
+.irlab .lab-tabs { grid-row: 1; }
+.irlab .read, .irlab .lab-words { grid-row: 2; }
+.irlab .lab-tabs[hidden] + .read { grid-row: 1 / 3; }
+.irlab .read { font-size: var(--t-m); padding: 16px 24px 32px; }
+.irlab .read h1 { font-size: var(--t-xl); margin: 0 0 12px; }
+.irlab .read h2 { font-size: var(--t-l); }
+@media (min-width: 861px) { .irlab .read .t th, .irlab .read .t td { font-size: var(--t-s); padding-left: 0; padding-right: 8px; overflow-wrap: normal; word-break: normal; hyphens: manual; } }
+.irlab .read .miniq { margin-top: 24px; }
+.irlab .read .miniq .pq-panel { background: none; border: 0; padding: 0; }
+.irlab .read .pq-stem { font-size: var(--t-l); }
+.irlab .fold.more { margin-top: 24px; border-bottom: 1px solid var(--rdy-hair); }
+.irlab .fold .practice { margin-top: 0; }
+.irlab .pfoot { grid-row: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rdy-hair); background: var(--rdy-plate); }
+.course .irlab .pfoot .learned { flex: none; margin: 0; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; }
+.irlab .pfoot .rbtn { min-height: 40px; min-width: 0; line-height: 1.35; text-align: center; }
+@media (min-width: 861px) { .irlab .read > .crumb { display: none; } }
+@media (max-width: 999px) { .irlab .lab-text { display: block; } .irlab .pfoot { position: sticky; bottom: 0; z-index: 6; } }
+
+/* ---------- questions, numbers, tools, sources ---------- */
+.pq-panel { border-radius: 5px; border: 0; }
+.pq-mode { border-width: 1px 0 0; border-radius: 0; background: none; }
+.pq-mode:has(input:checked) { background: var(--rdy-veil); }
+.course .page > h1, .course .pq h1 { font-size: var(--t-xxl); }
+
+@media print { .irlab .pfoot, .find { display: none !important; } }
+
+/* small repairs after looking at the pages */
+.course #nav a, .course #nav summary { scroll-margin-block: 64px; }
+.pq [data-start] .pq-startrow { position: sticky; bottom: 0; z-index: 3; margin: 0 -8px; padding: 12px 8px; background: var(--rdy-plate); }
+.pq-mode { min-height: 48px; padding: 8px 12px; } .pq-mode:has(input:checked) { border-color: var(--rdy-hair2); }
+.course .page.dsa-m-sim { padding-top: 16px; } .course .page.dsa-m-sim > h1 { font-size: var(--t-xl); margin: 0 0 4px; }
+.irlab .walkrow .rbtn.primary { background: var(--rdy-raise); color: var(--rdy-strong); border-color: var(--rdy-hair2); }
+.irlab .read .fold.more + .tsrc { border-top: 0; margin-top: 8px; }
+@media (max-width: 860px) { .irlab .read .t th, .irlab .read .t td { font-size: var(--t-s); padding-left: 0; padding-right: 8px; overflow-wrap: anywhere; } }
+.pq-mode.off, .pq-mode.off * { opacity: 1; color: var(--rdy-mute); }
+@media print {
+  .irlab, .irlab .read, .irlab .lab-words, .mcols { display: block; height: auto; overflow: visible; max-height: none; }
+  body.labbed.simpage #main { overflow: visible; }
+}

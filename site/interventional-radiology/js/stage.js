@@ -67,9 +67,9 @@ function mount(host, topic, sel, state, o){
     host.querySelectorAll("[data-s]").forEach(b => b.onclick = () => open(at(b.dataset.s))); const show = (id, st) => { const x = at(id); if (x) x.k === "tool" ? tool(x) : open(x, st); }; if (sel) setTimeout(() => show(sel, state), 40); return {show};
   }
   ctx = {words:o.words, tell:o.tell, kind:o.kind};
-  host.innerHTML = `<div class="st-tabs" role="tablist" aria-label="On the stage">${L.map(x => `<button type="button" role="tab" data-s="${x.id}">${esc(x.t)}</button>`).join("")}</div><div class="st-body"></div>`;
+  host.innerHTML = `<div class="st-tabs" role="tablist" aria-label="On the stage">${L.map((x, i) => `<button type="button" role="tab" data-s="${x.id}">${L.length > 1 ? `<span class="st-n">${i + 1}</span> ` : ""}${esc(x.t)}</button>`).join("")}</div><div class="st-body"></div>`;
   const body = host.querySelector(".st-body"), tabs = [...host.querySelectorAll("[role=tab]")];
-  const show = (id, st) => { const x = at(id) || L[0]; tabs.forEach(b => { const on = b.dataset.s === x.id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }); document.querySelectorAll(".totool").forEach(a => { a.hidden = a.dataset.s === x.id; }); if (now === x.id && !(st && Object.keys(st).length)) return; fill(body, x, st); };
+  const show = (id, st) => { const x = at(id) || L[0]; tabs.forEach(b => { const on = b.dataset.s === x.id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }); if (now === x.id && !(st && Object.keys(st).length)) return; fill(body, x, st); };
   tabs.forEach((b, i) => { b.onclick = () => o.pick(b.dataset.s); b.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); }; });
   now = null; show(sel, state); return {show};
 }
