@@ -120,6 +120,6 @@ Rules like these sort the usual brain series. They fail for angiography and bala
 
 ## Synthetic MRI
 Measure T1, T2 and proton density once, then compute T1, T2, proton density and inversion weightings afterwards, just as this page does from its tissue table. Diffusion and T2* cannot be made this way, and synthetic FLAIR shows more artefacts than a measured one. It also makes endless training data with perfect labels. SynthSeg goes one step further: it paints label maps with random greys, blur and noise, so the network never gets used to one contrast and works on all of them.`,
-    try: [['Make fluid black and plaques bright', (S, v) => v.f < .04 && S.seq === 'IR' && S.TE >= 70 && S.find.includes('plaques')], ['Make fat black without suppression', (S, v) => !S.fs && v.fa < .035], ['Enhance the tumour to twice the signal of white matter', (S, v) => S.gd && v.tu > 1.5 * v.w], ['Show a fatty liver in opposed phase', S => S.view === 'liver' && S.find.includes('steatosis') && S.seq === 'GRE' && Math.abs(S.TE - (S.B0 > 2 ? 1.15 : 2.3)) < .3]],
+    try: [['Make fluid black and plaques bright', (S, v) => v.f < .04 && S.seq === 'IR' && S.TE >= 70 && S.find.includes('plaques')], ['Make fat black without suppression', (S, v) => !S.fs && v.fa < .035], ['Enhance the tumour to one and a half times the signal of white matter', (S, v) => S.gd && v.tu > 1.5 * v.w], ['Show a fatty liver in opposed phase', S => S.view === 'liver' && S.find.includes('steatosis') && S.seq === 'GRE' && Math.abs(S.TE - (S.B0 > 2 ? 1.15 : 2.3)) < .3]],
   };
 })();

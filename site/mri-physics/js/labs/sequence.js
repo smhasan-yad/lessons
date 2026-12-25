@@ -159,6 +159,6 @@ A volume computed as thickness × slices is wrong when there is a gap. Use the p
 
 ## Checking a protocol automatically
 Compare every header with the reference protocol of its study: TE within 10 %, voxel size exact, same phase direction. In trials with many centres a protocol is often changed without a word, and a script finds it on the same day.`,
-    try: [['Select a slice of 2 mm with a gradient below 45 mT/m', S => S.thick <= 2 && S.tbw / S.dur / G / (S.thick / 1000) < 45], ['Scan 256 lines in under a minute with TR 4000 ms', (S, v) => S.kind === 'tse' && S.TR >= 4000 && S.ny >= 256 && v.T < 60], ['Exceed the SAR limit for the head', (S, v) => v.H > 3.2], ['Stop the playhead on the echo', S => !S.play && S.kind === 'se' && S.t > .62 && S.t < .86]],
+    try: [['Select a slice of 2 mm with a gradient below 45 mT/m', S => S.thick <= 2 && S.tbw / S.dur / G / (S.thick / 1000) < 45], ['With a turbo spin echo, scan 256 lines in under a minute at TR 4000 ms', (S, v) => S.kind === 'tse' && S.TR >= 4000 && S.ny >= 256 && v.T < 60], ['Exceed the SAR limit for the head', (S, v) => v.H > 3.2], ['Stop the playhead on the echo', S => !S.play && S.kind === 'se' && S.t > .62 && S.t < .86]],
   };
 })();

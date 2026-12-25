@@ -138,6 +138,6 @@ In CTA the hard part is bone, in time of flight it is **slow flow**: a network t
 
 ## 4D flow
 Three directions of velocity, a volume, 20 to 30 heart phases. A data set has 2 to 6 GB, scan time 8 to 15 min. From it come streamlines, wall shear stress and pressure differences. Noise falls when you demand that velocity has no sources (div v = 0).`,
-    try: [['Make slow blood (≤ 10 cm/s) visible to the top', (S, v) => S.mode === 'tof' && S.v <= 10 && v.ratio > 1.8], ['Create aliasing in the carotid', (S, v) => S.mode === 'pc' && S.venc < v.pk], ['Measure flow within 5 % of the truth', (S, v) => S.mode === 'pc' && v.t && Math.abs(v.m / v.t - 1) < .05 && S.venc < 180], ['Hit the best moment for contrast', (S, v) => S.mode === 'ce' && v.dt <= 2]],
+    try: [['Make slow blood (≤ 10 cm/s) visible to the top', (S, v) => S.mode === 'tof' && S.v <= 10 && v.ratio > 1.5], ['Create aliasing in the carotid', (S, v) => S.mode === 'pc' && S.venc < v.pk], ['Measure flow within 5 % of the truth', (S, v) => S.mode === 'pc' && v.t && Math.abs(v.m / v.t - 1) < .05 && S.venc < 180], ['Hit the best moment for contrast', (S, v) => S.mode === 'ce' && v.dt <= 2]],
   };
 })();

@@ -13,7 +13,7 @@
   App.station({
     id: 'diffusion', title: 'Diffusion and tracts', find: 'diffusion DWI ADC b-value restriction T2 shine-through infarct abscess tensor DTI fractional anisotropy tractography CSD free water kurtosis NODDI eddy topup corticospinal arcuate Stejskal Tanner pair of gradients amplitude duration separation b-value timing',
     lede: 'Water never stands still. Watch how cells and fibres hold it back, how that becomes a grey value, and how a computer draws tracts from it.',
-    state: { view: 'water', kind: 'axons', gap: 1.2, perm: 0, cloud: false, play: true, ang: 0, b: 1000, find: ['infarct'], z: 1672, x: -44, y: 6, r: 6, nex: 4, seed: 'cst', model: 'one', fa: .2, turn: 12, tum: false, fwe: false, noise: 2, G: 40, del: 20, pau: 8.5, who: 'walk' },
+    state: { view: 'water', kind: 'axons', gap: 1.2, perm: 0, cloud: false, play: true, ang: 0, b: 1000, find: ['infarct'], z: 1672, x: 44, y: 6, r: 6, nex: 4, seed: 'cst', model: 'one', fa: .2, turn: 12, tum: false, fwe: false, noise: 2, G: 40, del: 20, pau: 8.5, who: 'walk' },
     preset(o, S) { if (o.kind && o.gap === undefined && CELLS[o.kind]) o = { ...o, gap: CELLS[o.kind].gap }; if (o.find && o.find.length && o.z === undefined) { const f = IL.patient.FINDINGS.find(q => q.key === o.find[0]); if (f) o = { z: f.at[2], x: f.at[0], y: f.at[1], ...o }; } return o; },
     build(c) {
       const { S, ui } = c; c.layout('"a p q" 1.12fr "a r c" 1fr / minmax(0,1.42fr) minmax(0,1fr) minmax(0,1fr)');

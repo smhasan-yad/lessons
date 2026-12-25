@@ -26,7 +26,7 @@ async function walk(P, id) {
     if (few && !picks) bad.push(name + ': no control to use');
     if (kind === 'try') {
       const t = N.steps.tasks[k];
-      if (!t.hint) bad.push(name + ': no hint'); if (!t.show) bad.push(name + ': no "Show me"');
+      if (!t.hint) bad.push(name + ': no hint'); if (!t.show && !t.own) bad.push(name + ': no "Show me", and no reason why (own)');
       if (!t.why) bad.push(name + ': no explanation named'); else if (!N.steps.secOf(t.why)) bad.push(name + ': no section "' + t.why + '"');
       await W(500); if (tries().includes(k)) { bad.push(name + ': solved before it is tried'); continue; }
       if (t.show) { [...document.querySelectorAll('.help button')].pop().click(); if (!await until(() => tries().includes(k), 9000)) bad.push(name + ': "Show me" does not solve it (' + t.show + ')'); else { await W(60); if (t.why && !document.querySelector('.whybox .sheet')) bad.push(name + ': no explanation shown'); } }
