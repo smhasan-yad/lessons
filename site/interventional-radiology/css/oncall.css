@@ -1,25 +1,25 @@
 /* On-call case (js/oncall.js). Tokens come from css/style.css. */
 .oncall{margin:0 0 28px}
 .oc-case,.oc-done,.oc-debrief{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
-.oc-live{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;margin-bottom:8px}
+.oc-live{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:var(--t-m);margin-bottom:8px}
 .oc-live i{width:9px;height:9px;border-radius:50%;background:var(--amber-fill)}
 .oncall h2{margin:0 0 10px}
 .oc-patient p{max-width:68ch}
 .oc-vitals{display:flex;flex-wrap:wrap;gap:6px 28px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
 .oc-vitals div{display:flex;flex-direction:column}
-.oc-vitals dt{font-size:.88rem;color:var(--muted)}
-.oc-vitals dd{margin:0;font:600 1.6rem/1.1 var(--font-d)}
+.oc-vitals dt{font-size:var(--t-m);color:var(--muted)}
+.oc-vitals dd{margin:0;font:600 var(--t-xl)/1.1 var(--font-d)}
 .oc-steps{list-style:none;margin:20px 0 0;padding:0}
 .oc-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;position:relative}
 .oc-step::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
 .oc-step:last-child::before{display:none}
-.oc-n{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--field);display:grid;place-items:center;font:600 1.3rem var(--font-d);color:var(--muted)}
+.oc-n{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--field);display:grid;place-items:center;font:600 var(--t-xl) var(--font-d);color:var(--muted)}
 .oc-step.open .oc-n{border-color:var(--amber-fill);color:var(--ink);background:var(--amber-wash)}
 .oc-step.done .oc-n{border-color:var(--good);background:var(--good);color:var(--surface)}
 .oc-body{min-width:0;padding-bottom:26px}
 .oc-ask{font-weight:600;margin:10px 0 12px;max-width:68ch}
 .oc-opts{display:grid;gap:8px;max-width:68ch}
-.oncall .opt{display:block;width:100%;min-height:44px;padding:10px 14px;text-align:left;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--font);cursor:pointer}
+.oncall .opt{display:block;width:100%;min-height:44px;padding:10px 14px;text-align:left;border:1.5px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:400 var(--t-m)/1.4 var(--font);cursor:pointer}
 .oncall .opt:hover:not(:disabled){border-color:var(--ink)}
 .oncall .opt:disabled{cursor:default;color:var(--ink);opacity:1}
 .oncall .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
@@ -36,12 +36,12 @@
 .oc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .oc-actions .btn,.oc-done .btn{min-height:44px}
 .oc-done{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.oc-done h2{font-size:1.3rem;margin-bottom:4px} .oc-done .oc-score{margin:0}
+.oc-done h2{font-size:var(--t-xl);margin-bottom:4px} .oc-done .oc-score{margin:0}
 .oc-live-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){
   .oc-case,.oc-done,.oc-debrief{padding:16px}
   .oc-step{grid-template-columns:32px minmax(0,1fr);gap:0 10px}
-  .oc-n{width:32px;height:32px;font-size:1.1rem}
+  .oc-n{width:32px;height:32px;font-size:var(--t-l)}
   .oc-step::before{left:15px;top:32px}
 }
 @media (prefers-reduced-motion:no-preference){.oc-step{animation:ocin .25s ease-out}@keyframes ocin{from{opacity:0;transform:translateY(6px)}}}

@@ -49,24 +49,44 @@ const PRACTICE = {
 };
 function practiceRow(key, t){ const p = (PRACTICE[t.id]||[]).filter(([,h])=>REAL || !/[?&]f=/.test(h)); if (!p.length) return ""; return `<div class="practice"><b>Practise this</b>${p.map(([l,h])=>`<a class="chip" href="${h}">${esc(l)}</a>`).join("")}</div>`; }
 /* ---------- nav ---------- */
+const TICK = '<svg class="tk" viewBox="0 0 16 16" role="img" aria-label="learned"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
+const allDone = () => SECS.reduce((a,s)=>a+IRStudy.sectionProgress(s)[0],0), allTopics = () => SECS.reduce((a,s)=>a+s.topics.length,0);
+/* the menu: progress, the modules (only the current one is open), then what to practise and what to look up */
 function buildNav(){
-  const TICK = '<svg class="tk" viewBox="0 0 16 16" role="img" aria-label="learned"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
-  nav.innerHTML = `<div class="navtop"><a class="ctitle" href="#/">Interventional radiology</a>${PRIV?"<small>Study copy</small>":""}
-   <input id="q" type="search" placeholder="Search the course text" autocomplete="off" aria-label="Search the course text (press /)"></div>
-   <div class="navlinks"><a href="#/" data-r="home">Overview</a><a href="#/dsa" data-r="dsa">Run simulator</a><a href="#/explorer" data-r="explorer">3D anatomy</a><a href="#/tools" data-r="tools">Tools<span class="badge">${Object.keys(WTITLE).length}</span></a><a href="#/quiz" data-r="quiz">Questions<span class="badge">${IR_MCQ.length}</span></a><a href="#/cards" data-r="cards">Flashcards<span class="badge" id="due"></span></a><a href="#/numbers" data-r="numbers">Numbers to know</a><a href="#/sources" data-r="sources">Sources</a>${PRIV?`<a href="#/book/588" data-r="book">Book pages</a>`:""}</div>
-   <div class="navsecs">${SECS.map((s,i)=>{ const tr = TRACKS.find(x=>x.key===s.track); const head = tr && (i===0 || SECS[i-1].track!==s.track) ? `<div class="navhead">${tr.title}</div>` : ""; const [l,t] = IRStudy.sectionProgress(s); return head + `<details class="ns" data-k="${s.key}"><summary><span class="nt">${s.title}</span><span class="np">${l===t?TICK:l?l+" of "+t:""}</span></summary><a href="#/learn/${s.key}" data-t="${s.key}">Night call and overview</a>${s.topics.map(t=>`<a href="#/learn/${s.key}/${t.id}" data-t="${s.key}/${t.id}">${t.title}${IRStudy.isLearned(s.key+"/"+t.id)?TICK:""}</a>`).join("")}</details>`; }).join("")}</div>`;
+  const done = allDone(), total = allTopics(), wasOpen = (nav.querySelector(".ns[open]")||{dataset:{}}).dataset.k;
+  const link = (r, href, label, more) => `<a href="${href}" data-r="${r}">${label}${more||""}</a>`;
+  nav.innerHTML = `<div class="navtop"><a class="ctitle" href="#/">Interventional radiology</a>${PRIV?"<small>Study copy</small>":""}<p class="navdone">${done} of ${total} done</p><div class="pbar" aria-hidden="true"><i style="width:${(total?done/total*100:0).toFixed(1)}%"></i></div></div>
+   <div class="navsecs">${SECS.map((s,i)=>{ const tr = TRACKS.find(x=>x.key===s.track); const head = tr && (i===0 || SECS[i-1].track!==s.track) ? `<div class="navhead">${tr.title}</div>` : ""; const [l,t] = IRStudy.sectionProgress(s); return head + `<details class="ns room-ir" name="chapter" data-k="${s.key}"${wasOpen===s.key?" open":""}><summary><span class="nt">${s.title}</span><span class="np${l===t?" all":""}">${l} of ${t}</span></summary><a href="#/learn/${s.key}" data-t="${s.key}">Night call and overview</a>${s.topics.map(t=>`<a href="#/learn/${s.key}/${t.id}" data-t="${s.key}/${t.id}">${t.title}${IRStudy.isLearned(s.key+"/"+t.id)?TICK:""}</a>`).join("")}</details>`; }).join("")}
+    <div class="navhead">Practise</div>${link("dsa","#/dsa","Run simulator")}${link("explorer","#/explorer","3D anatomy")}${link("tools","#/tools","Tools")}${link("quiz","#/quiz","Questions")}${link("cards","#/cards","Flashcards",'<span class="badge" id="due"></span>')}
+    <div class="navhead">Look up</div>${link("numbers","#/numbers","Numbers to know")}${link("sources","#/sources","Sources")}${link("search","#/search","Search the course text")}${PRIV?link("book","#/book/588","Book pages"):""}</div>`;
   const due = IRStudy.dueCards().length; document.getElementById("due").textContent = due ? due + " due" : "";
-  document.getElementById("q").addEventListener("keydown", e=>{ if (e.key==="Enter") location.hash = "#/search?q="+encodeURIComponent(e.target.value); });
   mark();
 }
 /* which line of the contents belongs to this page */
 /* where the reader is. Pages that show one place of the course (the simulator, a case, the 3D anatomy) name it in IR_START */
 const place = () => (location.hash || window.IR_START || "#/").slice(1);
 function mark(){ const parts = (place().split("?")[0]).split("/").filter(Boolean), at = parts.slice(1,3).join("/");
-  nav.querySelectorAll(".navlinks a").forEach(a=>{ const on = a.dataset.r === (parts[0]||"home"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
-  nav.querySelectorAll("[data-t]").forEach(a=>{ const on = parts[0]==="learn" && a.dataset.t === at; a.classList.toggle("on", on); on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
-  if (parts[0]==="learn") openNav(parts[1]); const on = nav.querySelector(".ns .on"); if (on) on.scrollIntoView({block:"nearest"}); }
-document.addEventListener("keydown", e=>{ if (e.key==="/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); document.getElementById("q").focus(); } });
+  nav.querySelectorAll("a[data-r], a[data-t]").forEach(a=>{ const on = a.dataset.t ? parts[0]==="learn" && a.dataset.t === at : a.dataset.r === parts[0]; a.classList.toggle("on", on); on ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
+  openNav(parts[0]==="learn" ? parts[1] : ""); const on = nav.querySelector("a.on"); if (on) on.scrollIntoView({block:"nearest"}); }
+/* "/" goes to the search field of the page, or to the search page */
+document.addEventListener("keydown", e=>{ if (e.key!=="/" || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; e.preventDefault(); const f = main.querySelector(".page input[type=search]"); if (f) f.focus(); else location.hash = "#/search"; });
+
+/* ---------- the bar under the header: where am I, what comes before and after (as in the physics course) ---------- */
+const where = document.getElementById("where"), crumbs = document.createElement("nav"), cpos = document.createElement("nav");
+crumbs.className = "crumbs"; crumbs.setAttribute("aria-label","You are here"); cpos.className = "cpos"; cpos.setAttribute("aria-label","Before and next"); where.before(crumbs); where.after(cpos);
+const PLACE = {dsa:"Run simulator", explorer:"3D anatomy", quiz:"Questions", cards:"Flashcards", numbers:"Numbers to know", tools:"Tools", sources:"Sources", search:"Search", book:"Book pages"};
+const lowFirst = x => /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase()+x.slice(1) : x;
+function setBar(parts){
+  const home = ["#/", "Interventional radiology"]; let trail = [], here = home[1], pv = null, nx = null, pos = "";
+  if (parts.length) { trail = [home]; here = PLACE[parts[0]] || "Not found"; }
+  const s = parts[0]==="learn" && SECS.find(x=>x.key===parts[1]);
+  if (s) { const k = s.topics.findIndex(x=>x.id===parts[2]);
+    if (k < 0) { const i = SECS.indexOf(s), a = SECS[i-1], b = SECS[i+1]; here = s.title; if (a) pv = ["#/learn/"+a.key, a.title]; if (b) nx = ["#/learn/"+b.key, b.title]; pos = `${i+1} of ${SECS.length}`; }
+    else { const all = flat(), i = all.findIndex(([,y])=>y===s.topics[k]), a = all[i-1], b = all[i+1]; trail.push(["#/learn/"+s.key, s.title]); here = s.topics[k].title; if (a) pv = [`#/learn/${a[0].key}/${a[1].id}`, a[1].title]; if (b) nx = [`#/learn/${b[0].key}/${b[1].id}`, b[1].title]; pos = `${k+1} of ${s.topics.length}`; } }
+  const to = (x, c, word) => x ? `<a class="${c}" href="${x[0]}" title="${word}: ${esc(x[1])}" aria-label="${word}: ${esc(x[1])}"><span>${esc(x[1])}</span></a>` : "";
+  crumbs.innerHTML = trail.map(([h,n])=>`<a href="${h}">${esc(n)}</a><i></i>`).join(""); where.textContent = here;
+  cpos.innerHTML = pos ? `${to(pv,"pv","Before")}<b>${pos}</b>${to(nx,"nx","Next")}` : "";
+}
 
 function mountWidgets(root, to){
   RadyTheme.ranges(root);
@@ -84,7 +104,7 @@ const img = p => p ? `<img src="${IRStage.pic(p)}" alt="" width="800" height="60
 const MARK = {done:'<svg class="mk" viewBox="0 0 20 20" role="img" aria-label="done"><circle class="f" cx="10" cy="10" r="9"/><path class="k" d="m6 10.4 2.7 2.7 5.3-5.8"/></svg>', part:'<svg class="mk" viewBox="0 0 20 20" role="img" aria-label="started"><circle class="s" cx="10" cy="10" r="8.2"/><path class="h" d="M10 1.8a8.2 8.2 0 0 1 0 16.4z"/></svg>', todo:'<svg class="mk" viewBox="0 0 20 20" role="img" aria-label="not done"><circle class="s" cx="10" cy="10" r="8.2"/></svg>'};
 
 function home(){
-  const total = flat().length, done = SECS.reduce((a,s)=>a+IRStudy.sectionProgress(s)[0],0);
+  const total = allTopics(), done = allDone();
   const st = IRStudy.mcqStats(), due = IRStudy.dueCards().length;
   let lastL = null; try { lastL = JSON.parse(localStorage.getItem("ir-last")||"null"); } catch(e){}
   const cases = window.IRDSASIM ? IRDSASIM.CASES : [], cdone = window.IRDSASIM ? IRDSASIM.casesDone() : {};
@@ -106,28 +126,37 @@ function home(){
   DAYS.forEach(d=>{ d.nd = d.items.filter(i=>i.state==="done").length; d.done = d.nd===d.items.length; });
   const cur = DAYS.findIndex(d=>!d.done), first = DAYS[cur] && DAYS[cur].items.find(i=>i.state!=="done");
   const reviewed = SECS.map(s=>s.reviewed).filter(Boolean).sort().pop();
+  const at = (lastL && sec(lastL.key)) || SECS[0];
+  const row = (s, i) => { const [l,t] = IRStudy.sectionProgress(s);
+    return `<details class="chap room-ir" name="chaps" id="ch-${s.key}"${s===at?" open":""}><summary><span class="no">${i+1}</span><span class="ct"><b>${s.title}</b><small>${s.sub}</small></span><span class="cn">${l ? `${l} of ${t} done` : `${t} topics`}</span></summary>
+     <div class="chin">${topicRows(s)}<p><a class="rbtn small" href="#/learn/${s.key}">Open the module and its night call</a></p></div></details>`; };
+  const fold = (id, title, line, body) => `<details class="fold" id="${id}"><summary><b>${title}</b><small>${line}</small></summary><div class="fin">${body}</div></details>`;
+  const tile = (href, title, line) => `<li><a href="${href}"><b>${title}</b><span>${line}</span></a></li>`;
   main.innerHTML = `<div class="page chome">
-   <header class="chead"><div><h1>Interventional radiology</h1><p class="lead">Twelve modules for the first weeks of a rotation. Open each device and use it step by step, follow the vessels in 3D, take the night calls, then test yourself.</p>
-     <p class="go">${lastL ? `<a class="rbtn primary" href="#/learn/${lastL.key}${lastL.t?"/"+lastL.t:""}">Carry on: ${esc(lastL.title)}</a>` : `<a class="rbtn primary" href="${first?first.href:"#/learn/"+SECS[0].key}">Start with day 1</a>`}<a class="rbtn" href="#/dsa">Open the run simulator</a></p></div>
+   <header class="chead"><div><h1>Interventional radiology</h1><p class="lead">Twelve modules for the first weeks of a rotation. Read a topic, work the device beside it, then test yourself.</p>
+     <p class="go">${lastL ? `<a class="rbtn primary" href="#/learn/${lastL.key}${lastL.t?"/"+lastL.t:""}">Carry on: ${esc(lastL.title)}</a>` : `<a class="rbtn primary" href="${first?first.href:"#/learn/"+SECS[0].key}">Start with day 1</a>`}</p></div>
      <figure>${img("carm")}</figure></header>
-   <section aria-labelledby="pt"><div class="head"><h2 id="pt">The first week</h2><p>About 40 minutes a day</p></div>
-    <ol class="week">${DAYS.map((d,i)=>`<li${i===cur?' class="now" aria-current="step"':""}><p class="dn">Day ${i+1}</p><h3>${d.title}</h3><ul>${d.items.map(it=>`<li>${MARK[it.state]}<a href="${it.href}">${esc(it.label)}</a><span>${esc(it.ty)}</span></li>`).join("")}</ul></li>`).join("")}</ol></section>
-   ${TRACKS.map(tr=>{ const ms = SECS.filter(s=>s.track===tr.key); if (!ms.length) return ""; const fin = ms.filter(s=>{ const [l,t] = IRStudy.sectionProgress(s); return l===t; }).length;
-    return `<section aria-labelledby="tr-${tr.key}"><div class="head"><h2 id="tr-${tr.key}">${tr.title}</h2><p>${fin} of ${ms.length} finished</p></div><ul class="mods">${ms.map(s=>{ const [l,t] = IRStudy.sectionProgress(s);
-      return `<li><a href="#/learn/${s.key}">${img(COVER[s.key])}<b>${s.title}</b><span>${s.sub}</span><small>${l ? `${l} of ${t} topics learned` : `${t} topics, ${IRStudy.mcqStats(s.key).n} questions`}</small>${bar(l,t,`${l} of ${t} topics learned`)}</a></li>`; }).join("")}</ul></section>`; }).join("")}
-   <section class="today" aria-labelledby="rd"><div><div class="head"><h2 id="rd">Run of the day</h2><p id="streak"></p></div>
-      <figure class="monitor"><canvas id="cv" role="img" aria-label="Simulated coeliac run"></canvas>
+   ${TRACKS.map(tr=>{ const ms = SECS.filter(s=>s.track===tr.key); if (!ms.length) return ""; return `<section class="track" aria-labelledby="tr-${tr.key}"><h2 id="tr-${tr.key}">${tr.title}</h2><div class="chaps">${ms.map(s=>row(s, SECS.indexOf(s))).join("")}</div></section>`; }).join("")}
+   <section class="folds">${fold("plan", "A five-day plan", "The first week, about 40 minutes a day", `<ol class="week">${DAYS.map((d,i)=>`<li${i===cur?' class="now" aria-current="step"':""}><p class="dn">Day ${i+1}</p><h3>${d.title}</h3><ul>${d.items.map(it=>`<li>${MARK[it.state]}<a href="${it.href}">${esc(it.label)}</a><span>${esc(it.ty)}</span></li>`).join("")}</ul></li>`).join("")}</ol>`)}</section>
+   <section aria-labelledby="pr"><h2 id="pr">Practise</h2><ul class="tiles">${tile("#/dsa","Run simulator","Place a catheter, acquire a run")}${tile("#/explorer","3D anatomy","Turn the vessels and name them")}${tile("#/tools","Tools",`${Object.keys(WTITLE).length} calculators and benches`)}${tile("#/quiz","Questions",`${IR_MCQ.length} questions, or a timed exam`)}${tile("#/cards","Flashcards",due?`${due} due today`:"Spaced repetition")}</ul></section>
+   <section class="folds">${fold("today", "Run of the day", '<span id="streak">One question a day</span>', `<figure class="monitor"><canvas id="cv" role="img" aria-label="Simulated coeliac run"></canvas>
        <figcaption><span id="sub">Two minutes, one question</span><span id="pht">Ready</span><b id="tt">0.0 s</b></figcaption>
        <div class="phases" aria-hidden="true"><i id="mk"></i><span>Arteries</span><span>Organs</span><span>Portal vein</span></div>
-       <div class="ask" aria-live="polite"><button class="rbtn primary" id="inj" type="button">Inject</button><div id="ask" hidden><p id="qq"></p><div class="opts" id="opts"></div><p class="why" id="why"></p></div></div></figure></div>
-     <div><div class="head"><h2>Study record</h2><p>Kept in this browser only</p></div>
-      <dl class="rec"><div><dt>Topics learned</dt><dd>${done}<small> of ${total}</small></dd>${bar(done,total,`${done} of ${total} topics learned`)}</div><div><dt>Modules finished</dt><dd>${modDone}<small> of ${SECS.length}</small></dd>${bar(modDone,SECS.length,`${modDone} of ${SECS.length} modules finished`)}</div><div><dt>Simulator cases solved</dt><dd>${nCase}<small> of ${cases.length}</small></dd>${bar(nCase,cases.length,`${nCase} of ${cases.length} cases solved`)}</div>
+       <div class="ask" aria-live="polite"><button class="rbtn" id="inj" type="button">Inject</button><div id="ask" hidden><p id="qq"></p><div class="opts" id="opts"></div><p class="why" id="why"></p></div></div></figure>`)}
+    ${fold("record", "Your study record", `${done} of ${total} topics learned. Kept in this browser only`, `<dl class="rec"><div><dt>Topics learned</dt><dd>${done}<small> of ${total}</small></dd>${bar(done,total,`${done} of ${total} topics learned`)}</div><div><dt>Modules finished</dt><dd>${modDone}<small> of ${SECS.length}</small></dd>${bar(modDone,SECS.length,`${modDone} of ${SECS.length} modules finished`)}</div><div><dt>Simulator cases solved</dt><dd>${nCase}<small> of ${cases.length}</small></dd>${bar(nCase,cases.length,`${nCase} of ${cases.length} cases solved`)}</div>
        <div><dt>Questions answered</dt><dd>${st.seen}<small> of ${st.n}</small></dd>${bar(st.seen,st.n,`${st.seen} of ${st.n} questions answered`)}</div><div><dt>Right on the last try</dt><dd>${st.seen?acc+"%":"No answers yet"}</dd>${bar(st.seen?acc:0,100,st.seen?`${acc} percent correct`:"No answers yet")}</div><div><dt>Flashcards due today</dt><dd>${due}</dd></div></dl>
-      <p class="row"><a class="rbtn small" href="#/cards">${due?`Review ${due} cards`:"Open the flashcards"}</a>${PRIV?`<button class="rbtn small" id="exp">Back up progress</button><label class="rbtn small">Restore backup<input type="file" accept=".json" id="imp" hidden></label>`:`<a class="rbtn small" href="../progress/">All progress, backup and reset</a>`}</p></div></section>
+      <p class="row"><a class="rbtn small" href="#/cards">${due?`Review ${due} cards`:"Open the flashcards"}</a>${PRIV?`<button class="rbtn small" id="exp">Back up progress</button><label class="rbtn small">Restore backup<input type="file" accept=".json" id="imp" hidden></label>`:`<a class="rbtn small" href="../progress/">All progress, backup and reset</a>`}</p>`)}</section>
+   ${searchForm("")}
    <p class="fine">Every claim cites a guideline, consensus statement or key paper, or says that it was not checked against one yet: see <a href="#/sources">Sources</a>. ${reviewed ? `Last reviewed ${fmtRev(reviewed)}. ` : ""}For education only, not clinical advice. ${PRIV?`Private study copy: book pages, figures and quotes come from your own PDF, for personal study. `:""}Bones, organs and major vessels in 3D: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.${PRIV?"":` <a href="CREDITS.txt">Credits and licences</a>.`} ${report("atlas-home", "IR course")}</p></div>`;
   if (PRIV) { document.getElementById("exp").onclick = ()=>IRStudy.exportFile(); document.getElementById("imp").onchange = e=>{ const f = e.target.files[0]; if (f) IRStudy.importFile(f, ok=>{ alert(ok ? "Progress restored." : "That file is not a backup of this course."); buildNav(); home(); }); }; }
-  main.scrollTop = 0; IRLibs.run().then(dayRun).catch(e=>console.error(e));
+  wireSearch(); main.scrollTop = 0;
+  // the run is fetched and drawn when its row is opened for the first time
+  const today = document.getElementById("today"); today.addEventListener("toggle", ()=>{ if (today.open && !today.dataset.on) { today.dataset.on = "1"; IRLibs.run().then(dayRun).catch(e=>console.error(e)); } });
 }
+/* the topics of a module as numbered rows */
+function topicRows(s, more){ return `<ol class="tlist">${s.topics.map((t,i)=>`<li><a href="#/learn/${s.key}/${t.id}"><span class="tn">${i+1}</span><span class="tt"><b>${t.title}</b>${more?`<small>${esc(more(t))}</small>`:""}</span>${IRStudy.isLearned(s.key+"/"+t.id)?TICK:""}</a></li>`).join("")}</ol>`; }
+const searchForm = q => `<form class="find" role="search"><input type="search" name="q" value="${esc(q)}" placeholder="Search the course text" autocomplete="off" aria-label="Search the course text (press /)"><button class="rbtn" type="submit">Search</button></form>`;
+function wireSearch(){ const f = main.querySelector("form.find"); if (f) f.onsubmit = e=>{ e.preventDefault(); location.hash = "#/search?q="+encodeURIComponent(f.q.value); }; }
 /* Run of the day: one question about a simulated coeliac run, the same for everybody on one date. The streak counts each day once (localStorage ir-run-day). */
 function dayRun(){
   const $ = id => document.getElementById(id), cv = $("cv"); if (!cv || !window.RadRun) return;
@@ -208,46 +237,50 @@ function learn(key, topicId, params){
 /* How the machine makes the picture, and dose, are taught in the physics course. Topics link there and do not repeat it. */
 const PHYSICS = { "safe/prep": [["carm", "How a C-arm works, and where to stand"], ["protect:mode=room;src=carm;sh=apron;mx=100", "Protect yourself and others"]], "safe/consent": [["cells:mode=burn;where=skin;sk=20;wk=6;play=false", "Skin dose and skin injury"], ["dose", "Dose and its many names"]], "access/reading": [["carm:mode=dsa;inj=1", "How subtraction works"], ["carm:mode=dsa;move=2", "What motion does to it"]], "onc/tare": [["isotopes", "Where tracers come from"], ["protect:mode=shield;b=y;mat=Pb;mm=5;two=true", "Shielding the rays of Y-90"]] };
 const physicsLinks = (key, t) => { const L = PHYSICS[key+"/"+t.id]; return L ? `<p class="phy">The physics behind it: ${L.map(([a, n]) => `<a href="../physics/#${a.replace(":", "?").replace(/;/g, "&")}">${n}</a>`).join(", ")}.</p>` : ""; };
-function remember(s, t){ try { localStorage.setItem("ir-last", JSON.stringify({key:s.key, t: t ? t.id : null, title: `${s.title}${t ? ", " + t.title.charAt(0).toLowerCase() + t.title.slice(1) : ""}`})); } catch(e){} }
-const lowFirst = x => /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase()+x.slice(1) : x;
+function remember(s, t){ try { localStorage.setItem("radyssey:last", "\"ir\""); localStorage.setItem("ir-last", JSON.stringify({key:s.key, t: t ? t.id : null, title: `${s.title}${t ? ", " + t.title.charAt(0).toLowerCase() + t.title.slice(1) : ""}`})); } catch(e){} }
 function opening(s, at){
-  const key = s.key, sut = sutFor(key), idx = SECS.indexOf(s), prev = SECS[idx-1], next = SECS[idx+1], [l, n] = IRStudy.sectionProgress(s), tr = TRACKS.find(x=>x.key===s.track), firstT = s.topics.find(t=>!IRStudy.isLearned(key+"/"+t.id)) || s.topics[0];
-  const doing = t => { const L = IRStage.items(t.id), m = L.filter(x=>x.k==="model").map(x=>lowFirst(x.t)), w = L.filter(x=>x.k==="tool").length, v = L.some(x=>x.k==="vessels"); const a = []; if (m.length) a.push("In 3D: "+m.join(", ")); if (v) a.push(m.length ? "vessels" : "In 3D: the vessels"); if (w) a.push(w===1 ? "a tool to try" : w+" tools to try"); return a.join(", "); };
+  const key = s.key, sut = sutFor(key), idx = SECS.indexOf(s), next = SECS[idx+1], [l, n] = IRStudy.sectionProgress(s), todo = s.topics.find(t=>!IRStudy.isLearned(key+"/"+t.id));
+  const doing = t => { const L = IRStage.items(t.id), m = L.filter(x=>x.k==="model").map(x=>lowFirst(x.t)), w = L.filter(x=>x.k==="tool").length, v = L.some(x=>x.k==="vessels"); const a = []; if (m.length) a.push("In 3D: "+m.join(", ")); if (v) a.push(m.length ? "vessels" : "In 3D: the vessels"); if (w) a.push(w===1 ? "a tool to try" : w+" tools to try"); const x = a.join(", "); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const go = todo ? [`#/learn/${key}/${todo.id}`, (l ? "Next topic: " : "First topic: ") + lowFirst(todo.title)] : next ? [`#/learn/${next.key}`, "Next module: " + lowFirst(next.title)] : ["#/quiz", "Next: questions from all modules"];
+  const fold = (id, title, line, body) => `<details class="fold" id="${id}"><summary><b>${title}</b><small>${line}</small></summary><div class="fin">${body}</div></details>`;
   main.innerHTML = `<div class="page opening">
-   <header class="mhead"><div><p class="crumb"><a href="#/">${tr ? tr.title : "Course"}</a></p><h1>${s.title}</h1><p class="lead">${s.sub}</p><p class="go"><a class="rbtn primary" href="#/learn/${key}/${firstT.id}">${l ? "Next topic: " : "First topic: "}${lowFirst(firstT.title)}</a></p><p class="fine">${s.topics.length} topics, ${IRStudy.mcqStats(key).n} questions. ${l ? `${l} of ${n} topics learned. ` : ""}${s.reviewed?`Last reviewed ${fmtRev(s.reviewed)}.`:""}</p></div><figure>${img(COVER[key])}</figure></header>
-   <div data-oncall></div>
-   ${s.intro?`<section class="scenario" aria-label="What this module is for">${s.intro}</section>`:""}
-   <section aria-labelledby="tl"><h2 id="tl">Topics</h2><ol class="topics">${s.topics.map(t=>`<li><a href="#/learn/${key}/${t.id}">${img(coverOf(t))}<span><b>${t.title}</b><small>${esc(doing(t))}</small></span>${IRStudy.isLearned(key+"/"+t.id)?MARK.done:""}</a></li>`).join("")}</ol></section>
-   ${(s.numbers||[]).length?`<section aria-labelledby="nl"><h2 id="nl">Numbers to know</h2><table class="t"><tbody>${s.numbers.map(x=>`<tr><th scope="row">${esc(x.label)}</th><td><b>${esc(x.value)}</b></td><td>${window.IRCite(x.refs)}</td></tr>`).join("")}</tbody></table></section>`:""}
-   ${sut.length?`<section id="t-sutton"><h2>From Sutton: extra points</h2><p class="muted">Paraphrased from <i>Sutton, Textbook of Radiology and Imaging</i>. Older text; points marked "older practice" differ from current guidance.</p><div class="sutton">${sut.map(x=>`<details><summary><b>${esc(x.topic)}</b> <span class="muted">${esc(x.src)}</span></summary><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`).join("")}</div></section>`:""}
+   <header class="mhead"><h1>${s.title}</h1><p class="lead">${s.sub}</p><p class="count">${l} of ${n} topics learned</p><p class="go"><a class="rbtn primary" href="${go[0]}">${go[1]}</a></p></header>
+   <div class="mcols"><section class="mtopics" aria-labelledby="tl"><h2 id="tl">Topics</h2>${topicRows(s, doing)}</section>
+    <div data-oncall></div></div>
+   <div class="folds">
+    ${s.intro?fold("t-about", "What this module is for", "Why it matters on a rotation", `<div class="scenario">${s.intro}</div>`):""}
+    ${(s.numbers||[]).length?fold("t-numbers", "Numbers to know", `${s.numbers.length} figures with their sources`, `<table class="t"><tbody>${s.numbers.map(x=>`<tr><th scope="row">${esc(x.label)}</th><td><b>${esc(x.value)}</b></td><td>${window.IRCite(x.refs)}</td></tr>`).join("")}</tbody></table>`):""}
+    ${sut.length?fold("t-sutton", "From Sutton: extra points", "Older textbook, paraphrased", `<p class="muted">Paraphrased from <i>Sutton, Textbook of Radiology and Imaging</i>. Older text; points marked "older practice" differ from current guidance.</p><div class="sutton">${sut.map(x=>`<details><summary><b>${esc(x.topic)}</b> <span class="muted">${esc(x.src)}</span></summary><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`).join("")}</div>`):""}
+   </div>
    <section id="t-check"><h2>Quick check of the whole module</h2><div data-mq></div></section>
-   <nav class="pn" aria-label="Modules">${prev?`<a href="#/learn/${prev.key}"><small>Previous module</small>${prev.title}</a>`:"<span></span>"}${next?`<a href="#/learn/${next.key}"><small>Next module</small>${next.title}</a>`:`<a href="#/quiz"><small>At the end</small>Questions from all modules</a>`}</nav></div>`;
+   <p class="fine">${n} topics, ${IRStudy.mcqStats(key).n} questions. ${s.reviewed?`Last reviewed ${fmtRev(s.reviewed)}.`:""}</p></div>`;
   try { if (window.IROnCall) IROnCall.render(main.querySelector("[data-oncall]"), s); } catch(err){ console.error(err); }
   IRStudy.miniQuiz(main.querySelector("[data-mq]"), key, 3); remember(s);
-  const el = at && document.getElementById("t-"+at); if (el) setTimeout(()=>el.scrollIntoView({behavior:"instant", block:"start"}), 30); else main.scrollTop = 0;
+  const el = at && document.getElementById("t-"+at); if (el) { if (el.tagName==="DETAILS") el.open = true; setTimeout(()=>el.scrollIntoView({behavior:"instant", block:"start"}), 30); } else main.scrollTop = 0;
 }
 function topicPage(s, t, P){
-  const key = s.key, id = key+"/"+t.id, all = flat(), k = all.findIndex(([,y])=>y===t), a = all[k-1], b = all[k+1], wide = IRStage.wide.matches, sel = P.get("s"), state = window.RdyBench ? RdyBench.parse(P.toString()) : {}; if (P.get("v")) state.v = P.get("v");
-  const before = a && a[0]===s ? [`#/learn/${key}/${a[1].id}`, "Previous topic", a[1].title] : [`#/learn/${key}`, "Module", s.title], after = b ? b[0]===s ? [`#/learn/${key}/${b[1].id}`, "Next topic", b[1].title] : [`#/learn/${b[0].key}`, "Next module", b[0].title] : ["#/quiz", "At the end", "Questions from all modules"];
-  main.innerHTML = `<div class="lab"><section class="lab-stage" aria-label="On the stage" hidden></section>
+  const key = s.key, id = key+"/"+t.id, all = flat(), k = all.findIndex(([,y])=>y===t), b = all[k+1], wide = IRStage.wide.matches, sel = P.get("s"), state = window.RdyBench ? RdyBench.parse(P.toString()) : {}; if (P.get("v")) state.v = P.get("v");
+  const after = b ? [`#/learn/${b[0].key}${b[0]===s?"/"+b[1].id:""}`, "Next: " + lowFirst(b[0]===s ? b[1].title : b[0].title)] : ["#/quiz", "Next: questions from all modules"];
+  const extra = practiceRow(key, t) + physicsLinks(key, t) + figStrip(key, t), has = [practiceRow(key, t) && "Simulator", physicsLinks(key, t) && "physics", figStrip(key, t) && "figures"].filter(Boolean).join(", ");
+  main.innerHTML = `<div class="lab irlab"><section class="lab-stage" aria-label="On the stage" hidden></section>
    <section class="lab-text"><div class="lab-tabs" role="tablist" aria-label="Beside the stage" hidden><button type="button" role="tab" aria-selected="true" data-p="read">Read</button><button type="button" role="tab" aria-selected="false" data-p="words">Steps and parts</button></div>
-    <article class="read"><p class="crumb"><a href="#/learn/${key}">${s.title}</a></p><h1>${t.title}</h1><div class="lab-cards"></div><div class="tb">${tight(t.html)}</div>${physicsLinks(key, t)}${practiceRow(key, t)}${figStrip(key, t)}
-     <div class="tsrc"><span>Sources</span> ${window.IRCite(t.refs, {kind:"t", id:t.id})}${s.reviewed?`<span>Reviewed ${fmtRev(s.reviewed)}.</span>`:""} ${report(id, t.title)} <span>${EDU}</span></div>
-     <label class="learned"><input type="checkbox" data-l="${id}" ${IRStudy.isLearned(id)?"checked":""}><span>I've learned this</span></label>
+    <article class="read" tabindex="0"><p class="crumb"><a href="#/learn/${key}">${s.title}</a></p><h1>${t.title}</h1><div class="lab-cards"></div><div class="tb">${tight(t.html)}</div>
      <div data-mq></div>
-     <nav class="pn" aria-label="Topics"><a href="${before[0]}"><small>${before[1]}</small>${before[2]}</a><a href="${after[0]}"><small>${after[1]}</small>${after[2]}</a></nav></article>
-    <div class="lab-words" hidden></div></section></div>`;
+     ${extra?`<details class="fold more"><summary><b>More on this topic</b><small>${has.charAt(0).toUpperCase()+has.slice(1)}</small></summary><div class="fin">${extra}</div></details>`:""}
+     <div class="tsrc"><span>Sources</span> ${window.IRCite(t.refs, {kind:"t", id:t.id})}${s.reviewed?`<span>Reviewed ${fmtRev(s.reviewed)}.</span>`:""} ${report(id, t.title)} <span>${EDU}</span></div></article>
+    <div class="lab-words" hidden></div>
+    <div class="pfoot"><label class="learned"><input type="checkbox" data-l="${id}" ${IRStudy.isLearned(id)?"checked":""}><span>Learned</span></label><a class="rbtn primary" href="${after[0]}">${after[1]}</a></div></section></div>`;
   const stageEl = main.querySelector(".lab-stage"), read = main.querySelector(".read"), words = main.querySelector(".lab-words"), tabs = main.querySelector(".lab-tabs");
   const side = p => { read.hidden = p==="words"; words.hidden = p!=="words"; tabs.querySelectorAll("button").forEach(x=>{ const on = x.dataset.p===p; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; }); };
   tabs.querySelectorAll("button").forEach(x=>x.onclick = ()=>side(x.dataset.p)); tabs.onkeydown = e=>{ if (e.key==="ArrowLeft"||e.key==="ArrowRight") { const x = [...tabs.children].find(y=>y.getAttribute("aria-selected")!=="true"); x.focus(); x.click(); } };
-  // on a wide window the tools stand on the stage; on a phone they stand in the text
-  if (wide) read.querySelectorAll(".widget[data-w]").forEach(w=>{ const x = document.createElement("a"); x.className = "rbtn small totool"; x.dataset.s = w.dataset.w; x.href = `#/learn/${id}?s=${w.dataset.w}`; x.textContent = "Open the tool: "+lowFirst(WTITLE[w.dataset.w]||w.dataset.w); w.replaceWith(x); });
+  // on a wide window the tools stand on the stage, each behind its tab; on a phone they stand in the text
+  if (wide) { const onStage = new Set(IRStage.items(t.id).map(x=>x.w)); read.querySelectorAll(".widget[data-w]").forEach(w=>{ if (onStage.has(w.dataset.w)) w.remove(); }); }
   mountWidgets(read, v => `#/learn/${id}?s=v&v=${v}`);
   here = {id, stage: IRStage.mount(wide ? stageEl : main.querySelector(".lab-cards"), t.id, sel, state, {words, tell:()=>side("words"), pick:x=>{ history.replaceState(null, "", `#/learn/${id}?s=${x}`); here.stage.show(x); }, kind:x=>{ tabs.hidden = x!=="model"; if (x!=="model") side("read"); }})};
   if (window.IRLinks) IRLinks(read.querySelector(".tb"), id, t.id);
   read.querySelectorAll("[data-fig]").forEach(f=>f.onclick=()=>lightbox(f.dataset.fig));
   IRStudy.miniQuiz(read.querySelector("[data-mq]"), key, 3, t.id); remember(s, t);
-  read.querySelectorAll("[data-l]").forEach(cb=>cb.onchange=()=>{ IRStudy.setLearned(cb.dataset.l, cb.checked); buildNav(); });
+  main.querySelectorAll("[data-l]").forEach(cb=>cb.onchange=()=>{ IRStudy.setLearned(cb.dataset.l, cb.checked); buildNav(); });
   read.querySelectorAll("[data-pg]").forEach(b=>b.onclick=e=>{ e.preventDefault(); drawer(+b.dataset.pg); });
   main.scrollTop = 0; read.scrollTop = 0;
 }
@@ -295,10 +328,11 @@ function search(q){
   const vs = (window.IR3D? IR3D.vessels:[]).filter(v=>terms.length && terms.every(w=>P(v.name+" "+(v.info||"")).includes(w))).slice(0,12);
   const qn = IR_MCQ.filter(m=>terms.length && terms.every(w=>P(m.stem+" "+m.explain).includes(w))).length;
   const hi = s => words.reduce((a,w)=>a.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"), esc(s));
-  main.innerHTML = `<div class="page"><h1>Search: “${esc(q)}”</h1>
+  main.innerHTML = `<div class="page"><h1>${q?`Search: “${esc(q)}”`:"Search the course text"}</h1>${searchForm(q)}
    ${vs.length?`<div class="row"><b>Vessels:</b> ${vs.map(v=>`<a class="chip" href="#/explorer?v=${v.id}">${esc(v.name)}</a>`).join("")}</div>`:""}
    ${qn?`<p class="muted">${qn} questions mention this.</p>`:""}
-   ${res.sort((a,b)=>b.sc-a.sc).map(r=>r.sut?`<div class="sres"><span class="tag">Sutton</span> <b>${esc(r.sut.topic)}</b> <span class="muted">${esc(r.sut.src)}</span><p>${hi(r.sut.points.join(" · ").slice(0,260))}…</p><a href="#/learn/${SUT_MOD[r.sut.section]||r.sut.section}/sutton">Open</a></div>`:`<div class="sres"><a href="#/learn/${r.s.key}/${r.t.id}"><b>${r.s.num}. ${r.s.title} › ${r.t.title}</b></a> ${window.IRCite(r.t.refs)}<p>…${hi(r.snip)}…</p></div>`).join("") || "<p>No matches.</p>"}</div>`;
+   ${res.sort((a,b)=>b.sc-a.sc).map(r=>r.sut?`<div class="sres"><span class="tag">Sutton</span> <b>${esc(r.sut.topic)}</b> <span class="muted">${esc(r.sut.src)}</span><p>${hi(r.sut.points.join(" · ").slice(0,260))}…</p><a href="#/learn/${SUT_MOD[r.sut.section]||r.sut.section}/sutton">Open</a></div>`:`<div class="sres"><a href="#/learn/${r.s.key}/${r.t.id}"><b>${r.s.num}. ${r.s.title} › ${r.t.title}</b></a> ${window.IRCite(r.t.refs)}<p>…${hi(r.snip)}…</p></div>`).join("") || (q ? "<p>No matches.</p>" : "")}</div>`;
+  wireSearch(); main.scrollTop = 0; if (!q) main.querySelector("form.find input").focus({preventScroll:true});
 }
 function sources(focus){
   const S = window.IR_SOURCES, by = window.IRCitedBy();
@@ -331,13 +365,15 @@ function route(){
   const h = place() || "/"; const [path, qs] = h.split("?"); const params = new URLSearchParams(qs||""); const parts = path.split("/").filter(Boolean);
   const tok = ++routeTok;
   const own = !location.hash && window.IR_START; if (!own) document.title = pageTitle(parts);
-  mark();
+  mark(); setBar(parts);
   closeNav();
   const isExp = parts[0]==="explorer";
   const topic = parts[0]==="learn" && parts[2] ? parts.slice(1,3).join("/") : ""; if (here && here.id===topic && here.stage && document.body.classList.contains("labbed")) { const st = window.RdyBench ? RdyBench.parse(qs) : {}; if (params.get("v")) st.v = params.get("v"); if (params.get("s")) here.stage.show(params.get("s"), st); return; }
   here = null; IRStage.clear();
   if (parts[0]!=="dsa" && window.IRDSA) IRDSA.destroy();
-  document.body.classList.toggle("explorer", isExp); document.body.classList.toggle("labbed", !!topic && SECS.some(s=>s.key===parts[1] && s.topics.some(t=>t.id===parts[2])));
+  const onTopic = !!topic && SECS.some(s=>s.key===parts[1] && s.topics.some(t=>t.id===parts[2])), picture = parts[0]==="dsa" || isExp;
+  /* where there is a picture to work with, the menu waits behind "Contents" */
+  document.body.classList.toggle("explorer", isExp); document.body.classList.toggle("simpage", parts[0]==="dsa"); document.body.classList.toggle("labbed", onTopic || picture);
   last = path;
   if (!parts.length) return home();
   /* the 3D meshes load on demand: wait for them before the explorer and DSA pages, unless a newer route arrives */
@@ -368,3 +404,7 @@ burger.onclick = ()=>burger.setAttribute("aria-expanded", String(document.body.c
 new MutationObserver(()=>{ const p = main.querySelector(":scope > .page"); if (!p || p.querySelector(".loading") || p.textContent.includes(EDU)) return; const f = document.createElement("p"); f.className = "edu"; f.innerHTML = EDU+" "+report((place()||"/").slice(2)||"home", document.title.split(" – ")[0]); p.append(f); }).observe(main, {childList:true});
 buildNav(); window.addEventListener("hashchange", route); if (PRIV) ["hashchange","resize"].forEach(k=>window.addEventListener(k, placeDrawer)); route();
 })();
+
+/* print: what is folded away on screen is printed too */
+addEventListener("beforeprint", () => document.querySelectorAll(".page details:not([open]), .irlab details:not([open])").forEach(d => { d.open = true; d.dataset.printed = 1; }));
+addEventListener("afterprint", () => document.querySelectorAll("details[data-printed]").forEach(d => { d.open = false; delete d.dataset.printed; }));
