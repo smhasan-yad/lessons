@@ -33,7 +33,9 @@ const cache = {}; function read(f) {
   return cache[f] = s;
 }
 const head = what => `// ${what}\n// From the atlas "One Patient, Six Machines" through lessons-src/site-tools/physics.mjs. Change it there, or in lessons-src/physics/edits.mjs.\n`, js = v => JSON.stringify(v).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:').replace(/<\//g, '<\\/');
-const written = {}, save = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); written[f] = s; return s.length; }, size = {}, between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0) { wrong.push('marker: ' + (i < 0 ? a : b).slice(0, 60)); return ''; } return s.slice(i, j); };
+/** Text drawn in pictures uses the typeface of the site, with the device's own behind it. */
+const inter = (f, s) => /\.js$/.test(f) ? s.replace(/(px )(['"]?)Segoe UI( Variable Text)?\2/g, (_, px, q, v) => px + q + 'Inter' + q + ',' + q + 'Segoe UI' + (v || '') + q).replace(/'"Segoe UI Variable Text"/g, '\'"Inter","Segoe UI Variable Text"') : s;
+const written = {}, save = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); s = inter(f, s); writeFileSync(join(OUT, f), s); written[f] = s; return s.length; }, size = {}, between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0) { wrong.push('marker: ' + (i < 0 ? a : b).slice(0, 60)); return ''; } return s.slice(i, j); };
 
 // ---------- physics and framework ----------
 const coreFiles = readdirSync(join(ATLAS, 'src/core')).filter(f => f.endsWith('.js') && !/29_law/.test(f)).sort(), core = coreFiles.map(f => raw('core/' + f)).join('\n');

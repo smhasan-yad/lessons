@@ -21,7 +21,9 @@ const raw = f => readFileSync(join(ATLAS, 'src', f), 'utf8').replace(/\r/g, ''),
 /** A file of the atlas with the changes of the lesson. */
 const read = f => { let s = raw(f); for (const [a, b] of EDITS[f] || []) { if (typeof a === 'object') { const i = s.indexOf(a.from), j = s.indexOf(a.to, i + 1); if (i < 0 || j < 0) wrong.push(`${f}: ${(i < 0 ? a.from : a.to).slice(0, 60)}`); else s = s.slice(0, i) + b + s.slice(j); } else { const n = s.split(a).length - 1; if (n !== 1) wrong.push(`${f}: ${n} times: ${a.slice(0, 70)}`); else s = s.replace(a, () => b); } } return s; };
 const head = what => `// ${what}\n// From the atlas "One Patient, Six Machines" through lessons-src/site-tools/mri.mjs. Change it there, or in lessons-src/mri/edits.mjs.\n`;
-const save = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); return s.length; }, js = v => JSON.stringify(v).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:').replace(/<\//g, '<\\/');
+/** Text drawn in pictures uses the typeface of the site, with the device's own behind it. */
+const inter = (f, s) => /\.js$/.test(f) ? s.replace(/(px )(['"]?)Segoe UI( Variable Text)?\2/g, (_, px, q, v) => px + q + 'Inter' + q + ',' + q + 'Segoe UI' + (v || '') + q).replace(/'"Segoe UI Variable Text"/g, '\'"Inter","Segoe UI Variable Text"') : s;
+const save = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); s = inter(f, s); writeFileSync(join(OUT, f), s); return s.length; }, js = v => JSON.stringify(v).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:').replace(/<\//g, '<\\/');
 const between = (s, a, b) => { const i = s.indexOf(a), j = b ? s.indexOf(b, i) : s.length; if (i < 0 || j < 0) { wrong.push('marker: ' + (i < 0 ? a : b).slice(0, 60)); return ''; } return s.slice(i, j); };
 
 // ---------- physics ----------

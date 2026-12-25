@@ -33,9 +33,9 @@
   IR.dial = (max, rbp) => L.art('dial' + max + (rbp || ''), 640, 640, (g, w) => {
     g.fillStyle = '#fbfbf7'; g.beginPath(); g.arc(320, 320, 318, 0, 7); g.fill(); g.translate(320, 320); const A = v => (135 + 270 * v / max) * D; g.textAlign = 'center'; g.textBaseline = 'middle';
     if (rbp) { g.strokeStyle = '#d23a2f'; g.lineWidth = 16; g.beginPath(); g.arc(0, 0, 282, A(rbp), A(max)); g.stroke(); }
-    g.strokeStyle = g.fillStyle = '#18222c'; for (let v = 0; v <= max; v++) { const a = A(v), big = v % 5 === 0 || v === max && max % 5 > 2; g.lineWidth = big ? 9 : 4; g.beginPath(); g.moveTo(Math.cos(a) * 288, Math.sin(a) * 288); g.lineTo(Math.cos(a) * (big ? 240 : 262), Math.sin(a) * (big ? 240 : 262)); g.stroke(); if (v % 5 === 0) { g.font = '600 58px Segoe UI'; g.fillText(v, Math.cos(a) * 192, Math.sin(a) * 192); } }
-    g.fillStyle = '#5a6873'; g.font = '600 24px Segoe UI'; for (let k = 0; k <= max * 14.7; k += 100) { const a = A(k / 14.696); g.fillText(k, Math.cos(a) * 128, Math.sin(a) * 128); }
-    g.fillStyle = '#18222c'; g.font = '600 44px Segoe UI'; g.fillText('atm', 0, 196); g.fillStyle = '#5a6873'; g.font = '500 28px Segoe UI'; g.fillText('psi', 0, 240); g.fillText('−', -148, 236); });
+    g.strokeStyle = g.fillStyle = '#18222c'; for (let v = 0; v <= max; v++) { const a = A(v), big = v % 5 === 0 || v === max && max % 5 > 2; g.lineWidth = big ? 9 : 4; g.beginPath(); g.moveTo(Math.cos(a) * 288, Math.sin(a) * 288); g.lineTo(Math.cos(a) * (big ? 240 : 262), Math.sin(a) * (big ? 240 : 262)); g.stroke(); if (v % 5 === 0) { g.font = '600 58px Inter, Segoe UI'; g.fillText(v, Math.cos(a) * 192, Math.sin(a) * 192); } }
+    g.fillStyle = '#5a6873'; g.font = '600 24px Inter, Segoe UI'; for (let k = 0; k <= max * 14.7; k += 100) { const a = A(k / 14.696); g.fillText(k, Math.cos(a) * 128, Math.sin(a) * 128); }
+    g.fillStyle = '#18222c'; g.font = '600 44px Inter, Segoe UI'; g.fillText('atm', 0, 196); g.fillStyle = '#5a6873'; g.font = '500 28px Inter, Segoe UI'; g.fillText('psi', 0, 240); g.fillText('−', -148, 236); });
   /** Degrees to turn a needle that was built pointing straight up. */
   IR.needleTurn = (atm, max) => 135 - Math.max(-18, 270 * atm / max);
 })();

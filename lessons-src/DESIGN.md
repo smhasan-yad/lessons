@@ -21,7 +21,7 @@ All values are variables at the top of `site/assets/radyssey.css`. Use the varia
 
 ## Type
 
-Headings and running text of the lessons use the reading face of the device (Sitka on Windows, Charter on Apple, Noto Serif on Android), controls and labels its interface face. Nothing is downloaded, so pages are quick and work offline. Sentence case everywhere, figures of one height, lines of text no longer than about 75 characters.
+Inter for everything, in five sizes. Sizes, weights and the layout of every page: `LAYOUT.md`.
 
 ## Rules
 

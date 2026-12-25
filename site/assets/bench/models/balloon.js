@@ -75,7 +75,7 @@
         tube(p, 'acrylic#e9f1f6', 8, 104, 10.2, 12.4, { n: 4, seg: 48 }); p.lathe('plastic#e9edf0', [[1, -10], [2.9, -10], [3.4, -2], [13.6, 5], [13.6, 14], [12.5, 14], [12.5, 8.2], [1, 8.2]], null, { ax: 'x', seg: 48 });
         p.lathe('plastic#e9edf0', [[6.6, 100], [15, 100], [15.6, 104], [15.6, 120], [13, 124], [6.6, 124]], null, { ax: 'x', seg: 48 }); p.box('plastic#3f8fd0', [20, 7, 11], [112, 16.4, 0], { r: 2.4 });
         p.cyl('plastic#e9edf0', 5.2, 16, [14, 19, 0]).cyl('plastic#2b3946', 25, 13, [14, 46, 2], { ax: 'z', b: 2 }).ring('chrome', 23, 25.4, 3, [14, 46, 8.4], { ax: 'z', b: .6 }).decal(IR.dial(26, 14), 45.6, [14, 46, 8.8]);
-        p.decal(L.art('ml', 900, 120, (c, w) => { c.fillStyle = '#17324c'; c.font = '600 46px Segoe UI'; c.textAlign = 'center'; for (let i = 0; i <= 20; i++) { const x = 26 + i * (w - 52) / 20; c.fillRect(x - 2, 0, 4, i % 5 ? 30 : 52); if (i % 5 === 0) c.fillText(i, x, 102); } }), 61, [40, 0, 12.7]);
+        p.decal(L.art('ml', 900, 120, (c, w) => { c.fillStyle = '#17324c'; c.font = '600 46px Inter, Segoe UI'; c.textAlign = 'center'; for (let i = 0; i <= 20; i++) { const x = 26 + i * (w - 52) / 20; c.fillRect(x - 2, 0, 4, i % 5 ? 30 : 52); if (i % 5 === 0) c.fillText(i, x, 102); } }), 61, [40, 0, 12.7]);
       }));
       K.part('needle', { sys: 'gun', cut: false, tag: false, frame: 'needle' }, p => { p.ext('plastic#d23a2f', [[-1.1, -6], [1.1, -6], [.35, 19], [-.35, 19]], .7, [0, 0, 0], { b: .1 }).cyl('black', 2.4, 1.6, null, { ax: 'z', b: .3 }); });
       K.part('screw', { sys: 'gun', cut: false, frame: 'screw', pin: [80, 10, 8] }, p => {

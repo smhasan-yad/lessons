@@ -124,7 +124,7 @@
       K.part('syringe', { sys: 'hand', cut: false, pin: [-90, 48, -4] }, p => p.in([SYR[0], SYR[1], SYR[2]], [0, 180, 0], () => {
         tube(p, 'acrylic#e9f1f6', 0, 70, 7.3, 8.1, { n: 3, seg: 48 }); tube(p, 'acrylic#e9f1f6', -4, 0, 1.1, 2.4, { n: 2, seg: 20 }); p.lathe('acrylic#e9f1f6', [[1.1, -4], [2.4, -4], [8.1, .4], [7.3, .4]], null, { ax: 'x', seg: 40 }); p.ext('acrylic#e9f1f6', Kit.P2.rrect(27, 18, 6), 2.2, [70, 0, 0], { ax: 'x', b: .6, holes: [Kit.P2.circle(7.3, 40)] });
         IR.luerM(p, [-10, 0, 0], [0, 180, 0]);
-        p.decal(L.art('ml10', 900, 150, (c, w) => { c.fillStyle = '#17324c'; c.font = '600 50px Segoe UI'; c.textAlign = 'center'; for (let i = 0; i <= 20; i++) { const x = 30 + i * (w - 60) / 20; c.fillRect(x - 2.5, 0, 5, i % 2 ? 34 : 60); if (i % 4 === 0) c.fillText(i / 2, x, 120); } }), 62, [30.5, 0, 8.3]);
+        p.decal(L.art('ml10', 900, 150, (c, w) => { c.fillStyle = '#17324c'; c.font = '600 50px Inter, Segoe UI'; c.textAlign = 'center'; for (let i = 0; i <= 20; i++) { const x = 30 + i * (w - 60) / 20; c.fillRect(x - 2.5, 0, 5, i % 2 ? 34 : 60); if (i % 4 === 0) c.fillText(i / 2, x, 120); } }), 62, [30.5, 0, 8.3]);
       }));
       K.part('plunger', { sys: 'hand', cut: false, pin: [-130, 28, -4] }, p => p.in([SYR[0], SYR[1], SYR[2]], [0, 180, 0], () => { p.cyl('rubber', 7.28, 3, [2, 0, 0], { ax: 'x', b: .9 }); for (const r of [0, 90]) p.box('plastic#e6ebef', [72, 11.4, 1.3], [39, 0, 0], { r: .4, rot: [r, 0, 0] }); p.cyl('plastic#e6ebef', 10.5, 2.6, [76, 0, 0], { ax: 'x', b: 1 }); }));
       K.part('dose', { sys: 'hand', cut: false, tag: false, twin: 'pool', film: false }, p => p.in([SYR[0], SYR[1], SYR[2]], [0, 180, 0], () => rod(p, 'contrast#d6e8f4', 0, 60, 7.2, { n: 2, seg: 40 })));

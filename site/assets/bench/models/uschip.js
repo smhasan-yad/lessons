@@ -9,7 +9,7 @@
   const die = L.art('afedie', 420, 420, (g, w) => {
     g.fillStyle = '#23303d'; g.fillRect(0, 0, w, w); const cols = [['Amplifier', '#5f8fd0'], ['Gain', '#4fae9a'], ['Filter', '#c9a23a'], ['Converter', '#c06a5a']];
     for (let r = 0; r < 8; r++) { let x = 24; for (const [i, k] of [[0, 78], [1, 96], [2, 60], [3, 92]]) { g.fillStyle = cols[i][1]; g.globalAlpha = .78 + .22 * ((r * 7 + i * 3) % 4) / 3; g.fillRect(x, 24 + r * 40, k - 6, 34); x += k; } } g.globalAlpha = 1; g.fillStyle = '#6d5aa8'; g.fillRect(24, 352, 200, 46); g.fillStyle = '#7f8b96'; g.fillRect(234, 352, 162, 46); g.fillStyle = '#d9b765'; for (let i = 0; i < 26; i++) { g.fillRect(6, 10 + i * 15.6, 9, 9); g.fillRect(w - 15, 10 + i * 15.6, 9, 9); g.fillRect(10 + i * 15.6, 6, 9, 9); g.fillRect(10 + i * 15.6, w - 15, 9, 9); }
-    g.fillStyle = '#ffffff'; g.font = '700 21px Segoe UI'; g.textAlign = 'center'; let x = 24; for (const [i, k] of [[0, 78], [1, 96], [2, 60], [3, 92]]) { g.save(); g.translate(x + k / 2 + 4, 184); g.rotate(-Math.PI / 2); g.fillText(cols[i][0], 0, 0); g.restore(); x += k; } g.fillText('Digital mixer', 124, 382); g.fillText('Serial links', 315, 382);
+    g.fillStyle = '#ffffff'; g.font = '700 21px Inter, Segoe UI'; g.textAlign = 'center'; let x = 24; for (const [i, k] of [[0, 78], [1, 96], [2, 60], [3, 92]]) { g.save(); g.translate(x + k / 2 + 4, 184); g.rotate(-Math.PI / 2); g.fillText(cols[i][0], 0, 0); g.restore(); x += k; } g.fillText('Digital mixer', 124, 382); g.fillText('Serial links', 315, 382);
   });
   MACHINES.usfront = {
     id: 'usfront', unit: 1, floor: 'auto', view: { dir: [.5, .62, 1], open: [.62, .42, 1], laid: [.03, 1, .6], fill: .95 }, cut: { a: [0, 0, 1], b: [1, 0, 0], at: [0, 0, 2], range: 80 }, ao: .018, light: [-.6, 1.3, .8], dot: 1.7,

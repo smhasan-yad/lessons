@@ -23,8 +23,8 @@
 .sx .sim-hud [data-hinj]{display:none}
 
 /* vessel labels scale with the picture (--lab-fs is set from the displayed width) */
-.sx .sim-labels text{font:600 var(--lab-fs,10px) var(--font);stroke-width:calc(var(--lab-fs,10px) * .32)}
-.sx .sim-labels text.roi{font-size:calc(var(--lab-fs,10px) * 1.25);stroke:none}
+.sx .sim-labels text{font:600 var(--lab-fs,13px) var(--font);stroke-width:calc(var(--lab-fs,10px) * .32)}
+.sx .sim-labels text.roi{font-size:calc(var(--lab-fs,13px) * 1.25);stroke:none}
 .sx .sim-labels line.ld{stroke-width:calc(var(--lab-fs,10px) * .085)}
 
 /* ---------- tabs and panels ---------- */

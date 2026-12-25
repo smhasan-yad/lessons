@@ -47,7 +47,7 @@
         if (sc.ok) { sc.world.updateMatrix(); sc.carry('xrmam:tomo', inv.copy(sc.world.matrix).invert().multiply(turn.makeRotationZ(ang).setPosition(0, DET, 0))); } show3();
       }
       /** The display at the arm. */
-      function show3() { const g = disp.g, d = fmt(ang / Q) + '°', key = S.t + d + S.mode; if (show3.key === key) return; show3.key = key; g.fillStyle = '#08131f'; g.fillRect(0, 0, 256, 132); [['Thickness', S.t + ' mm', '#ffe14d'], ['Tube angle', d.replace('-', '−'), '#ffffff']].forEach(([a, b, k], i) => { g.fillStyle = '#7fb4dd'; g.font = '600 21px "Segoe UI"'; g.textAlign = 'left'; g.fillText(a, 14, 46 + i * 58); g.fillStyle = k; g.font = '700 32px "Segoe UI"'; g.textAlign = 'right'; g.fillText(b, 244, 49 + i * 58); }); disp.flush(); }
+      function show3() { const g = disp.g, d = fmt(ang / Q) + '°', key = S.t + d + S.mode; if (show3.key === key) return; show3.key = key; g.fillStyle = '#08131f'; g.fillRect(0, 0, 256, 132); [['Thickness', S.t + ' mm', '#ffe14d'], ['Tube angle', d.replace('-', '−'), '#ffffff']].forEach(([a, b, k], i) => { g.fillStyle = '#7fb4dd'; g.font = '600 21px "Inter","Segoe UI"'; g.textAlign = 'left'; g.fillText(a, 14, 46 + i * 58); g.fillStyle = k; g.font = '700 32px "Inter","Segoe UI"'; g.textAlign = 'right'; g.fillText(b, 244, 49 + i * 58); }); disp.flush(); }
       /** Tomosynthesis: the tube travels without stopping and flashes at every projection. */
       function tick(t, dt) {
         const D3 = S.mode === 'DBT' && !App.still.matches; if (!D3) { if (!ang) return 0; ang = 0; cone.material.opacity = .1; pose(); return 2; }

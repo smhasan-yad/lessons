@@ -388,14 +388,14 @@ function render(){
 function faceTex(t){
   const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
   g.fillStyle = "rgba(248,248,246,0.96)"; g.fillRect(0,0,128,128); g.strokeStyle = "#9aa1a9"; g.lineWidth = 6; g.strokeRect(3,3,122,122);
-  g.fillStyle = "#1d2228"; g.font = "600 64px -apple-system, 'Segoe UI', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 64, 68);
+  g.fillStyle = "#1d2228"; g.font = "600 64px Inter, 'Segoe UI', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, 64, 68);
   const tx = new THREE.CanvasTexture(c); tx.encoding = THREE.sRGBEncoding; return tx;
 }
 function destroy(){ if (!R) return; cancelAnimationFrame(R.raf); R.ro.disconnect(); R.renderer.dispose(); R = null; }
 
 function textSprite(txt, x, y, z, strong){
   const c = document.createElement("canvas"); c.width = 128; c.height = 64; const g = c.getContext("2d");
-  g.font = (strong?"600 ":"500 ")+"30px -apple-system, 'Segoe UI', sans-serif"; g.fillStyle = strong ? "#f2c14e" : "#c9ced6"; g.textAlign="right"; g.textBaseline="middle"; g.fillText(txt, 124, 32);
+  g.font = (strong?"600 ":"500 ")+"30px Inter, 'Segoe UI', sans-serif"; g.fillStyle = strong ? "#f2c14e" : "#c9ced6"; g.textAlign="right"; g.textBaseline="middle"; g.fillText(txt, 124, 32);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), depthTest:false, transparent:true}));
   s.scale.set(2.3,1.15,1); s.material.opacity = 0.8; s.position.set(x-1.0,y,z); return s;
 }

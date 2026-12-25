@@ -22,7 +22,7 @@ const rel = p => relative(SITE, p).split('\\').join('/'), read = p => readFileSy
 // ---------- 1. one header, one footer ----------
 const logo = read(join(PARTS, 'logo.html')).trim(), header = read(join(PARTS, 'header.html')).trim().replace('{logo}', logo), footer = read(join(PARTS, 'footer.html')).trim();
 /** The section a page belongs to, for the mark in the menu. */
-const SECTION = p => /^(physics|mri-physics)\//.test(p) ? 'physics/' : /^interventional-radiology\//.test(p) ? 'interventional-radiology/' : /^take-apart\//.test(p) ? 'take-apart/' : /^(dsa-simulator|3d-vascular-anatomy)\//.test(p) ? 'dsa-simulator/' : /^progress\//.test(p) ? 'progress/' : p === 'about.html' ? 'about.html' : p === 'index.html' ? '' : null;
+const SECTION = p => /^(physics|mri-physics)\//.test(p) ? 'physics/' : /^(interventional-radiology|dsa-simulator|3d-vascular-anatomy)\//.test(p) ? 'interventional-radiology/' : /^take-apart\//.test(p) ? 'take-apart/' : /^progress\//.test(p) ? 'progress/' : p === 'about.html' ? 'about.html' : p === 'index.html' ? '' : null;
 export function frame(html, path) {
   const up = path === '404.html' ? '/lessons/' : /<base href="[^"]+">/.test(html) ? '../' : '../'.repeat(path.split('/').length - 1) || './', sec = SECTION(path), put = (part, name) => part.replaceAll('{up}', up) && html.replace(new RegExp(`<!--rdy-${name}-->[\\s\\S]*?<!--/rdy-${name}-->`), () => `<!--rdy-${name}-->\n${part.replaceAll('{up}', up)}\n<!--/rdy-${name}-->`);
   html = put(sec === null ? header : header.replace(`<a href="{up}${sec}">`, `<a aria-current="page" href="{up}${sec}">`), 'hdr'); html = put(footer, 'ftr'); return html;
