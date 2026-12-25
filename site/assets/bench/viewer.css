@@ -38,7 +38,7 @@
 .rdy-view .mon .grow { position: absolute; right: 3px; bottom: 1px; width: 28px; height: 26px; border: 0; background: none; color: #93a9c0; display: grid; place-items: center; } .rdy-view .mon .grow:hover { color: #fff; }
 /* the slider */
 .rdy-view .stops { position: absolute; left: 12px; bottom: 12px; width: min(640px, calc(100% - 168px)); display: flex; align-items: center; gap: 12px; background: var(--glass); border-radius: 6px; padding: 9px 22px 8px 10px; z-index: 2; }
-.rdy-view .play { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; } .rdy-view .play:hover { background: #fff0a0; } .rdy-view .play .icon { fill: currentColor; }
+.rdy-view .play { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #e8f1f9; color: #13243a; display: grid; place-items: center; } .rdy-view .play:hover { background: #fff; } .rdy-view .play .icon { fill: currentColor; }
 .rdy-view .track { flex: 1; min-width: 0; padding: 0 24px; } .rdy-view .track input { width: calc(100% + 11px); margin: 0 -5.5px; } .rdy-view .stops input { --rdy-room: var(--accent); --rdy-hair: #486789; }
 .rdy-view .marks { position: relative; height: 19px; margin-top: 1px; } .rdy-view .marks button { position: absolute; top: 0; transform: translateX(-50%); border: 0; background: none; font-size: 13px; line-height: 1.4; padding: 0 5px; white-space: nowrap; color: #b6c8da; } .rdy-view .marks button:hover { color: #fff; } .rdy-view .marks button[aria-pressed=true] { color: var(--accent); font-weight: 600; }
 /* the step that is running, when the words stand in another column */

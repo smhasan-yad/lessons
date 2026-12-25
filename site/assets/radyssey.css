@@ -79,7 +79,7 @@ h1, h2, h3 { font-family: var(--rdy-font); font-weight: 600; line-height: 1.2; l
 
 /* ---------- the footer ---------- */
 .rdy-ftr { background: var(--rdy-deep); border-top: 1px solid var(--rdy-edge); color: var(--rdy-mute); font-size: 15px; }
-.rdy-ftr .in { max-width: var(--rdy-max); margin: 0 auto; padding: 26px 24px 34px; display: flex; flex-wrap: wrap; gap: 8px 28px; } .rdy-ftr p { margin: 0; } .rdy-ftr p:first-child { margin-right: auto; } .rdy-ftr a { color: var(--rdy-slate); text-decoration-thickness: 1px; }
+.rdy-ftr .in { max-width: var(--rdy-max); margin: 0 auto; padding: 26px 24px 34px; display: flex; flex-wrap: wrap; gap: 8px 28px; } .rdy-ftr p { margin: 0; } .rdy-ftr p:first-child { margin-right: auto; } .rdy-ftr a { color: var(--rdy-slate); text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 
 /* ---------- controls ---------- */
 .rbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 17px; border: 1px solid var(--rdy-hair2); border-radius: 4px; background: var(--rdy-plate); color: var(--rdy-ink); font: 400 15px/1.3 var(--rdy-font); text-decoration: none; }

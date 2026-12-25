@@ -80,7 +80,7 @@
     main.addEventListener('click', tabs); const off = now.close; now.close = () => { main.removeEventListener('click', tabs); off(); }; function tabs(e) { const b = e.target.closest('.st-tabs button'), t = e.target.closest('.lab-tabs button'); if (b) go(here, 'm=' + b.dataset.m); else if (t) show(t.dataset.t); }
     const base = Promise.all([load('core.js'), load('app.js'), load('words.js')]).then(setup); await RdyBench.index(); $$('.st-tabs button', main).forEach(b => b.setAttribute('aria-selected', b.dataset.m === m)); await base; if (!SC.text) await RdyBench.model(m); if (my !== turn) return; text(); await open(set); if (my !== turn) { RdyBench.close(); return; } seen(here);
   }
-  function seen(id) { const p = prog(id); if (!p.seen) { p.seen = true; store.set('p.' + id, p); } tick(id); if (LABS[id]) store.set('last', id); event(CO.item + '-' + id); }
+  function seen(id) { const p = prog(id); if (!p.seen) { p.seen = true; store.set('p.' + id, p); } tick(id); if (LABS[id]) { store.set('last', id); try { localStorage.setItem('radyssey:last', JSON.stringify(CO.pre === 'MRI' ? 'mr' : 'ph')); } catch (e) { /* private window */ } } event(CO.item + '-' + id); }
 
   // ---------- a lab ----------
   const load = p => RadyTheme.load(p.includes('/js/') ? p : CO.dir + 'js/' + p);
