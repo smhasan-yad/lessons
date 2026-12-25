@@ -12,7 +12,7 @@ To look at it, open `site/_site/index.html`; no server is needed.
 | `site/mri-physics/` | MRI: scanner, labs, questions. Notes: `mri-physics/README.md` |
 | `site/graf-hip-ultrasound/` | Ultrasound of the infant hip: 3D hip and probe, live scan, test |
 | `site/take-apart/` | All 3D models. Format and rules: `MODELS.md` |
-| `site/assets/` | Design, header, search, 3D engine. Rules: `DESIGN.md` |
+| `site/assets/` | Design, header, search, 3D engine. Rules: `LAYOUT.md` (pages, steps of a lab, type), `DESIGN.md` (colours, words) |
 | `lessons-src/site-tools/` | Build, checks, pictures. The first lines of each file say how to run it |
 | `lessons-src/site-tools/addresses.txt` | Addresses that have been public. The build stops if one of them would disappear |
 
@@ -27,6 +27,7 @@ Build first. All of them drive an installed Chrome or Edge and need no packages.
 | `check-models.mjs [ids]` | 3D models: words, closed solids, every part visible and reachable from the list, every step of the use with every choice in both directions, links | 1 min each |
 | `check-quiz.mjs [ids]` | "Find the part" played on every model | 2 min |
 | `check-physics.mjs [start] [labs] [machines] [phone]`, `check-mri.mjs [start] [labs] [scanner] [phone]`, `check-graf.mjs`, `check-sim.mjs` | the lessons and the simulator, used like a reader would | 1 to 2 min |
+| `check-steps.mjs [physics] [mri] [--only ids]` | the steps of every lab: no task is solved before it is tried, "Show me" solves it, its explanation exists | 5 min |
 | `check-hammer.mjs [--seed n]` | random presses on every page, leaving pages while they load | 4 min |
 | `node lessons-src/interventional-radiology/tools/test_dsa_core.js` | physics of the simulator | seconds |
 

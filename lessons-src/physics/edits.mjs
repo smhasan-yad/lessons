@@ -4,7 +4,7 @@
 // Held back until somebody qualified has read them: MR safety, doses and risks of contrast media, advice on pregnancy and breast-feeding, UK radiation law.
 // Those labs are not built at all (HELD in physics.mjs). Questions, table rows and words that touch these subjects are left out by the pattern ASK; the finished files are searched once more with GUARD.
 export const ASK = /pregnan|breast-?fe|unborn|\bf(o)?etus|\bf(o)?etal|\bwomb|before birth|conception|nursing mother|\bIRR ?(17|20)|IR\(ME\)R|Ionising Radiation(s)? |employer|metformin|\beGFR|mmol\/kg|mmol per kg|ml\/kg|gadolinium agent with|carers? and comforters?|MR conditional|pacemaker|MHRA|legal person/i;
-export const GUARD = /pregnan|breast-?fe|unborn|\bfoetus|\bfoetal|\bfetal|\bfetus|\bwomb|nursing mother|\bIRR ?(17|20)|IR\(ME\)R|metformin: |\*\*Metformin|\beGFR|mmol\/kg|ml\/kg|your viewer|My Drive/i;
+export const GUARD = /pregnan|breast-?fe|unborn|before birth|\bfoetus|\bfoetal|\bfetal|\bfetus|\bwomb|nursing mother|\bIRR ?(17|20)|IR\(ME\)R|metformin: |\*\*Metformin|\beGFR|mmol\/kg|ml\/kg|your viewer|My Drive/i;
 /** Where the words of GUARD may stand: a probe for obstetrics, a heart seen in M-mode and the like describe a machine, not advice. */
 export const ALLOWED = [/movement, children, pregnancy/, /the face of a fetus/, /the heart of a fetus/, /makes a fetus seem a week older/, /Abdomen, pregnancy, deep lung/, /Lining of the womb after menopause/];
 
@@ -33,6 +33,7 @@ export const EDITS = {
   ],
   'stations/10_tube.js': [["S.anode === 12 || S.anode === 13 ? S.plot === 'focus' : false","S.anode === 13 && S.plot === 'focus'"]],
   'stations/05_pixels.js': [["Compress the CT with the largest ratio of the UK value for CT","Compress the CT as far as the UK value for CT allows"]],
+  'stations/21_recon.js': [['if (!R) return; const o = R.o, v', 'if (!R || !pic) return; const o = R.o, v']],
   'stations/11_photons.js': [['Your viewer may call this a *virtual grid*.', 'On the console it may be called a *virtual grid*.']],
   'stations/26_volume.js': [['## Test your viewer with a patient you know', '## Test any viewer with a patient you know'], ['open it in your own viewer.', 'open it in another viewer.']],
   'content/30_glossary.js': [['For the abdomen and in pregnancy.', 'For the abdomen.'], ['valves, the heart of the fetus, sliding of the lung', 'valves, sliding of the lung']],
@@ -64,7 +65,7 @@ export const EDITS = {
     [{ from: '## Pregnancy, breast-feeding, families', to: 'This lab shows how the choices compare.' }, ''],
     [{ from: "    ['She is breast-feeding and needs a bone scan.'", to: "    ['An FDG patient wants to hug" }, ''],
   ],
-  'stations/94_testing.js': [
+  'stations/94_testing.js': [['falses: J ? J[S.rule].falses : 9', 'falses: J ? Math.round(J[S.rule].falses * 10) / 10 : 9'], ['days: J ? J[S.rule].days : 99', 'days: J ? Math.round(J[S.rule].days * 10) / 10 : 99'], 
     ['The medical physics expert must contribute to the technical specification: IR(ME)R 2017, regulation 14.', 'The medical physics expert contributes to the technical specification.'], ['Fetal age, tumour response and nuchal translucency depend on them.', 'Follow-up of tumours and aneurysms depends on them.'], ['Duty of the installer, with a radiation protection adviser consulted: IRR17, regulation 32.', 'Done by the installer, with advice from a radiation protection expert.'], ['Testing before first use on a patient: IR(ME)R 2017, regulation 15.', 'Done before the first patient.'], ['Adequate training, with a record for each person: IR(ME)R 2017, regulation 17.', 'Training, with a record for each person.'], ['Performance tests at regular intervals, with written limits and written actions: IR(ME)R 2017, regulation 15.', 'Tests at regular intervals, with written limits and written actions.'], ['Tests after maintenance that can affect performance: IR(ME)R 2017, regulation 15. Since October 2024 software counts as equipment and its version is in the inventory.', 'Tests after any work that can affect performance. Keep the version of the software in the inventory.'],
     ['Too much dose through a fault is an incident like any other: see the law lab. Faulty devices are also reported to the MHRA (Yellow Card).', 'Too much dose through a fault is an incident like any other and is reported by the rules of your department.'],
   ],

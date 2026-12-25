@@ -281,7 +281,7 @@
           if (d.has('m') && !d.first && !S.q) { if (!M[S.m].tests[S.t]) S.t = Object.keys(M[S.m].tests)[0]; if (S.f !== 'ok' && !F[S.m][S.f]) S.f = Object.keys(F[S.m])[0]; } if (d.has('hid') || d.has('kind')) if (!d.first) S.tap = 0; if (S.good <= S.bad) d.has('good') ? S.bad = S.good - 1 : S.good = Math.min(99, S.bad + 1);
           if (is('bench') && (d.first || ['m', 't', 'f', 's', 'q', 'mode'].some(k => d.has(k)))) fire(); lay(); info.style.display = is('bench') ? '' : 'none'; tnote.style.display = is('trend') ? '' : 'none'; if (is('bench')) { stage(cur().m); if (d.first || ['m', 'f', 's', 'q', 'mode'].some(k => d.has(k))) go(); else show(); } if (is('trend')) trend(); if (is('life')) { life.redraw(); lifeTell(); } if (is('ai')) soft();
         },
-        values: () => { const o = is('bench') && R[test()], r = is('ai') ? risk() : { a: 1, b: 1 }, q = cur(); return { v: o && ran(test()) ? line(o.vals[0]) : 'not done', st: o ? o.st : 0, right: score.ok, tried: score.n, minutes: mins(), falses: J ? J[S.rule].falses : 9, days: J ? J[S.rule].days : 99, late: S.tap && Y ? S.tap - Y.at - 1 : -1, yk: Y ? Y.kind : '', pa: r.a, pb: r.b, small: is('ai') ? small() : 0, fault: q.f }; },
+        values: () => { const o = is('bench') && R[test()], r = is('ai') ? risk() : { a: 1, b: 1 }, q = cur(); return { v: o && ran(test()) ? line(o.vals[0]) : 'not done', st: o ? o.st : 0, right: score.ok, tried: score.n, minutes: mins(), falses: J ? Math.round(J[S.rule].falses * 10) / 10 : 9, days: J ? Math.round(J[S.rule].days * 10) / 10 : 99, late: S.tap && Y ? S.tap - Y.at - 1 : -1, yk: Y ? Y.kind : '', pa: r.a, pb: r.b, small: is('ai') ? small() : 0, fault: q.f }; },
       };
     },
   });

@@ -63,3 +63,5 @@ body.course { margin: 0; display: grid; grid-template-rows: auto auto minmax(0, 
 @media (max-width: 480px) { .pfoot { grid-template-columns: auto minmax(0, 1fr); } .pfoot .dots { display: none; } .pfoot .rbtn.primary { max-width: none; } }
 .dots .cnt { color: var(--rdy-slate); font-size: var(--t-s); align-self: center; --num: lining-nums tabular-nums; }
 .mrlab .help { margin: 4px 0 0 30px; color: var(--rdy-slate); } .help p { margin: 0 0 12px; }
+/* tables in the steps stand in a narrow column */
+.read.first .sheet table { font-size: var(--t-s); } .read.first .sheet :is(th, td) { padding-right: 7px; }

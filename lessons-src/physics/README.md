@@ -14,7 +14,9 @@ The labs are generated from the atlas "One Patient, Six Machines" (its folder is
 | `site/assets/labs/` | the page around a lab, shared with MRI |
 | `lessons-src/site-tools/physics-pics.mjs` | pictures of the labs and of the plane on the start page |
 
-After a change: `physics.mjs`, `build.mjs`, `check-physics.mjs`. The build itself does not need the atlas.
+The steps of the labs (controls, hints, "Show me") stand in `site/physics/js/guide.js` and `site/mri-physics/js/guide.js`, written by hand; fields: `guide()` in `site/assets/labs/shell.js`.
+
+After a change: `physics.mjs`, `build.mjs`, `check-physics.mjs`, `check-steps.mjs`. The build itself does not need the atlas.
 
 ## Held back
 
