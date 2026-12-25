@@ -14,6 +14,8 @@ export const ALIAS = { xrcarm: 'carm', usprobe: 'probe', usstack: 'stack' };
 
 const DOSE = "'dose limit'";
 export const EDITS = {
+  // The opening demonstration must not pull a reader out of the view they chose in the first second
+  'stations/06_atom.js': [['if (c.alive && !ev) { fire();', "if (c.alive && !ev && is('shell') && S.look === 'orbit') { fire();"]],
   'app/01_ui.js': [
     ["h('dl.read')", "h('dl.vals')"], ["g.querySelector('.read,.tgc')", "g.querySelector('.vals,.tgc')"],
     [{ from: '  const store = { get(k, d)', to: '\n\n  // ---------- state ----------' }, "  const KEY = 'radyssey:physics-labs', store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(KEY) || '{}')[k]; return v === undefined ? d : v; } catch (e) { return d; } }, set(k, v) { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); o[k] = v; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private window: progress is simply not kept */ } } };"],
