@@ -19,6 +19,7 @@ async function walk(P, id) {
   const W = ms => new Promise(r => setTimeout(r, ms)), bad = [], N = window[P].now, rows = N.steps.plan;
   const tries = () => ((JSON.parse(localStorage[window.LAB_COURSE.key] || '{}')['p.' + id] || {}).tries || []);
   const until = async (f, ms) => { for (let t = 0; t < ms; t += 50) { if (f()) return true; await W(50); } return f(); };
+  const live = when => { if (!N.c.inst.values) return; try { N.c.inst.values(true); } catch (e) { bad.push(when + ': live numbers fail: ' + e.message); } }; live('at the start');
   for (let i = 0; i < rows.length; i++) {
     const [kind, name, k] = rows[i]; N.steps.go(i, true); await W(120);
     const box = document.querySelector('.console'), r = box && box.getBoundingClientRect(), st = document.querySelector('.lab-stage').getBoundingClientRect(), few = box && box.classList.contains('few'), picks = box ? [...box.querySelectorAll('.pick')].filter(e => e.offsetParent).length : 0;
@@ -28,10 +29,10 @@ async function walk(P, id) {
       const t = N.steps.tasks[k];
       if (!t.hint) bad.push(name + ': no hint'); if (!t.show && !t.own) bad.push(name + ': no "Show me", and no reason why (own)');
       if (!t.why) bad.push(name + ': no explanation named'); else if (!N.steps.secOf(t.why)) bad.push(name + ': no section "' + t.why + '"');
-      await W(500); if (tries().includes(k)) { bad.push(name + ': solved before it is tried'); continue; }
-      if (t.show) { [...document.querySelectorAll('.help button')].pop().click(); if (!await until(() => tries().includes(k), 9000)) bad.push(name + ': "Show me" does not solve it (' + t.show + ')'); else { await W(60); if (t.why && !document.querySelector('.whybox .sheet')) bad.push(name + ': no explanation shown'); } }
+      await W(1300); if (tries().includes(k)) { bad.push(name + ': solved before it is tried'); continue; }
+      if (t.show) { [...document.querySelectorAll('.help button')].pop().click(); if (!await until(() => tries().includes(k), t.slow ? 45000 : 9000)) bad.push(name + ': "Show me" does not solve it (' + t.show + ')'); else { await W(60); if (t.why && !document.querySelector('.whybox .sheet')) bad.push(name + ': no explanation shown'); } }
     }
-    document.querySelector('.rst').click(); await W(120);
+    live(name); document.querySelector('.rst').click(); await W(120);
   }
   return JSON.stringify({ n: rows.length, bad });
 }

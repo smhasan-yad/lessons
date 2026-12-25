@@ -168,6 +168,6 @@ ${'```'}
 | Window | Presets | From the histogram | SUV 0 to 5 or 7 | None | From the file |
 | Measure in mm | Yes | Yes | Yes, but edges are soft | From the region tags | Only at the detector plane |
 | Same patient again | Subtract directly | Normalise first | Same scanner, same waiting time | Not comparable | Compare by eye |`,
-    try: [['Blink a finding that one machine cannot see', S => S.blink], ['Choose the right machine for three patients', (S, v) => v.ok >= 3], ['Choose it for ten patients', (S, v) => v.ok >= 10], ['All eighteen', (S, v) => v.ok >= 18]],
+    try: [['Blink a finding that one machine cannot see', S => S.blink], ['Choose the right machine for three patients', (S, v) => v.ok >= 3], ['Choose it for ten patients', (S, v) => v.ok >= 10], ['Choose it for all eighteen', (S, v) => v.ok >= 18]],
   };
 })();

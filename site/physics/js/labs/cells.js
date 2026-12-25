@@ -105,7 +105,7 @@
           c.layout(wide); stage(d.first); if (is('hit') && (d.first || ['mode', 'rad', 'D'].some(k => d.has(k)))) fire(!d.first && !d.has('mode')); else if (is('hit')) breaks(); if (is('kill')) { if (!d.first && ['tot', 'n', 'hyp', 'hrs'].some(k => d.has(k))) grow = Math.max(grow, .999); culture(); } if (is('burn')) { if (S.where === 'skin') paintSkin(); else glow(); } if (is('risk')) gather(); if (d.has('mode') && !d.first) S.play = false; charts();
         },
         frame(t, dt) { if (is('kill') && !App.still.matches) { turn(Math.min(dt, .05)); wheel.draw(t); } if (!S.play) return; if (is('hit')) { S.h = S.h + dt * 2.2 > 24 ? 24 : S.h + dt * 2.2; if (S.h >= 24) S.play = false; } else if (is('burn')) { S.wk = Math.min(104, S.wk * Math.exp(Math.min(dt, .05) * .9)); if (S.wk >= 104) S.play = false; } },
-        values: () => ({ miss: G0.hit ? Math.exp(-G0.hit.mean) : 0, tracks: G0.hit ? sig(G0.hit.mean, 3) : '', left: left(), sf: sig(100 * cell(S.D, RAD[S.rad].L, S.o2), 2) + ' %', rbe: sig(DO.rbe(RAD[S.rad].L), 2), oer: sig(DO.oer(RAD[S.rad].L), 2), t: tumour(S.tot, S.n), gain: gain(), bedt: sig(DO.bed(S.tot, S.n, 10), 3) + ' Gy', bedn: sig(DO.bed(S.tot, S.n, 3), 3) + ' Gy', extra: sig(extra(), 3), add: extra(), icrp: sig(1e4 * .055 * S.mSv / 1000, 3), child: child() ? '1 in ' + fmt(+(1e4 / child()).toPrecision(2)) : 'very small' }),
+        values: () => ({ miss: G0.hit ? Math.exp(-G0.hit.mean) : 0, tracks: G0.hit ? sig(G0.hit.mean, 3) : '', left: left(), sf: sig(100 * cell(S.D, RAD[S.rad].L, S.o2), 2) + ' %', rbe: sig(DO.rbe(RAD[S.rad].L), 2), oer: sig(DO.oer(RAD[S.rad].L), 2), t: tumour(S.tot, S.n), gain: gain(), bedt: sig(DO.bed(S.tot, S.n, 10), 3) + ' Gy', bedn: sig(DO.bed(S.tot, S.n, 3), 3) + ' Gy', extra: sig(extra(), 3), add: extra(), icrp: sig(1e4 * .055 * S.mSv / 1000, 3) }),
       };
     },
   });
@@ -186,11 +186,7 @@ The RBE is highest near 100 keV/µm. There the distance between two ionisations 
 $$ \text{added cancers} = N \cdot E \cdot 0.055\;\mathrm{Sv^{-1}} $$
 = ICRP average, in 10,000 | icrp
 = By age and sex (UK tables) | extra
-The first is an average over a whole population, weighted for harm. The second counts new cancers for one age and sex. Do not use either to predict the fate of one patient.
-
-## Children before birth
-$$ \text{risk of cancer before 15} \approx \frac{D}{13{,}000\ \mathrm{mGy}} $$
-= At this dose | child`,
+The first is an average over a whole population, weighted for harm. The second counts new cancers for one age and sex. Do not use either to predict the fate of one patient.`,
     build: R`
 ## Fit a survival curve
 ${'```'}python

@@ -170,6 +170,6 @@ The generator reports kVp, mA, exposure time, focal spot and heat to the console
 - HVL above the legal minimum, which proves that the filter is present
 - Light field and X-ray field agree within 2 % of the distance
 - Leakage through the housing below 1 mGy in an hour at 1 m, at the highest continuous rating`,
-    try: [['Lower the voltage until the characteristic lines disappear', S => S.target === 'W' && S.kVp < 69], ['Make the half-value layer thicker than 6 mm Al', (S, v) => v.hv > 6], ['Overload the tube, then make the same mAs safe', (() => { let was = false; return (S, v) => { if (v.over) was = true; return was && !v.over && S.mA * S.ms >= 4000; }; })()], ['Find the anode angle that just covers 43 cm at 100 cm', S => S.anode === 12 || S.anode === 13 ? S.plot === 'focus' : false]],
+    try: [['Lower the voltage until the characteristic lines disappear', S => S.target === 'W' && S.kVp < 69], ['Make the half-value layer thicker than 6 mm Al', (S, v) => v.hv > 6], ['Overload the tube, then make the same mAs safe', (() => { let was = false; return (S, v) => { if (v.over) was = true; return was && !v.over && S.mA * S.ms >= 4000; }; })()], ['Find the anode angle that just covers 43 cm at 100 cm', S => S.anode === 13 && S.plot === 'focus']],
   };
 })();

@@ -227,6 +227,6 @@ The clip at 0.12 matters. Without it the bright vessels pull the match towards t
 
 ## Beyond two dimensions
 Rotate the arm through 200° while injecting and reconstruct: that is cone-beam CT and 3D rotational angiography. The CT station shows the mathematics. Flow can be measured from the slope of arrival times along a vessel, the base of the parametric colour maps sold by vendors.`,
-    try: [['Remove the motion artefact after the patient moved at least 2 mm', S => S.mode === 'dsa' && S.move >= 2 && Math.abs(S.sy) + Math.abs(S.sx) >= 6], ['Bring fluoroscopy below 3 mGy a minute at the skin', (S, v) => S.mode !== 'dsa' && v.kr > 0 && v.kr < 3], ["Get the operator's eyes below 5 µSv/h without leaving the table side", (S, v) => Math.abs(S.opx) < 800 && v.eyes > 0 && v.eyes < 5], ['Open the pelvic arteries with an oblique of 25° or more', S => S.area === 'pelvis' && Math.abs(S.lao) >= 25]],
+    try: [['Remove the motion artefact after the patient moved at least 2 mm', S => S.mode === 'dsa' && S.move >= 2 && Math.abs(S.sy) + Math.abs(S.sx) >= 5], ['Bring fluoroscopy below 3 mGy a minute at the skin', (S, v) => S.mode !== 'dsa' && v.kr > 0 && v.kr < 3], ["Get the operator's eyes below 5 µSv/h without leaving the table side", (S, v) => Math.abs(S.opx) < 800 && v.eyes > 0 && v.eyes < 5], ['Open the pelvic arteries with an oblique of 25° or more', S => S.area === 'pelvis' && Math.abs(S.lao) >= 25]],
   };
 })();
