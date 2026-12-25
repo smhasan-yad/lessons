@@ -16,5 +16,7 @@
     count(); window.addEventListener("hashchange", count);
     window.radysseyEvent = function (name) { window.goatcounter.count({path: name, title: name, event: true}); };
   };
-  document.head.appendChild(s);
+  // after the page: a slow answer from there must not hold anything up
+  var add = function () { document.head.appendChild(s); };
+  if (document.readyState === "complete") add(); else window.addEventListener("load", add);
 })();
