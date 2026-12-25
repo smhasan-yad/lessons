@@ -1,4 +1,5 @@
-/* Pages that are read: about, progress, page not found, the doors of the simulator cases. Tokens and controls: radyssey.css */
-.page { max-width: 46rem; margin: 0 auto; padding: clamp(34px, 6vw, 64px) 24px 80px; font: 17px/1.62 var(--rdy-serif); } .page.wide { max-width: 68rem; }
-.page h1 { font: 600 36px/1.08 var(--rdy-big); letter-spacing: -.012em; margin-bottom: 14px; } .page h2 { font-size: 22px; margin: 42px 0 10px; scroll-margin-top: 80px; } .page h3 { font-size: 22px; margin: 26px 0 6px; } .page p { margin: 0 0 14px; } .page ul { margin: 0 0 14px; padding-left: 20px; } .page li { margin: 0 0 9px; } .page b { font-weight: 600; }
-.page .lede { font-size: 22px; line-height: 1.5; color: var(--rdy-slate); } .page .go { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--rdy-font); margin: 22px 0; } .page .fine { color: var(--rdy-mute); font-size: 15px; margin-top: 34px; }
+/* Pages that are read: about, progress, page not found. Tokens and controls: radyssey.css. Sizes and distances: lessons-src/LAYOUT.md */
+.page { max-width: 46rem; margin: 0 auto; padding: 32px 24px 48px; font-size: var(--t-l); line-height: 1.6; } .page.wide { max-width: 68rem; }
+.page h1 { font-size: var(--t-xxl); margin-bottom: 8px; } .page h2 { font-size: var(--t-xl); margin: 32px 0 12px; scroll-margin-top: 72px; } .page h3 { font-size: var(--t-l); margin: 24px 0 8px; } .page p { margin: 0 0 16px; max-width: 75ch; } .page ul { margin: 0 0 16px; padding-left: 20px; } .page li { margin: 0 0 8px; } .page b { font-weight: 600; }
+.page .lede { color: var(--rdy-slate); } .page .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px 0; } .page .fine { color: var(--rdy-mute); font-size: var(--t-s); margin-top: 32px; }
+.page a:not(.rbtn) { text-decoration-color: var(--rdy-hair2); text-decoration-thickness: 1px; }

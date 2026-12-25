@@ -38,9 +38,9 @@
   <canvas aria-hidden="true"></canvas>
   <div class="say">
     <h1>Radiology you can take apart</h1>
-    <p>Open the scanners and the devices you will be handed. Run them and watch the picture change. Read why it is done like this, with the source beside it. Then test yourself.</p>
-    <p class="go"><a class="rbtn primary" href="physics/">Physics course</a><a class="rbtn primary" href="interventional-radiology/">IR course</a><a class="rbtn" href="take-apart/">All <!--=models-->64<!--/=--> models</a></p>
-    <p class="fine">Free, no account, also on your phone.</p>
+    <p>Open the machines, run them and watch the picture change. Then test yourself.</p>
+    <p class="go"><a class="rbtn primary" id="go" href="physics/">Start Radiology physics</a></p>
+    <p class="also"><a href="interventional-radiology/">Interventional radiology</a><a href="take-apart/">3D models</a></p>
   </div>
   <div class="ctl">
     <div class="pick" role="group" aria-label="What to take apart"></div>
@@ -49,59 +49,30 @@
   </div>
 </section>
 
-<section class="band carry" hidden aria-label="Carry on"></section>
-
-<section class="band" aria-labelledby="lib">
-  <div class="top"><h2 id="lib">Two courses</h2><p>How the machines make the picture, and what you do with your hands.</p></div>
-  <div class="lib">
-    <a class="les main room-ct" href="physics/"><span class="pic"><img src="assets/posters/ct.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>Radiology physics</b><span>One virtual patient, scanned live by six machines, in the order of the First FRCR syllabus. <!--=labs-->64<!--/=--> labs from the atom to radiation protection, and <!--=phyq-->232<!--/=--> questions.</span><small class="room">Six machines</small></span></a>
-    <a class="les main room-ir" href="interventional-radiology/"><span class="pic"><img src="assets/posters/balloon.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>Interventional radiology</b><span>Twelve modules from safe procedures to tumour therapy. Each opens with a call at night. <!--=mcq-->243<!--/=--> questions and <!--=cards-->326<!--/=--> flashcards.</span><small class="room">Angiography room</small></span></a>
-  </div>
-  <h3 class="sub">Parts you can open on their own</h3>
-  <div class="lib">
-    <a class="les third room-mr" href="mri-physics/"><span class="pic"><img src="assets/posters/mr.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>Inside the magnet</b><span>The MRI chapter of the physics course: take the scanner apart, then 16 labs from spins to brain function.</span><small class="room">Physics, MRI</small></span></a>
-    <a class="les third room-ir" href="dsa-simulator/"><span class="pic"><img src="assets/posters/carm.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>Run simulator</b><span>Place the catheter, set rate, volume and angle, and acquire the run. Six cases, one with a hidden bleed.</span><small class="room">Interventional radiology</small></span></a>
-    <a class="les third room-ir" href="3d-vascular-anatomy/"><span class="pic"><img src="assets/posters/explorer.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>3D vascular anatomy</b><span>Turn the arteries, veins and portal system. Tours, variants, a route planner and a vessel quiz.</span><small class="room">Interventional radiology</small></span></a>
-  </div>
-  <h3 class="sub">Reading skills</h3>
-  <div class="lib">
-    <a class="les room-us" href="graf-hip-ultrasound/"><span class="pic"><img src="assets/posters/us.webp" alt="" loading="lazy" width="800" height="600"></span><span class="txt"><b>Graf hip ultrasound</b><span>Open a 3D infant hip, find the standard plane with the probe, draw the three lines and type it.</span><small class="room">Ultrasound</small></span></a>
-    <div class="soon"><p>Being written: <b>TI-RADS on real nodules</b>, where you score the five features and compare with the reference, and <b>ASPECTS on CT</b>, where you mark the ten regions and get a score you can defend.</p></div>
-  </div>
-  <h3 class="sub">For engineers</h3>
-  <ul class="eng"><li><a href="physics/#chain">From echo to file</a><span>The signal chain, step by step</span></li><li><a href="physics/#dicom">Inside a DICOM file</a><span>Open one byte by byte, or your own</span></li><li><a href="physics/#code">Write it yourself</a><span>Sixteen algorithms with tests</span></li><li><a href="physics/#ai">AI: train, test, doubt</a><span>Train a small network and watch it fail</span></li></ul>
+<section class="band" aria-labelledby="courses">
+  <h2 id="courses" class="vh">The two courses</h2>
+  <ul class="courses">
+    <li><a class="course room-ph" href="physics/"><img src="assets/posters/ct.webp" alt="" loading="lazy" width="800" height="600"><span class="txt"><b>Radiology physics</b><span>One virtual patient, six machines, in the order of the First FRCR syllabus.</span><small>X-ray, CT, ultrasound, MRI, nuclear medicine and dose, with <!--=phyq-->232<!--/=--> questions</small><span class="own" data-own="ph" hidden></span></span></a></li>
+    <li><a class="course room-ir" href="interventional-radiology/"><img src="assets/posters/balloon.webp" alt="" loading="lazy" width="800" height="600"><span class="txt"><b>Interventional radiology</b><span>What you do with your hands, from safe procedures to tumour therapy.</span><small>12 modules, 3D vessels, <!--=mcq-->243<!--/=--> questions and <!--=cards-->326<!--/=--> flashcards</small><span class="own" data-own="ir" hidden></span></span></a></li>
+  </ul>
 </section>
 
-<section class="band" aria-labelledby="run">
-  <div class="top"><h2 id="run">Press inject</h2><p>A run from the simulator: contrast into the coeliac trunk.</p></div>
-  <div class="runbox">
-    <figure class="monitor">
-      <div class="screen"><canvas id="run-cv" width="720" height="540" role="img" aria-label="Simulated coeliac angiogram"></canvas><p class="ovl"><b>Coeliac trunk</b><span id="run-t">Ready</span></p></div>
-      <figcaption><button class="rbtn primary" id="inject" type="button">Inject</button><span class="phases" aria-hidden="true"><i></i><span>Arteries</span><span>Organs</span><span>Portal vein</span></span></figcaption>
-    </figure>
-    <div class="ask" aria-live="polite"><h3>Then name the phase</h3><p>Reading a run starts with one question: which phase is this frame? Arteries fill first, then the organs blush, then the veins drain.</p><div class="opts"></div><p class="why"></p><p><a href="dsa-simulator/">Acquire your own run</a></p></div>
-  </div>
+<section class="band" aria-labelledby="more">
+  <h2 id="more" class="vh">Parts you can open on their own</h2>
+  <ul class="three">
+    <li><a class="room-ir" href="take-apart/"><img src="assets/posters/stent.webp" alt="" loading="lazy" width="800" height="600"><span><b>3D models</b><span><!--=models-->64<!--/=--> devices and scanners to open.</span></span></a></li>
+    <li><a class="room-ir" href="dsa-simulator/"><img src="assets/posters/carm.webp" alt="" loading="lazy" width="800" height="600"><span><b>Run simulator</b><span>Place the catheter and acquire the run.</span></span></a></li>
+    <li><a class="room-us" href="graf-hip-ultrasound/"><img src="assets/posters/us.webp" alt="" loading="lazy" width="800" height="600"><span><b>Hip ultrasound</b><span>Scan an infant hip and type it.</span></span></a></li>
+  </ul>
+  <p class="line">For engineers, in Physics: <a href="physics/#chain">from echo to file</a>, <a href="physics/#dicom">inside a DICOM file</a>, <a href="physics/#code">write it yourself</a> and <a href="physics/#ai">train and test an AI</a>.</p>
+  <p class="line">Being written: TI-RADS on real nodules and ASPECTS on CT.</p>
 </section>
 
-<section class="band" aria-labelledby="wk">
-  <div class="top"><h2 id="wk">Your first IR week</h2><p>About forty minutes a day. Each day ends with something you did, not something you read.</p></div>
-  <ol class="week">
-    <li><h3><a href="interventional-radiology/#/learn/safe">Safe procedures and the kit</a></h3><p>Bleeding risk, sedation and fasting. Then open the wires and catheters you will be handed.</p><small>Modules 1 and 2</small></li>
-    <li><h3><a href="interventional-radiology/#/learn/access">Access and your first run</a></h3><p>Get into the femoral artery in 3D, then acquire a diagnostic coeliac run.</p><small>Module 3 and a simulator case</small></li>
-    <li><h3><a href="3d-vascular-anatomy/">Anatomy you catheterise</a></h3><p>Tour the coeliac, mesenteric and pelvic arteries, then name the vessels.</p><small>Module 4 and the vessel quiz</small></li>
-    <li><h3><a href="dsa-simulator/bleed/">On call: a GI bleed</a></h3><p>Find a hidden bleed with as little contrast as you can, then work through the bleeding module.</p><small>Module 5 and a scored case</small></li>
-    <li><h3><a href="interventional-radiology/#/quiz">Mixed questions</a></h3><p>A timed block across what you covered this week, then go through your mistakes.</p><small>40 questions</small></li>
-  </ol>
+<section class="band checked" aria-labelledby="ck">
+  <h2 id="ck">How it is checked</h2>
+  <p>In the IR course <!--=checked-->276 of 630<!--/=--> items rest on a guideline, trial or paper that was read for them, and the others say so on the page. No physicist has read the physics labs yet. <a href="about.html#sources">The rules in full</a></p>
 </section>
-
-<section class="band" aria-labelledby="ck">
-  <div class="top"><h2 id="ck">How it is checked</h2><p><a href="about.html#sources">The rules in full</a></p></div>
-  <div class="checked">
-    <p><b><!--=checked-->276 of 630<!--/=--></b> items in the IR course rest on a guideline, trial or paper that was read for them. The others say so on the page. Physics labs list their sources and have not been read by a physicist yet.</p>
-    <p><b>Computed, not painted.</b> What the monitors show is worked out from the 3D shapes with published X-ray and ultrasound values. Each model names what it simplifies.</p>
-    <p><b>One tap</b> reports an error from any topic, question or part, straight to the author's inbox.</p>
-  </div>
-</section>
+<script type="application/json" id="tally"><!--=tally-->{"ph":[["patient","One body, six pictures",4],["compare","One finding, six pictures",4],["atom","Inside the atom",4],["emwave","One wave, twenty decades",5],["nucleus","The chart of nuclides",4],["decay","Random, yet on time",5],["pixels","The digital picture",7],["openx","Inside the X-ray room",0],["tube","The X-ray tube",4],["photons","Photons in the body",4],["radiograph","Take a radiograph",5],["detector","Detectors and image quality",4],["mammo","Mammography and tomosynthesis",4],["carm","Fluoroscopy and angiography",4],["openct","Inside the CT scanner",0],["gantry","The CT gantry",4],["recon","From projections to picture",4],["hu","Hounsfield units and windows",4],["ctartifacts","CT artefacts",4],["spectral","Dual energy and photon counting",4],["bolus","Contrast timing",4],["perf","Perfusion and stroke",4],["volume","The volume: reformats and 3D",5],["ctdose","CT dose",4],["openus","Inside the ultrasound machine",0],["probe","Inside the probe",5],["wave","The wave tank",4],["scan","Scan the patient",5],["doppler","Doppler",5],["stiff","Stiffness",5],["bubble","Contrast bubbles",4],["openhot","Where tracers come from",0],["isotopes","Where isotopes come from",5],["tracer","Where the tracer goes",5],["opengc","Inside the gamma camera",0],["gamma","The gamma camera",6],["window","The energy window",5],["spect","SPECT",5],["openpet","Inside the PET/CT scanner",0],["pet","PET: two photons, one line",5],["petimg","Reading a PET scan",5],["nmfaults","When the picture lies",5],["optical","Molecules without radioactivity",6],["cells","What radiation does",4],["dose","From gray to sievert",5],["openmt","Inside the dosemeters",0],["meters","Dosemeters and counters",5],["protect","Time, distance, shielding",5],["testing","Is the machine still right?",5],["chain","From echo to file",5],["dicom","Inside a DICOM file",5],["code","Write it yourself",4],["ai","Train, test, doubt",5],["faults","Find the fault",4],["exam","Practice exam",6]],"mr":[["scanner","Inside the scanner",0],["magnet","The field",5],["spins","Spins, pulses and echoes",4],["contrast","Weighting",4],["place","Where the signal comes from",5],["sequence","The pulse sequence",4],["kspace","k-space",5],["steady","Echoes and steady states",5],["protocol","Planning a protocol",5],["mrartifacts","MR artefacts",4],["moving","Flow effects",6],["flow","Flow and angiography",4],["diffusion","Diffusion and tracts",5],["fmri","Functional MRI",5],["special","Special contrasts",5],["mrperf","Perfusion, leaks and scars",5],["mrs","Spectroscopy",4]],"ir":["safe/prep","safe/consent","safe/bleed","safe/hemostasis","kit/sizing","kit/wires","kit/catheters","kit/pta","kit/stents","kit/embolics","access/femoral","access/radial","access/accesscx","access/air","access/rates","access/reading","anatomy/landmarks","anatomy/celiac","anatomy/sma","anatomy/pelvic","bleeding/gibleed","bleeding/trauma","bleeding/pelvictrauma","bleeding/hemoptysis","bleeding/ob","bleeding/pulm","ischemia/lowerlimb","ischemia/upperlimb","ischemia/mesischemia","ischemia/aneurysm","ischemia/visceral","venous/ivc","venous/pcd","venous/compression","venous/svc","venous/insuff","venous/lymphanat","venous/tde","portal/portal","portal/tips","portal/brto","onc/ablation","onc/abcompare","onc/tace","onc/tare","onc/pve","onc/renalmass","biliary/liver","biliary/ptc","biliary/psc","biliary/chole","gu/pcn","gu/uae","gu/pae","gu/avs","lines/dialysis","lines/cvc","lines/picc","lines/drain","lines/thora","lines/gtube"]}<!--/=--></script>
 </main>
 <!--rdy-ftr-->
 <footer class="rdy-ftr"><div class="in">
