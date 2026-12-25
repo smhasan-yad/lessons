@@ -7,35 +7,58 @@
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } }
   function all() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEYS.test(k)) o[k] = localStorage.getItem(k); } } catch (e) { /* storage is off */ } return o; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function bar(a, b) { return '<span class="bar" role="img" aria-label="' + a + " of " + b + '"><i style="width:' + (b ? Math.round(a / b * 100) : 0) + '%"></i></span>' + a + " of " + b; }
-  function sec(room, u, t, p, html) { return '<section class="room-' + room + '"><h2><a href="../' + u + '">' + t + "</a></h2>" + (p ? "<p>" + p + "</p>" : "") + html + "</section>"; }
-  function chips(L) { return '<ul class="chips">' + L.map(function (c) { return '<li><a href="../' + c[0] + '"' + (c[2] ? ' class="on"' : "") + ">" + (c[2] ? TICK : "") + "<span>" + esc(c[1]) + (c[3] ? ", " + esc(c[3]) : "") + (c[2] ? '<span class="vh"> done</span>' : "") + "</span></a></li>"; }).join("") + "</ul>"; }
-  function lab(id) { return (F.mri || []).filter(function (m) { return m[0] === id; })[0]; }
-  function phy(id) { return (F.physics || []).filter(function (m) { return m[0] === id; })[0]; }
-  function labs(room, u, t, L, O, B) { L = L || []; var sets = Object.keys(B).filter(function (k) { return typeof B[k] === "number"; }), open = L.filter(function (m) { return (O["p." + m[0]] || {}).seen; }).length;
-    return sec(room, u, t, open + " of " + L.length + " chapters opened. A tick means that everything to try in it is done." + (sets.length ? " Below them your best score in each set of questions." : ""), chips(L.map(function (m) { var p = O["p." + m[0]] || {}, k = (p.tries || []).length; return [u + "#" + m[0], m[1], p.seen && k >= m[2], p.seen && m[2] ? k + " of " + m[2] + " tried" : ""]; })) + (sets.length ? chips(sets.map(function (k) { return [u + "#quiz", k, B[k] >= 80, B[k] + "%"]; })) : "")); }
   function n(x, one, many) { return x + " " + (x === 1 ? one : many || one + "s"); }
+  function chips(L) { return '<ul class="chips">' + L.map(function (c) { return '<li><a href="../' + c[0] + '"' + (c[2] ? ' class="on"' : "") + ">" + (c[2] ? TICK : "") + "<span>" + esc(c[1]) + (c[3] ? ", " + esc(c[3]) : "") + (c[2] ? '<span class="vh"> done</span>' : "") + "</span></a></li>"; }).join("") + "</ul>"; }
+  /** A closed row: its name, how far it is, and the details behind it. */
+  function row(key, name, count, html) { return '<details data-row="' + key + '"><summary><span>' + esc(name) + "</span><small>" + count + "</small></summary><div>" + html + "</div></details>"; }
+  function course(room, u, t, a, b, rows) { return '<section class="room-' + room + '"><h2><a href="../' + u + '">' + t + '</a></h2><p class="count"><span>' + a + " of " + b + ' done</span></p><span class="bar" role="img" aria-label="' + a + " of " + b + ' done"><i style="width:' + (b ? a / b * 100 : 0) + '%"></i></span><div class="rows">' + rows + "</div></section>"; }
+  /** A lab is done when all its tasks are ticked; a machine, or a lab without any, once it has been opened. */
+  function done(m, O) { var p = O["p." + m[0]] || {}; return !!p.seen && (p.tries || []).length >= m[2]; }
+  function labs(L, O, u) { return chips(L.map(function (m) { var p = O["p." + m[0]] || {}, k = (p.tries || []).length; return [u + "#" + m[0], m[1], done(m, O), p.seen && m[2] ? k + " of " + m[2] + " tried" : ""]; })); }
+  function count(L, O) { return L.filter(function (m) { return done(m, O); }).length; }
+  function sets(u, B, pass) { var k = Object.keys(B).filter(function (q) { return typeof B[q] === "number"; }); return k.length ? chips(k.map(function (q) { return [u + "#quiz", q, B[q] >= pass, B[q] + "%"]; })) : ""; }
 
   function draw() {
-    var S = get("ir-atlas-v1"), L = S.learned || {}, Q = S.mcq || {}, C = S.cards || {}, cases = get("ir-simcases"), calls = get("ir-oncall"), B = get("radyssey:bench"), G = get("radyssey:graf"), M = get("radyssey:mri-physics"), ML = get("radyssey:mri-labs"), P = get("radyssey:physics"), PL = get("radyssey:physics-labs"), last = get("ir-last"), today = Math.floor(Date.now() / 864e5), h = "", any = Object.keys(all()).length;
+    var S = get("ir-atlas-v1"), L = S.learned || {}, Q = S.mcq || {}, C = S.cards || {}, cases = get("ir-simcases"), calls = get("ir-oncall"), B = get("radyssey:bench"), G = get("radyssey:graf"), M = get("radyssey:mri-physics"), ML = get("radyssey:mri-labs"), P = get("radyssey:physics"), PL = get("radyssey:physics-labs"), last = get("ir-last"), today = Math.floor(Date.now() / 864e5), h = "", any = Object.keys(all()).filter(function (k) { return k !== "radyssey:last"; }).length;
+    var open = [].map.call(box.querySelectorAll("details[open]"), function (d) { return d.dataset.row; });
     var due = Object.keys(C).filter(function (k) { return C[k].due <= today; }).length, wrong = Object.keys(Q).filter(function (k) { return !Q[k].last; }).length;
-    // what to do next: one thing
-    next.innerHTML = !any ? "<p>Nothing here yet. Mark a topic as learned, answer a question or open a model, and it appears on this page.</p><a class=\"rbtn primary\" href=\"../physics/\">Start with physics</a> <a class=\"rbtn\" href=\"../interventional-radiology/#/learn/safe\">Start IR week 1</a>"
-      : due ? "<p><b>" + n(due, "flashcard") + "</b> " + (due === 1 ? "is" : "are") + ' due today.</p><a class="rbtn primary" href="../interventional-radiology/#/cards">Review ' + (due === 1 ? "it" : "them") + "</a>"
-      : wrong ? "<p><b>" + n(wrong, "question") + '</b> to go over again.</p><a class="rbtn primary" href="../interventional-radiology/#/quiz">Practise</a>'
-      : last.key ? "<p>You were last at <b>" + esc(last.title || "the IR course") + '</b>.</p><a class="rbtn primary" href="../interventional-radiology/#/learn/' + esc(last.key) + (last.t ? "/" + esc(last.t) : "") + '">Carry on</a>' : lab(ML.last) ? "<p>You were last at <b>" + esc(lab(ML.last)[1]) + '</b> in Inside the magnet.</p><a class="rbtn primary" href="../mri-physics/#' + esc(ML.last) + '">Carry on</a>' : phy(PL.last) ? "<p>You were last at <b>" + esc(phy(PL.last)[1]) + '</b> in Radiology physics.</p><a class="rbtn primary" href="../physics/#' + esc(PL.last) + '">Carry on</a>' : "";
-    h += labs("ct", "physics/", "Radiology physics", F.physics, PL, P);
-    h += sec("ir", "interventional-radiology/", "Interventional radiology", "", '<table class="mods"><thead><tr><th>Module</th><th>Topics learned</th><th>Questions right</th><th>Night call</th></tr></thead><tbody>' + (F.modules || []).map(function (m) {
-      var done = m.topics.filter(function (t) { return L[m.key + "/" + t]; }).length, qs = m.q.filter(function (q) { return Q[q]; }), ok = qs.filter(function (q) { return Q[q].last; }).length, c = calls[m.key];
-      return '<tr><td><a href="../interventional-radiology/#/learn/' + m.key + '">' + esc(m.title) + "</a></td><td>" + bar(done, m.topics.length) + "</td><td>" + (qs.length ? ok + " of " + qs.length + " answered" : "") + "</td><td>" + (c && c.total ? c.right + " of " + c.total : "") + "</td></tr>"; }).join("") + "</tbody></table>");
-    h += sec("ir", "dsa-simulator/", "Run simulator", Object.keys(cases).length ? "" : "No case solved yet.", chips((F.cases || []).map(function (c) { return ["dsa-simulator/" + c[0] + "/", c[1], cases[c[0]]]; })));
+    var ph = F.physics || [], mr = F.mri || [], find = function (list, id) { return list.filter(function (m) { return m[0] === id; })[0]; };
+    // what to do next: one thing. Each course notes that it was used last.
+    var back = {}, at = find(ph, PL.last), am = find(mr, ML.last);
+    if (at) back.ph = [at[1], "physics/#" + at[0]]; if (am) back.mr = [am[1], "mri-physics/#" + am[0]]; if (last.key) back.ir = [last.title || "Interventional radiology", "interventional-radiology/#/learn/" + last.key + (last.t ? "/" + last.t : "")];
+    var go = back[get("radyssey:last")] || back.ph || back.mr || back.ir;
+    var one = function (text, url, label) { return "<p>" + text + '</p><a class="rbtn primary" href="../' + url + '">' + label + "</a>"; };
+    next.innerHTML = due ? one(n(due, "flashcard") + (due === 1 ? " is" : " are") + " due today.", "interventional-radiology/#/cards", "Review " + n(due, "flashcard"))
+      : go ? one("Where you were last.", go[1], "Carry on: " + esc(go[0]))
+      : wrong ? one(n(wrong, "question") + " to go over again.", "interventional-radiology/#/quiz", "Practise questions")
+      : one(any ? "Nothing is waiting." : "Nothing here yet. Open a lab, learn a topic or answer a question, and it appears on this page.", "physics/", "Start Radiology physics") + (any ? "" : '<a href="../interventional-radiology/">Interventional radiology</a>');
+
+    // physics, by chapter; MRI is a chapter with its own count
+    var rows = (F.chapters || []).map(function (c) {
+      if (c[1].indexOf("mri") >= 0) return row("mri", "MRI", count(mr, ML) + " of " + mr.length + " done", labs(mr, ML, "mri-physics/"));
+      var list = c[1].map(function (id) { return find(ph, id); }).filter(Boolean); return list.length ? row("ph-" + list[0][0], c[0], count(list, PL) + " of " + list.length + " done", labs(list, PL, "physics/")) : "";
+    }).join("");
+    var pq = sets("physics/", P, 80), mq = sets("mri-physics/", M, 100);
+    if (pq || mq) rows += row("ph-quiz", "Question results", "best score in each set", (pq ? "<h3>Radiology physics</h3>" + pq : "") + (mq ? "<h3>MRI</h3>" + mq : ""));
+    h += course("ph", "physics/", "Radiology physics", count(ph, PL), ph.length, rows);
+
+    // interventional radiology, by module
+    var total = 0, got = 0; rows = (F.modules || []).map(function (m) {
+      var d = m.topics.filter(function (t) { return L[m.key + "/" + t]; }).length, qs = m.q.filter(function (q) { return Q[q]; }), ok = qs.filter(function (q) { return Q[q].last; }).length, c = calls[m.key]; total += m.topics.length; got += d;
+      var facts = [qs.length ? ok + " right of " + qs.length + " questions answered" : "No questions answered yet", c && c.total ? "night call " + c.right + " of " + c.total : ""].filter(Boolean).join(", ");
+      return row("ir-" + m.key, m.title, d + " of " + m.topics.length + " done", "<p>" + facts + ".</p>" + chips(m.topics.map(function (t, i) { return ["interventional-radiology/#/learn/" + m.key + "/" + t, m.names[i], L[m.key + "/" + t]]; })));
+    }).join("");
+    var solved = (F.cases || []).filter(function (c) { return cases[c[0]]; }).length;
+    rows += row("sim", "Run simulator", solved + " of " + (F.cases || []).length + " cases solved", chips((F.cases || []).map(function (c) { return ["dsa-simulator/" + c[0] + "/", c[1], cases[c[0]]]; })));
+    h += course("ir", "interventional-radiology/", "Interventional radiology", got, total, rows);
+
+    // what belongs to neither count
     var seen = (F.models || []).filter(function (m) { return B["seen:" + m[0]]; }).length;
-    h += sec("ir", "take-apart/", "Models taken apart", seen + " of " + (F.models || []).length + " opened. The number behind a name is your best score in its quiz.", chips((F.models || []).map(function (m) { var b = B["best:" + m[0]]; return ["take-apart/#" + m[0], m[1], B["seen:" + m[0]], b ? b + " right" : ""]; })));
-    h += sec("us", "graf-hip-ultrasound/", "Graf hip ultrasound", [G.answered ? G.score + " of " + G.answered + " answers right" + (G.answered < G.total ? ", " + (G.total - G.answered) + " still open" : "") + "." : "", G.babies && G.babies.n ? n(G.babies.n, "unknown hip", "unknown hips") + " measured, " + G.babies.ok + " typed correctly." : "", !G.answered && G.step ? "You are at step " + (G.step + 1) + " of the reading." : ""].filter(Boolean).join(" ") || "Not started.", "");
-    var sets = Object.keys(M).filter(function (k) { return typeof M[k] === "number"; });
-    var open = (F.mri || []).filter(function (m) { return (ML["p." + m[0]] || {}).seen; }).length;
-    h += sec("mr", "mri-physics/", "Inside the magnet", open + " of " + (F.mri || []).length + " chapters opened. A tick means that everything to try in it is done." + (sets.length ? " Below them your best score in each set of questions." : ""), chips((F.mri || []).map(function (m) { var p = ML["p." + m[0]] || {}, t = (p.tries || []).length; return ["mri-physics/#" + m[0], m[1], p.seen && t >= m[2], p.seen && m[2] ? t + " of " + m[2] + " tried" : ""]; })) + (sets.length ? chips(sets.map(function (k) { return ["mri-physics/#quiz", k, M[k] >= 100, M[k] + "%"]; })) : ""));
-    box.innerHTML = h;
+    var hip = [G.answered ? G.score + " of " + G.answered + " answers right" + (G.answered < G.total ? ", " + (G.total - G.answered) + " still open" : "") + "." : "", G.babies && G.babies.n ? n(G.babies.n, "unknown hip", "unknown hips") + " measured, " + G.babies.ok + " typed correctly." : "", !G.answered && G.step ? "You are at step " + (G.step + 1) + " of the reading." : ""].filter(Boolean).join(" ");
+    h += '<section class="also"><h2>Also</h2><div class="rows">'
+      + row("models", "3D models", seen + " of " + (F.models || []).length + " opened", "<p>The number behind a name is your best score in its quiz.</p>" + chips((F.models || []).map(function (m) { var b = B["best:" + m[0]]; return ["take-apart/#" + m[0], m[1], B["seen:" + m[0]], b ? b + " right" : ""]; })))
+      + row("hip", "Hip ultrasound", hip ? "started" : "not started", "<p>" + (hip || "Nothing kept yet.") + '</p><p><a href="../graf-hip-ultrasound/">Open the lesson</a></p>') + "</div></section>";
+    box.innerHTML = h; open.forEach(function (k) { var d = box.querySelector('[data-row="' + k + '"]'); if (d) d.open = true; });
   }
   function say(t) { msg.textContent = t; }
   document.getElementById("save").onclick = function () { var d = all(); if (!Object.keys(d).length) return say("There is no progress to save yet."); var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "radyssey", v: 1, saved: new Date().toISOString(), data: d }, null, 1)], { type: "application/json" })); a.download = "radyssey-progress-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); say("Saved. Load this file on the other computer."); };

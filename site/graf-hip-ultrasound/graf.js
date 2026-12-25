@@ -68,7 +68,7 @@
     ring(p, col, r = 14, o = {}) { const q = this.T(p); return sv("circle", { cx: q[0], cy: q[1], r: r * this.px, fill: "none", stroke: col, "stroke-width": 2 * this.px, ...o }, this.svg); }
     /** Text at a point of the picture; at: start, middle, end; dx, dy in pixels. Stays inside the film. */
     text(p, s, col = "#e2edf6", o = {}) {
-      const u = this.px, q = o.film ? p : this.T(p), size = (o.size || 14) * u, t = sv("text", { x: q[0] + (o.dx || 0) * u, y: q[1] + (o.dy || 0) * u, fill: col, "text-anchor": o.at || "start", style: `font:${o.b ? 600 : 500} ${size}px var(--rdy-font);paint-order:stroke;stroke:#05090e;stroke-width:${3.4 * u}px;stroke-linejoin:round` }, this.svg); t.textContent = s;
+      const u = this.px, q = o.film ? p : this.T(p), size = (o.size || 13) * u, t = sv("text", { x: q[0] + (o.dx || 0) * u, y: q[1] + (o.dy || 0) * u, fill: col, "text-anchor": o.at || "start", style: `font:${o.b ? 600 : 400} ${size}px var(--rdy-font);paint-order:stroke;stroke:#05090e;stroke-width:${3.4 * u}px;stroke-linejoin:round` }, this.svg); t.textContent = s;
       const w = t.getComputedTextLength(), x = +t.getAttribute("x"), l = o.at === "end" ? x - w : o.at === "middle" ? x - w / 2 : x, m = 5 * u, over = Math.max(m - l, 0) || Math.min(this.w - m - (l + w), 0); if (over) t.setAttribute("x", x + over); return t;
     }
     /** The three lines and their angles. o.dash for the solution beside your own; o.beta false leaves out the third line, o.alpha false the second. */
@@ -78,7 +78,7 @@
     }
     /** Which way is which, and a scale (mm: millimetres of one unit). */
     compass(mm) {
-      const W = this.w, H = this.h, u = this.px, g = "#9db3c8", put = (x, y, t, at) => this.text([x, y], t, g, { size: 12.6, at, film: true }), L = this.left ? ["Midline", "Probe"] : ["Probe", "Midline"]; put(W / 2, 16 * u, this.graf ? "Head" : "Probe", "middle"); put(W / 2, H - 7 * u, this.graf ? "Feet" : "Deep", "middle"); put(7 * u, H / 2, this.graf ? L[0] : "Head", "start"); put(W - 7 * u, H / 2, this.graf ? L[1] : "Feet", "end");
+      const W = this.w, H = this.h, u = this.px, g = "#9db3c8", put = (x, y, t, at) => this.text([x, y], t, g, { size: 13.6, at, film: true }), L = this.left ? ["Midline", "Probe"] : ["Probe", "Midline"]; put(W / 2, 16 * u, this.graf ? "Head" : "Probe", "middle"); put(W / 2, H - 7 * u, this.graf ? "Feet" : "Deep", "middle"); put(7 * u, H / 2, this.graf ? L[0] : "Head", "start"); put(W - 7 * u, H / 2, this.graf ? L[1] : "Feet", "end");
       if (mm) for (let i = 1; i * 5 / mm < this.D; i++) { const d = i * 5 / mm, l = (i % 2 ? 5 : 9) * u, a = this.T([this.A, d]), b = this.T([this.A - l, d]); sv("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: g, "stroke-width": 1.2 * u }, this.svg); }
     }
     close() { this.ro.disconnect(); films.delete(this); }
@@ -121,7 +121,7 @@
     const list = $(".types"); if (!list) return; const items = $$("li[data-type]", list), F = new Map(); let cam = null;
     const go = async () => {
       await RdyBench.engine(); await RdyBench.model("hip"); const M = MACHINES.hip, work = items.map(li => li.dataset.type); cam = HIP.camera(r => { F.get(r.key).show(r); next(); });
-      for (const li of items) { const k = li.dataset.type, box = $(".pic", li); F.set(k, new Film(box, { label: `Type ${k}, computed picture with the three lines`, draw(f) { if (!f.r) return; const e = f.r.see; if (!e.good) return; f.lines({ b1: [1, e.wing.b + e.wing.k], b2: [12, e.wing.b + 12 * e.wing.k], ll: e.ll, rim: e.rim, lab: e.lab }, { size: 12.5, w: 1.6, beta: k === "III" || k === "IV" ? false : undefined }); } })); }
+      for (const li of items) { const k = li.dataset.type, box = $(".pic", li); F.set(k, new Film(box, { label: `Type ${k}, computed picture with the three lines`, draw(f) { if (!f.r) return; const e = f.r.see; if (!e.good) return; f.lines({ b1: [1, e.wing.b + e.wing.k], b2: [12, e.wing.b + 12 * e.wing.k], ll: e.ll, rim: e.rim, lab: e.lab }, { size: 13.5, w: 1.6, beta: k === "III" || k === "IV" ? false : undefined }); } })); }
       const next = () => { const k = work.shift(); if (k) cam.snap({ key: k, hip: k === "IIa" ? "IIa+" : k, q: {}, W: 256, H: 256, wide: M.WIDE, depth: M.DEEP }); else cam.close(); }; next();
     };
     const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go().catch(console.error); } }, { rootMargin: "300px" }); io.observe(list);
